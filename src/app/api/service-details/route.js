@@ -55,7 +55,16 @@ export async function GET(request) {
 
       return NextResponse.json(details || null);
     } else {
-      details = await db.collection("serviceDetails").find({}).toArray();
+      // ?years=2026,2027 limits the list to those years (dates are M/D/YY
+      // strings); without it every service is returned.
+      const years = (searchParams.get("years") || "")
+        .split(",")
+        .filter((y) => /^\d{4}$/.test(y))
+        .map((y) => y.slice(-2));
+      const filter = years.length
+        ? { date: { $regex: `/(${years.join("|")})$` } }
+        : {};
+      details = await db.collection("serviceDetails").find(filter).toArray();
       // Process each document
       for (let detail of details) {
         // Skip documents without a date field

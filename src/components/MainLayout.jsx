@@ -12,6 +12,7 @@ import { IoSettingsOutline } from "react-icons/io5";
 import useResponsive from "../hooks/useResponsive";
 import { useSearchParams } from "next/navigation";
 import { fetchWithTimeout } from "../lib/api-utils";
+import { serviceDetailsUrl, pollWhileVisible } from "../lib/servicePolling";
 
 // Desktop tab button component
 const TabButton = ({ active, label, onClick, colors, isHome, isSettings }) => (
@@ -188,14 +189,17 @@ const MainLayout = () => {
           }
         }, 8000); // 8 second timeout
 
-        const response = await fetchWithTimeout("/api/service-details", {
-          signal: controller.signal,
-          // Add cache control to prevent stale data
-          headers: {
-            "Cache-Control": "no-cache",
-            Pragma: "no-cache",
+        const response = await fetchWithTimeout(
+          serviceDetailsUrl(selectedYear),
+          {
+            signal: controller.signal,
+            // Add cache control to prevent stale data
+            headers: {
+              "Cache-Control": "no-cache",
+              Pragma: "no-cache",
+            },
           },
-        });
+        );
 
         // Clear the fetch timeout as the request completed
         clearTimeout(fetchTimeoutId);
@@ -247,15 +251,8 @@ const MainLayout = () => {
       }
     };
 
-    // Initial fetch
-    fetchServiceDetails();
-
-    // Set up polling to keep data fresh, but with a longer interval
-    const pollingIntervalId = setInterval(() => {
-      if (isMounted) {
-        fetchServiceDetails();
-      }
-    }, 60000); // Poll every 60 seconds instead of 30 to reduce server load
+    if (!selectedYear) return;
+    const stopPolling = pollWhileVisible(fetchServiceDetails);
 
     // Cleanup function to handle component unmounting
     return () => {
@@ -264,9 +261,9 @@ const MainLayout = () => {
       // Clear all timeouts and intervals
       if (fetchTimeoutId) clearTimeout(fetchTimeoutId);
       if (retryTimeoutId) clearTimeout(retryTimeoutId);
-      clearInterval(pollingIntervalId);
+      stopPolling();
     };
-  }, []);
+  }, [selectedYear]);
 
   const tabs = [
     {

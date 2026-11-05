@@ -30,7 +30,8 @@ import {
   createErrorHandler,
   createSuccessHandler,
 } from "../../utils/errorHandler";
-import { POLLING_INTERVAL, API_ENDPOINTS } from "../../lib/constants";
+import { API_ENDPOINTS } from "../../lib/constants";
+import { serviceDetailsUrl, pollWhileVisible } from "../../lib/servicePolling";
 import { fetchWithTimeout, apiPost, apiDelete } from "../../lib/api-utils";
 import Link from "next/link";
 import "../../styles/liturgical-themes.css";
@@ -289,7 +290,9 @@ const WorshipTeam = ({
 
     const fetchServiceDetails = async () => {
       try {
-        const response = await fetchWithTimeout(API_ENDPOINTS.SERVICE_DETAILS);
+        const response = await fetchWithTimeout(
+          serviceDetailsUrl(selectedYear),
+        );
         if (!response.ok) throw new Error("Failed to fetch service details");
         const data = await response.json();
 
@@ -301,14 +304,14 @@ const WorshipTeam = ({
       }
     };
 
-    fetchServiceDetails();
-    const intervalId = setInterval(fetchServiceDetails, POLLING_INTERVAL);
+    if (!selectedYear) return;
+    const stopPolling = pollWhileVisible(fetchServiceDetails);
 
     return () => {
       isSubscribed = false;
-      clearInterval(intervalId);
+      stopPolling();
     };
-  }, []);
+  }, [selectedYear]);
 
   // Add this effect to initialize assignments
   useEffect(() => {

@@ -39,7 +39,8 @@ import {
   createErrorHandler,
   createSuccessHandler,
 } from "../../utils/errorHandler";
-import { POLLING_INTERVAL, API_ENDPOINTS } from "../../lib/constants";
+import { API_ENDPOINTS } from "../../lib/constants";
+import { serviceDetailsUrl, pollWhileVisible } from "../../lib/servicePolling";
 import { fetchWithTimeout, apiPost, apiDelete } from "../../lib/api-utils";
 import "./table.css";
 import PastorServiceInput from "./PastorServiceInput"; // Add this import
@@ -301,7 +302,9 @@ const SignupSheet = ({
 
     const fetchServiceDetails = async () => {
       try {
-        const response = await fetchWithTimeout(API_ENDPOINTS.SERVICE_DETAILS);
+        const response = await fetchWithTimeout(
+          serviceDetailsUrl(selectedYear),
+        );
         if (!response.ok) throw new Error("Failed to fetch service details");
         const data = await response.json();
 
@@ -484,14 +487,14 @@ const SignupSheet = ({
       }
     };
 
-    fetchServiceDetails();
-    const intervalId = setInterval(fetchServiceDetails, POLLING_INTERVAL);
+    if (!selectedYear) return;
+    const stopPolling = pollWhileVisible(fetchServiceDetails);
 
     return () => {
       isSubscribed = false;
-      clearInterval(intervalId);
+      stopPolling();
     };
-  }, [POLLING_INTERVAL]); // Include POLLING_INTERVAL in dependencies
+  }, [selectedYear]);
 
   // Sprint 4.2: Fetch dates dynamically based on selected year
   useEffect(() => {
