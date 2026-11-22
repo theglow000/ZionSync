@@ -1,7 +1,9 @@
-import React, { useState, useRef, useCallback, useEffect } from "react";
-import { Link, Youtube, ChevronDown, ChevronUp, X } from "lucide-react";
-import { titleCase, spellCheckAndCorrect } from "@/lib/utils"; // Import our new utility functions
+import React, { useState, useEffect } from "react";
+import { Link, Youtube, ChevronDown, ChevronUp } from "lucide-react";
 import LastUseNote from "./LastUseNote";
+import SongPicker from "./SongPicker";
+import AddSongForm from "./AddSongForm";
+import { fetchWithTimeout } from "../../lib/api-utils";
 
 const isValidUrl = (url) => {
   if (!url) return false;
@@ -13,322 +15,110 @@ const isValidUrl = (url) => {
   }
 };
 
+/**
+ * One song line on the worship card: the pastor's label, the song picked
+ * from the catalog (title/number/hymnal are locked on the pick), the song's
+ * links (saved to the SONG record on blur), and this service's notes.
+ *
+ * `song` is the catalog record when loaded, else the facts copied on the
+ * pick; `linksEditable` is true only for the catalog record, so a link box
+ * never saves over links it has not seen.
+ */
 const SongSection = ({
-  slot,
+  lineId,
   label,
-  songState,
-  onSongStateUpdate,
-  onSongClear, // Add this new prop for clearing songs
-  availableSongs,
-  hymnalVersions,
-  isMobile = false, // Add this prop
+  song,
+  linksEditable = false,
+  notes = "",
+  songs,
+  onPick,
+  onClear,
+  onNotesChange,
+  onSongAdded,
+  onLinksSaved,
+  isMobile = false,
   serviceSongs = null,
   serviceDate,
   today,
 }) => {
-  // State
-  const [suggestions, setSuggestions] = useState([]);
-  const [showSuggestions, setShowSuggestions] = useState(false);
-  const [localTitle, setLocalTitle] = useState(songState.title || "");
-  const [localAuthor, setLocalAuthor] = useState(songState.author || "");
-  const [titleTimer, setTitleTimer] = useState(null);
-  const [authorTimer, setAuthorTimer] = useState(null);
+  const [addingTitle, setAddingTitle] = useState(null);
   const [showDetails, setShowDetails] = useState(false);
+  const [linkError, setLinkError] = useState("");
 
-  // Use useEffect to sync the local state with props when they change externally
-  useEffect(() => {
-    setLocalTitle(songState.title || "");
-    setLocalAuthor(songState.author || "");
-  }, [songState.title, songState.author]);
+  const isHymn = song?.type === "hymn";
+  const sheetField = isHymn ? "hymnaryLink" : "songSelectLink";
+  const savedSheet = song?.[sheetField] || "";
+  const savedYoutube = song?.youtubeLink || "";
+  const [sheet, setSheet] = useState(savedSheet);
+  const [youtube, setYoutube] = useState(savedYoutube);
 
-  // Refs
-  const inputRef = useRef(null);
-  const suggestionsRef = useRef(null);
+  // Follow the song record when it changes (another card saved a link,
+  // or a different song was picked).
+  useEffect(() => setSheet(savedSheet), [savedSheet, song?._id]);
+  useEffect(() => setYoutube(savedYoutube), [savedYoutube, song?._id]);
 
-  // Derived values
-  const isHymn = songState.type === "hymn";
-
-  // Handlers
-  const handleSongTypeChange = useCallback(
-    (type) => {
-      onSongStateUpdate(slot, {
-        ...songState,
-        type,
-        number: type === "hymn" ? songState.number : "",
-        hymnal: type === "hymn" ? songState.hymnal : "",
-        author: type !== "hymn" ? songState.author : "",
+  const saveLink = async (field, value, saved) => {
+    if (!linksEditable || !song?._id) return;
+    if (value.trim() === saved) return;
+    setLinkError("");
+    try {
+      const res = await fetchWithTimeout(`/api/songs/${song._id}/links`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ [field]: value.trim() }),
       });
-    },
-    [slot, songState, onSongStateUpdate],
-  );
-
-  // Update handleInputChange for title and author to use delayed formatting
-  const handleInputChange = useCallback(
-    (field, value) => {
-      if (field === "title") {
-        // Update local state immediately for responsive typing
-        setLocalTitle(value);
-
-        // Clear any existing timers
-        if (titleTimer) clearTimeout(titleTimer);
-
-        // Set a new timer to apply formatting after a short delay
-        const timer = setTimeout(() => {
-          const formattedValue = spellCheckAndCorrect(value);
-          onSongStateUpdate(slot, {
-            ...songState,
-            title: formattedValue,
-          });
-        }, 800); // 800ms delay before formatting
-
-        setTitleTimer(timer);
-      } else if (field === "author") {
-        // Update local state immediately
-        setLocalAuthor(value);
-
-        // Clear any existing timers
-        if (authorTimer) clearTimeout(authorTimer);
-
-        // Set a new timer to apply formatting after a short delay
-        const timer = setTimeout(() => {
-          const formattedValue = titleCase(value);
-          onSongStateUpdate(slot, {
-            ...songState,
-            author: formattedValue,
-          });
-        }, 800); // 800ms delay
-
-        setAuthorTimer(timer);
-      } else {
-        // For other fields, update immediately without formatting
-        onSongStateUpdate(slot, {
-          ...songState,
-          [field]: value,
-        });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.song) {
+        throw new Error(data?.error || "Could not save the link");
       }
-    },
-    [slot, songState, onSongStateUpdate, titleTimer, authorTimer],
-  );
-
-  const handleSuggestionSelect = useCallback(
-    (suggestion) => {
-      // Format the title and author using our utility functions
-      const formattedTitle = spellCheckAndCorrect(suggestion.title);
-      const formattedAuthor = suggestion.author
-        ? titleCase(suggestion.author)
-        : "";
-
-      onSongStateUpdate(slot, {
-        ...songState,
-        title: formattedTitle,
-        ...(isHymn
-          ? {
-              number: suggestion.number || "",
-              hymnal: suggestion.hymnal || "",
-              sheetMusic: suggestion.hymnaryLink || "",
-              youtube: suggestion.youtubeLink || "",
-              notes: suggestion.notes || "",
-            }
-          : {
-              author: formattedAuthor,
-              sheetMusic: suggestion.songSelectLink || "",
-              youtube: suggestion.youtubeLink || "",
-              notes: suggestion.notes || "",
-            }),
-      });
-      setShowSuggestions(false);
-    },
-    [slot, songState, isHymn, onSongStateUpdate],
-  );
-
-  const updateSuggestions = useCallback(
-    (value) => {
-      if (!value || value.length < 2) {
-        setSuggestions([]);
-        return;
-      }
-
-      const songs = isHymn
-        ? availableSongs?.hymn
-        : availableSongs?.contemporary;
-
-      if (!songs) {
-        setSuggestions([]);
-        return;
-      }
-
-      const matches = songs
-        ?.filter(
-          (song) =>
-            song.title.toLowerCase().includes(value.toLowerCase()) ||
-            (song.number && song.number.toString().includes(value)),
-        )
-        ?.slice(0, 5);
-
-      setSuggestions(matches || []);
-    },
-    [isHymn, availableSongs],
-  );
-
-  // Click outside handler
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (
-        suggestionsRef.current &&
-        !suggestionsRef.current.contains(event.target)
-      ) {
-        setShowSuggestions(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  // Clean up timers when component unmounts
-  useEffect(() => {
-    return () => {
-      if (titleTimer) clearTimeout(titleTimer);
-      if (authorTimer) clearTimeout(authorTimer);
-    };
-  }, [titleTimer, authorTimer]);
+      onLinksSaved?.({ ...data.song, _id: String(data.song._id) });
+    } catch (e) {
+      setLinkError(e.message || "Could not save the link");
+    }
+  };
 
   return (
     <div className="border rounded p-1.5">
       <div className="flex items-center gap-2 mb-1">
         <h4 className="font-medium text-sm text-black">{label}</h4>
-        <div className="flex-1" />
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={() => handleSongTypeChange("hymn")}
-            className={`px-2 py-0.5 text-xs rounded ${isHymn ? "bg-purple-100 text-purple-700" : "bg-gray-100 text-black"}`}
-          >
-            Hymn
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSongTypeChange("contemporary")}
-            className={`px-2 py-0.5 text-xs rounded ${!isHymn ? "bg-purple-100 text-purple-700" : "bg-gray-100 text-black"}`}
-          >
-            Contemporary
-          </button>
-        </div>
       </div>
 
       <div className="space-y-1.5">
-        {/* Title field - always visible */}
-        <div className="flex gap-1.5">
-          <div className="flex-1 relative">
-            <input
-              ref={inputRef}
-              type="text"
-              value={localTitle}
-              onChange={(e) => {
-                handleInputChange("title", e.target.value);
-                updateSuggestions(e.target.value);
-                setShowSuggestions(true);
-              }}
-              onFocus={() => {
-                if (suggestions.length > 0) setShowSuggestions(true);
-              }}
-              className="flex-1 w-full p-1 text-sm border rounded text-black placeholder:text-gray-500"
-              placeholder={isHymn ? "Type hymn title..." : "Type song title..."}
-              autoComplete="off"
-            />
-            {showSuggestions && suggestions.length > 0 && (
-              <div
-                ref={suggestionsRef}
-                className="absolute z-50 w-full mt-1 bg-white border rounded-md shadow-lg"
-              >
-                {suggestions.map((song) => (
-                  <div
-                    key={song._id}
-                    className="px-3 py-2 cursor-pointer hover:bg-purple-50"
-                    onClick={() => handleSuggestionSelect(song)}
-                  >
-                    <div className="text-sm text-black">
-                      {song.title}
-                      {song.type === "hymn" &&
-                        song.number &&
-                        ` (#${song.number})`}
-                    </div>
-                    <div className="text-xs text-gray-500">
-                      {song.type === "hymn" ? song.hymnal : song.author}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-          {/* Small red X button - only show when song has content */}
-          {songState.title && onSongClear && (
-            <button
-              type="button"
-              onClick={() => onSongClear(slot)}
-              className="flex-shrink-0 w-6 h-6 flex items-center justify-center text-red-600 hover:bg-red-100 rounded transition-colors"
-              title="Clear this song"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          )}
-        </div>
+        {addingTitle !== null ? (
+          <AddSongForm
+            initialTitle={addingTitle}
+            songs={songs}
+            onCreated={(created) => {
+              setAddingTitle(null);
+              onSongAdded(lineId, created);
+            }}
+            onCancel={() => setAddingTitle(null)}
+          />
+        ) : (
+          <SongPicker
+            pick={song}
+            songs={songs}
+            onPick={(picked) => onPick(lineId, picked)}
+            onClear={() => onClear(lineId)}
+            onAddNew={(title) => setAddingTitle(title)}
+          />
+        )}
 
-        {/* For mobile: Primary fields always visible */}
-        <div className="flex gap-1.5">
-          {isHymn ? (
-            <>
-              <input
-                type="text"
-                value={songState.number}
-                onChange={(e) => handleInputChange("number", e.target.value)}
-                placeholder="Hymn #"
-                className="w-20 p-1 text-sm border rounded text-black placeholder:text-gray-500"
-              />
-              <select
-                value={songState.hymnal}
-                onChange={(e) => handleInputChange("hymnal", e.target.value)}
-                className="p-1 text-sm border rounded flex-1 text-black"
-              >
-                <option value="" className="text-gray-500">
-                  Select Hymnal
-                </option>
-                {hymnalVersions.map((version) => (
-                  <option
-                    key={version.id}
-                    value={version.id}
-                    className="text-black"
-                  >
-                    {version.name}
-                  </option>
-                ))}
-              </select>
-            </>
-          ) : (
-            <input
-              type="text"
-              value={localAuthor}
-              onChange={(e) => handleInputChange("author", e.target.value)}
-              placeholder="Artist/Author"
-              className="w-full p-1 text-sm border rounded text-black placeholder:text-gray-500"
-            />
-          )}
-        </div>
+        {song && (
+          <LastUseNote
+            songId={song._id || song.songId}
+            serviceSongs={serviceSongs}
+            serviceDate={serviceDate}
+            today={today}
+            notesEmpty={!notes?.trim()}
+            onCopyNotes={(text) => {
+              onNotesChange(lineId, text);
+              setShowDetails(true); // on phones the notes box is folded away
+            }}
+          />
+        )}
 
-        <LastUseNote
-          songId={songState.songId}
-          serviceSongs={serviceSongs}
-          serviceDate={serviceDate}
-          today={today}
-          notesEmpty={!songState.notes?.trim()}
-          onCopyNotes={(text) => {
-            handleInputChange("notes", text);
-            setShowDetails(true); // on phones the notes box is folded away
-          }}
-        />
-
-        {/* Links - toggleable on mobile, always visible on desktop */}
-        {isMobile ? (
+        {song && isMobile ? (
           <button
             type="button"
             onClick={() => setShowDetails(!showDetails)}
@@ -343,64 +133,74 @@ const SongSection = ({
           </button>
         ) : null}
 
-        {/* Additional details - conditionally shown on mobile */}
-        {(!isMobile || showDetails) && (
+        {song && (!isMobile || showDetails) && (
           <>
-            <div className="flex gap-1.5">
-              <div className="flex-1 relative">
-                <input
-                  type="text"
-                  value={songState.sheetMusic}
-                  onChange={(e) =>
-                    handleInputChange("sheetMusic", e.target.value)
-                  }
-                  placeholder={isHymn ? "Hymnary.org link" : "SongSelect link"}
-                  className="w-full p-1 pl-7 text-sm border rounded text-black placeholder:text-gray-500"
-                />
-                {isValidUrl(songState.sheetMusic) ? (
-                  <a
-                    href={songState.sheetMusic}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="absolute left-2 top-1/2 -translate-y-1/2"
-                  >
-                    <Link
-                      className={`w-4 h-4 ${
-                        isHymn
-                          ? "text-[#7B1416] hover:text-[#5a0f10]" // Cranberry color for Hymnary.org
-                          : "text-blue-600 hover:text-blue-800" // Blue for SongSelect
-                      }`}
-                    />
-                  </a>
-                ) : (
-                  <Link className="w-4 h-4 absolute left-2 top-1/2 -translate-y-1/2 text-gray-500" />
-                )}
+            {linksEditable && (
+              <div className="flex gap-1.5">
+                <div className="flex-1 relative">
+                  <input
+                    type="text"
+                    value={sheet}
+                    onChange={(e) => setSheet(e.target.value)}
+                    onBlur={() => saveLink(sheetField, sheet, savedSheet)}
+                    placeholder={
+                      isHymn ? "Hymnary.org link" : "SongSelect link"
+                    }
+                    className="w-full p-1 pl-7 text-sm border rounded text-black placeholder:text-gray-500"
+                  />
+                  {isValidUrl(sheet) ? (
+                    <a
+                      href={sheet}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="absolute left-2 top-1/2 -translate-y-1/2"
+                    >
+                      <Link
+                        className={`w-4 h-4 ${
+                          isHymn
+                            ? "text-[#7B1416] hover:text-[#5a0f10]"
+                            : "text-blue-600 hover:text-blue-800"
+                        }`}
+                      />
+                    </a>
+                  ) : (
+                    <Link className="w-4 h-4 absolute left-2 top-1/2 -translate-y-1/2 text-gray-500" />
+                  )}
+                </div>
+                <div className="flex-1 relative">
+                  <input
+                    type="text"
+                    value={youtube}
+                    onChange={(e) => setYoutube(e.target.value)}
+                    onBlur={() =>
+                      saveLink("youtubeLink", youtube, savedYoutube)
+                    }
+                    placeholder="YouTube link"
+                    className="w-full p-1 pl-7 text-sm border rounded text-black placeholder:text-gray-500"
+                  />
+                  {isValidUrl(youtube) ? (
+                    <a
+                      href={youtube}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="absolute left-2 top-1/2 -translate-y-1/2"
+                    >
+                      <Youtube className="w-4 h-4 text-red-600 hover:text-red-700" />
+                    </a>
+                  ) : (
+                    <Youtube className="w-4 h-4 absolute left-2 top-1/2 -translate-y-1/2 text-gray-500" />
+                  )}
+                </div>
               </div>
-              <div className="flex-1 relative">
-                <input
-                  type="text"
-                  value={songState.youtube}
-                  onChange={(e) => handleInputChange("youtube", e.target.value)}
-                  placeholder="YouTube link"
-                  className="w-full p-1 pl-7 text-sm border rounded text-black placeholder:text-gray-500"
-                />
-                {isValidUrl(songState.youtube) ? (
-                  <a
-                    href={songState.youtube}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="absolute left-2 top-1/2 -translate-y-1/2"
-                  >
-                    <Youtube className="w-4 h-4 text-red-600 hover:text-red-700" />
-                  </a>
-                ) : (
-                  <Youtube className="w-4 h-4 absolute left-2 top-1/2 -translate-y-1/2 text-gray-500" />
-                )}
-              </div>
-            </div>
+            )}
+            {linkError && (
+              <p role="alert" className="text-xs text-red-700">
+                {linkError}
+              </p>
+            )}
             <textarea
-              value={songState.notes}
-              onChange={(e) => handleInputChange("notes", e.target.value)}
+              value={notes}
+              onChange={(e) => onNotesChange(lineId, e.target.value)}
               placeholder="Notes (optional)"
               className="w-full p-1 text-sm border rounded text-black placeholder:text-gray-500"
               rows={isMobile ? 1 : 2}

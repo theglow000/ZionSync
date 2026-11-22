@@ -22,7 +22,6 @@ const MobileWorshipServiceCard = ({
   expanded,
   onEditTeam,
   customServices,
-  availableSongs,
   setServiceDetails,
 }) => {
   // Determine service type display
@@ -166,7 +165,6 @@ const MobileWorshipServiceCard = ({
             team={assignments[date]?.team}
             onEditTeam={() => onEditTeam(date)}
             customServices={customServices}
-            availableSongs={availableSongs}
             isMobile={true} // Flag to indicate mobile rendering
           />
         </div>

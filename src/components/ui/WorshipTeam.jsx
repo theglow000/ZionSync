@@ -66,10 +66,6 @@ const WorshipTeam = ({
   const [expanded, setExpanded] = useState({});
   const [showUserSelector, setShowUserSelector] = useState(false);
   const [showUserManagement, setShowUserManagement] = useState(false);
-  const [availableSongs, setAvailableSongs] = useState({
-    hymn: [],
-    contemporary: [],
-  });
   const [showTeamSelector, setShowTeamSelector] = useState(false);
   const [editingDate, setEditingDate] = useState(null);
   const [assignments, setAssignments] = useState({});
@@ -203,26 +199,6 @@ const WorshipTeam = ({
 
     return () => clearTimeout(timer);
   }, [dates, isLoading, datesLoading, isMobile]);
-
-  // Single fetch for songs on component mount
-  useEffect(() => {
-    const fetchSongs = async () => {
-      try {
-        const response = await fetchWithTimeout(API_ENDPOINTS.SONGS);
-        if (response.ok) {
-          const songs = await response.json();
-          setAvailableSongs({
-            hymn: songs.filter((song) => song.type === "hymn"),
-            contemporary: songs.filter((song) => song.type === "contemporary"),
-          });
-        }
-      } catch (error) {
-        console.error("Error loading songs:", error);
-      }
-    };
-
-    fetchSongs();
-  }, []); // Empty dependency array - only fetch once
 
   // Add this useEffect to fetch teams and assignments
   useEffect(() => {
@@ -642,7 +618,6 @@ const WorshipTeam = ({
                             }}
                             onEditTeam={() => handleEditTeam(item.date)}
                             customServices={customServices}
-                            availableSongs={availableSongs}
                             setServiceDetails={setServiceDetails}
                           />
                         </div>
@@ -660,7 +635,6 @@ const WorshipTeam = ({
                             serviceDetails={serviceDetails[item.date]}
                             setServiceDetails={setServiceDetails}
                             customServices={customServices}
-                            availableSongs={availableSongs}
                             team={assignments[item.date]?.team}
                             expanded={expanded[item.date]}
                             onToggleExpand={(date) => {

@@ -19,18 +19,13 @@ import { LoadingSpinner } from "../shared";
 import { fetchWithTimeout } from "../../lib/api-utils";
 import {
   applyPicksToElements,
+  labelForElement,
   SELECTABLE_SONG_TYPE,
 } from "@/lib/serviceElements";
+import { useSongCatalog } from "../../hooks/useSongCatalog";
 import { formatServiceDate } from "@/lib/avRotation";
 
-// Constants
-const hymnalVersions = [
-  { id: "cranberry", name: "Cranberry" },
-  { id: "green", name: "Green" },
-  { id: "blue", name: "Blue" },
-];
-
-// Add this function near the top of the file
+// Songs on this card already sung in the 4 weeks before the service.
 const checkForDuplicateSongs = async (songs, currentDate) => {
   const duplicates = [];
   const currentServiceDate = new Date(currentDate); // This might be the issue
@@ -99,80 +94,21 @@ const formatDuplicateWarning = (duplicates) => {
   };
 };
 
-// Add this function near the top
-const cleanSongSelections = (selections) => {
-  if (!selections) return {};
-
-  const cleanedSelections = {};
-  Object.entries(selections).forEach(([slot, selection]) => {
-    if (selection?.title) {
-      cleanedSelections[slot] = {
-        ...selection,
-        title: selection.title.trim(),
-        number: selection.number?.trim() || "",
-        hymnal: selection.hymnal?.trim() || "",
-        author: selection.author?.trim() || "",
-        sheetMusic: selection.sheetMusic?.trim() || "",
-        youtube: selection.youtube?.trim() || "",
-        notes: selection.notes?.trim() || "",
-      };
-    }
-  });
-  return cleanedSelections;
-};
-
-// INTERIM (Task 12 rewrites this card): the card still keys its song states
-// "song_N" by position, while the server stores picks by line id. These two
-// helpers translate at the edges, against the order of worship on screen.
-const songLinesOf = (details) =>
-  (details?.elements || []).filter((el) => el?.type === SELECTABLE_SONG_TYPE);
-
-const slotsFromPicks = (details, picks) => {
-  const slots = {};
-  songLinesOf(details).forEach((el, i) => {
-    if (el.id && picks?.[el.id]) slots[`song_${i}`] = picks[el.id];
-  });
-  return slots;
-};
-
-// Add near other helper functions
-const isValidSongData = (song) => {
-  if (!song) return false;
-
-  // For hymns, require at least title and number
-  if (song.type === "hymn") {
-    return Boolean(song.title && song.number);
-  }
-
-  // For contemporary songs, require at least title
-  return Boolean(song.title);
-};
-
-// Add this function near other helper functions
-const checkForMissingLinks = (songSelections) => {
-  const songsWithMissingLinks = songSelections
-    .filter((song) => song?.title) // Only check songs with titles
+// Picks whose song record is missing a link the team relies on.
+const checkForMissingLinks = (songs) =>
+  songs
+    .filter((song) => song?.title)
     .map((song) => {
       const missingLinks = [];
-
       if (song.type === "hymn") {
-        if (!song.sheetMusic) missingLinks.push("Hymnary.org");
-      } else {
-        // Contemporary
-        if (!song.sheetMusic) missingLinks.push("SongSelect");
+        if (!song.hymnaryLink) missingLinks.push("Hymnary.org");
+      } else if (!song.songSelectLink) {
+        missingLinks.push("SongSelect");
       }
-
-      if (!song.youtube) missingLinks.push("YouTube");
-
-      return {
-        title: song.title,
-        missingLinks,
-      };
+      if (!song.youtubeLink) missingLinks.push("YouTube");
+      return { title: song.title, missingLinks };
     })
     .filter((result) => result.missingLinks.length > 0);
-
-  return songsWithMissingLinks;
-};
 
 const formatLinkWarning = (songsWithMissingLinks) => {
   const details = songsWithMissingLinks.map((song) => {
@@ -185,6 +121,26 @@ const formatLinkWarning = (songsWithMissingLinks) => {
   };
 };
 
+// Card state: { [lineId]: { songId, notes } } from the server's picks.
+const cardPicksFrom = (picks) => {
+  const out = {};
+  Object.entries(picks || {}).forEach(([lineId, p]) => {
+    if (p?.songId)
+      out[lineId] = { songId: String(p.songId), notes: p.notes || "" };
+  });
+  return out;
+};
+
+// Song facts copied on the server's picks, by song id: shown until the
+// catalog has loaded.
+const factsFrom = (picks) => {
+  const out = {};
+  Object.values(picks || {}).forEach((p) => {
+    if (p?.songId) out[String(p.songId)] = { ...p, _id: String(p.songId) };
+  });
+  return out;
+};
+
 const ServiceSongSelector = ({
   date,
   currentUser,
@@ -195,7 +151,6 @@ const ServiceSongSelector = ({
   team,
   onEditTeam,
   customServices,
-  availableSongs,
   header,
   isMobile = false, // Add this prop
 }) => {
@@ -203,9 +158,11 @@ const ServiceSongSelector = ({
   Logger.setContext("ServiceSongSelector");
 
   const { confirm, ConfirmDialog } = useConfirm();
-  const serviceDetailsRef = useRef(serviceDetails);
-  serviceDetailsRef.current = serviceDetails;
-  const [serviceSongStates, setServiceSongStates] = useState({});
+  const { songs: catalog, addSong, replaceSong } = useSongCatalog();
+  // This card's unsaved picks. Only loaded on open/date change and after a
+  // save, so a background refresh never replaces someone's edits.
+  const [cardPicks, setCardPicks] = useState({});
+  const [pickFacts, setPickFacts] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   // Every service's current picks, for each card's "Last sung" line.
@@ -215,7 +172,7 @@ const ServiceSongSelector = ({
   const [alertMessage, setAlertMessage] = useState("");
   const [alertType, setAlertType] = useState("success");
   const [alertPosition, setAlertPosition] = useState({ x: 0, y: 0 });
-  const formRef = useRef(null); // Add this ref
+  const formRef = useRef(null);
 
   const loadAllServiceSongs = useCallback(async () => {
     try {
@@ -228,64 +185,82 @@ const ServiceSongSelector = ({
     }
   }, []);
 
-  // First, update useEffect for proper state initialization
-  // Update the useEffect that handles fetching selections
+  const applyServerPicks = useCallback((picks) => {
+    setCardPicks(cardPicksFrom(picks));
+    setPickFacts(factsFrom(picks));
+  }, []);
+
+  const loadCardPicks = useCallback(async () => {
+    setIsLoading(true);
+    try {
+      const response = await fetchWithTimeout(
+        `/api/service-songs?date=${date}`,
+      );
+      if (!response.ok) throw new Error("Failed to fetch selections");
+      const data = await response.json();
+      // `unplaced` is never shown on the card
+      applyServerPicks(data?.picks);
+    } catch (error) {
+      Logger.error("Failed to fetch selections:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [date, applyServerPicks]);
+
   useEffect(() => {
     if (!expanded) return;
-
-    const fetchSelections = async () => {
-      setIsLoading(true);
-      try {
-        const selectionsResponse = await fetchWithTimeout(
-          `/api/service-songs?date=${date}`,
-        );
-        if (!selectionsResponse.ok)
-          throw new Error("Failed to fetch selections");
-        const selectionsData = await selectionsResponse.json();
-
-        if (selectionsData?.picks) {
-          const current = serviceDetailsRef.current;
-          const cleanedSelections = cleanSongSelections(
-            slotsFromPicks(current?.[date] || current, selectionsData.picks),
-          );
-          setServiceSongStates(cleanedSelections);
-        }
-      } catch (error) {
-        Logger.error("Failed to fetch selections:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchSelections();
+    loadCardPicks();
     loadAllServiceSongs();
-  }, [expanded, date, loadAllServiceSongs]);
+  }, [expanded, loadCardPicks, loadAllServiceSongs]);
 
-  // Add near top of component
-  useEffect(() => {}, [date, serviceDetails]);
-  const handleSongStateUpdate = useCallback((slot, newState) => {
-    setServiceSongStates((prev) => {
-      // Create a clean state object preserving all existing valid song slots
-      const cleanState = {};
-      const songSlotRegex = /^song_\d+$/;
+  const songById = useCallback(
+    (songId) =>
+      (catalog || []).find((s) => s._id === songId) ||
+      pickFacts[songId] ||
+      null,
+    [catalog, pickFacts],
+  );
 
-      // Keep all existing slots that follow the song pattern
-      Object.keys(prev).forEach((key) => {
-        if (songSlotRegex.test(key) && prev[key]) {
-          cleanState[key] = prev[key];
-        }
-      });
+  const handlePick = useCallback((lineId, song) => {
+    setCardPicks((prev) => ({
+      ...prev,
+      [lineId]: { songId: String(song._id), notes: prev[lineId]?.notes || "" },
+    }));
+  }, []);
 
-      // Add new state
-      return {
-        ...cleanState,
-        [slot]: {
-          ...cleanState[slot],
-          ...newState,
-        },
-      };
+  const handleSongAdded = useCallback(
+    (lineId, song) => {
+      addSong({ ...song, _id: String(song._id) });
+      handlePick(lineId, song);
+    },
+    [addSong, handlePick],
+  );
+
+  const handleClear = useCallback((lineId) => {
+    setCardPicks((prev) => {
+      const next = { ...prev };
+      delete next[lineId];
+      return next;
     });
   }, []);
+
+  const handleNotesChange = useCallback((lineId, notes) => {
+    setCardPicks((prev) =>
+      prev[lineId] ? { ...prev, [lineId]: { ...prev[lineId], notes } } : prev,
+    );
+  }, []);
+
+  // A link saved to a song reaches the catalog, so every open pick of that
+  // song (on any card) shows it.
+  const handleLinksSaved = useCallback(
+    (song) => {
+      replaceSong(song);
+      setPickFacts((prev) =>
+        prev[song._id] ? { ...prev, [song._id]: song } : prev,
+      );
+    },
+    [replaceSong],
+  );
 
   // Add this helper function near your other helper functions
   const getReadingSections = (serviceDetails) => {
@@ -330,33 +305,16 @@ const ServiceSongSelector = ({
       });
   };
 
-  // Add this after getReadingSections
-  const getRequiredSongSections = (serviceDetails) => {
-    if (!serviceDetails?.elements) return [];
+  // The song lines of this service, by permanent line id.
+  const songLines = (serviceDetails?.elements || [])
+    .filter((el) => el?.type === SELECTABLE_SONG_TYPE && el.id)
+    .map((el) => ({ id: el.id, label: labelForElement(el) || "Song" }));
 
-    return serviceDetails.elements
-      .filter((element) => element.type === "song_hymn")
-      .map((element, index) => {
-        // Ensure we always have a numeric index for the ID
-        const songId = index.toString();
-
-        return {
-          id: `song_${songId}`, // Always use numeric index for consistency
-          label: element.content?.split(":")[0]?.trim() || "Song",
-          content: element.content || "",
-          reference: element.reference || "",
-          selection: element.selection || null,
-        };
-      });
-  };
-
-  // Memoize showAlertMessage
   const showAlertMessage = useCallback((message, type = "success") => {
     setAlertMessage(message);
     setAlertType(type);
     setShowAlert(true);
 
-    // Make sure we're finding the form correctly
     if (formRef.current) {
       const rect = formRef.current.getBoundingClientRect();
       setAlertPosition({
@@ -365,37 +323,27 @@ const ServiceSongSelector = ({
       });
     }
 
-    // Increase timeout and add cleanup
     const timeoutId = setTimeout(() => {
       setShowAlert(false);
-    }, 3000);
+    }, 4000);
 
     return () => clearTimeout(timeoutId);
-  }, []); // Empty dependency array since it only uses setState functions
+  }, []);
 
-  // Handle form submission
-  // Update the handleSubmit function to include duplicate song checking
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSaving(true);
 
     try {
-      // Check for duplicate songs before saving
-      // IMPORTANT: Sort the keys to ensure consistent order (song_0, song_1, song_2, etc.)
-      // Object.values() does NOT guarantee order, which can cause song order mismatches
-      const sortedKeys = Object.keys(serviceSongStates).sort((a, b) => {
-        const numA = parseInt(a.split("_")[1] || "0");
-        const numB = parseInt(b.split("_")[1] || "0");
-        return numA - numB;
-      });
-      const songSelections = sortedKeys.map((key) => serviceSongStates[key]);
-      const duplicates = await checkForDuplicateSongs(songSelections, date);
+      // Picks in the order of worship, for the warnings
+      const ordered = songLines
+        .map((line) => cardPicks[line.id])
+        .filter(Boolean)
+        .map((p) => ({ songId: p.songId, ...songById(p.songId) }));
 
+      const duplicates = await checkForDuplicateSongs(ordered, date);
       if (duplicates.length > 0) {
-        // Create warning message
         const warning = formatDuplicateWarning(duplicates);
-
-        // Show confirmation dialog
         const confirmUse = await confirm({
           title: "Duplicate Songs Detected",
           message: warning.message,
@@ -404,20 +352,12 @@ const ServiceSongSelector = ({
           confirmText: "Use Anyway",
           cancelText: "Cancel",
         });
-
-        if (!confirmUse) {
-          setIsSaving(false);
-          return; // Exit without saving if user cancels
-        }
+        if (!confirmUse) return;
       }
 
-      // Add missing links check
-      const songsWithMissingLinks = checkForMissingLinks(songSelections);
+      const songsWithMissingLinks = checkForMissingLinks(ordered);
       if (songsWithMissingLinks.length > 0) {
-        // Create warning message
         const warning = formatLinkWarning(songsWithMissingLinks);
-
-        // Show confirmation dialog
         const confirmSave = await confirm({
           title: "Missing Links",
           message: warning.message,
@@ -426,115 +366,58 @@ const ServiceSongSelector = ({
           confirmText: "Save Anyway",
           cancelText: "Cancel",
         });
-
-        if (!confirmSave) {
-          setIsSaving(false);
-          return; // Exit without saving if user cancels
-        }
+        if (!confirmSave) return;
       }
 
-      // Add this section to save songs to the songs collection.
-      // INTERIM: the returned song id is what the pick is saved by.
-      const songIdBySlot = {};
-      await Promise.all(
-        sortedKeys.map(async (slot) => {
-          const song = serviceSongStates[slot];
-          if (!isValidSongData(song)) return;
-
-          try {
-            const res = await fetchWithTimeout("/api/songs", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                title: song.title,
-                type: song.type,
-                number: song.number || "",
-                hymnal: song.hymnal || "",
-                author: song.author || "",
-                hymnaryLink: song.type === "hymn" ? song.sheetMusic : "",
-                songSelectLink:
-                  song.type === "contemporary" ? song.sheetMusic : "",
-                youtubeLink: song.youtube || "",
-                // No notes: they belong to this service, not the song
-                lastUpdated: new Date().toISOString(),
-              }),
-            });
-            const data = res?.ok ? await res.json() : null;
-            const id = data?.song?._id || song.songId;
-            if (id) songIdBySlot[slot] = String(id);
-          } catch (error) {
-            console.error(`Failed to save song: ${song.title}`, error);
-          }
-        }),
-      );
-
-      // FIXED: Update how we access service details
-      // First check if serviceDetails is an object with date keys or if it's already the data for this date
-      const serviceDetailsForDate = serviceDetails[date] || serviceDetails;
-
-      // Now check if we have elements
-      if (!serviceDetailsForDate?.elements) {
-        console.error("Service details structure:", serviceDetails);
-        throw new Error(`No service elements found for date: ${date}`);
-      }
-
-      // Picks go to the server by line id; the server writes the song lines
+      // The date's full set: a line left out goes back to awaiting.
       const picks = {};
-      songLinesOf(serviceDetailsForDate).forEach((el, i) => {
-        const slot = `song_${i}`;
-        const songId = songIdBySlot[slot] || serviceSongStates[slot]?.songId;
-        if (!el.id || !songId) return;
-        picks[el.id] = {
-          songId: String(songId),
-          notes: serviceSongStates[slot]?.notes || "",
-        };
+      Object.entries(cardPicks).forEach(([lineId, p]) => {
+        if (p?.songId)
+          picks[lineId] = { songId: p.songId, notes: p.notes || "" };
       });
 
-      const serviceSongsResponse = await fetchWithTimeout(
-        "/api/service-songs",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            date,
-            picks,
-            updatedBy: currentUser?.name,
-          }),
-        },
-      );
+      const response = await fetchWithTimeout("/api/service-songs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ date, picks, updatedBy: currentUser?.name }),
+      });
+      const result = await response.json().catch(() => ({}));
 
-      if (!serviceSongsResponse.ok) {
-        const failure = await serviceSongsResponse.json().catch(() => ({}));
-        throw new Error(failure?.error || "Failed to save to service_songs");
+      if (response.status === 409) {
+        showAlertMessage(
+          result?.error ||
+            "This line was removed by the pastor — your card will reload.",
+          "error",
+        );
+        loadCardPicks();
+        return;
       }
-      const saved = await serviceSongsResponse.json();
-      const updatedElements = applyPicksToElements(
-        serviceDetailsForDate.elements,
-        saved?.picks || picks,
-      );
+      if (!response.ok) {
+        throw new Error(result?.error || "Failed to save songs");
+      }
 
-      // Update local state - adapt based on the structure of serviceDetails
-      if (serviceDetails[date]) {
-        // If serviceDetails has dates as keys
-        setServiceDetails((prev) => ({
-          ...prev,
-          [date]: {
-            ...prev[date],
-            elements: updatedElements,
-          },
-        }));
-      } else {
-        // If serviceDetails is already for the current date
-        setServiceDetails((prev) => ({
-          ...prev,
-          elements: updatedElements,
-        }));
-      }
+      applyServerPicks(result?.picks);
+      // Show the saved songs on this date's lines right away; the server
+      // already wrote them, so the next refresh agrees.
+      setServiceDetails((prev) =>
+        prev?.[date]?.elements
+          ? {
+              ...prev,
+              [date]: {
+                ...prev[date],
+                elements: applyPicksToElements(
+                  prev[date].elements,
+                  result?.picks,
+                ),
+              },
+            }
+          : prev,
+      );
       showAlertMessage("Songs saved successfully");
       loadAllServiceSongs();
     } catch (error) {
       console.error("Error saving songs:", error);
-      showAlertMessage("Failed to save songs", "error");
+      showAlertMessage(error.message || "Failed to save songs", "error");
     } finally {
       setIsSaving(false);
     }
@@ -864,33 +747,32 @@ const ServiceSongSelector = ({
                 </div>
               ) : (
                 <>
-                  {getRequiredSongSections(serviceDetails).map((section) => (
-                    <SongSection
-                      key={section.id}
-                      slot={section.id}
-                      label={section.label}
-                      songState={
-                        serviceSongStates[section.id] || {
-                          type: "hymn",
-                          title: "",
-                          number: "",
-                          hymnal: "",
-                          author: "",
-                          sheetMusic: "",
-                          youtube: "",
-                          notes: "",
-                        }
-                      }
-                      onSongStateUpdate={handleSongStateUpdate}
-                      availableSongs={availableSongs}
-                      currentUser={currentUser}
-                      hymnalVersions={hymnalVersions}
-                      isMobile={isMobile}
-                      serviceSongs={allServiceSongs}
-                      serviceDate={date}
-                      today={formatServiceDate(new Date())}
-                    />
-                  ))}
+                  {songLines.map((line) => {
+                    const pick = cardPicks[line.id];
+                    const catalogSong =
+                      pick &&
+                      (catalog || []).find((s) => s._id === pick.songId);
+                    return (
+                      <SongSection
+                        key={line.id}
+                        lineId={line.id}
+                        label={line.label}
+                        song={pick ? songById(pick.songId) : null}
+                        linksEditable={Boolean(catalogSong)}
+                        notes={pick?.notes || ""}
+                        songs={catalog}
+                        onPick={handlePick}
+                        onClear={handleClear}
+                        onNotesChange={handleNotesChange}
+                        onSongAdded={handleSongAdded}
+                        onLinksSaved={handleLinksSaved}
+                        isMobile={isMobile}
+                        serviceSongs={allServiceSongs}
+                        serviceDate={date}
+                        today={formatServiceDate(new Date())}
+                      />
+                    );
+                  })}
                   <div className="flex justify-end">
                     <button
                       type="submit"
