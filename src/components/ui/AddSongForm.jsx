@@ -1,0 +1,267 @@
+import React, { useState } from "react";
+import { similarSongs } from "../../lib/songSearch";
+import {
+  cleanTitle,
+  titleKey,
+  withArtistSuffix,
+  MAIN_HYMNALS,
+  hymnalLabel,
+} from "../../lib/songIdentity";
+import { pickLabel } from "./SongPicker";
+
+const OTHER = "other";
+const NEW_NAME = "__new__";
+
+const AddSongForm = ({ initialTitle = "", songs, onCreated, onCancel }) => {
+  const [title, setTitle] = useState(initialTitle);
+  const [type, setType] = useState("hymn");
+  const [hymnal, setHymnal] = useState("cranberry");
+  const [otherChoice, setOtherChoice] = useState(NEW_NAME);
+  const [otherName, setOtherName] = useState("");
+  const [number, setNumber] = useState("");
+  const [author, setAuthor] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [errors, setErrors] = useState([]);
+  const [existing, setExisting] = useState(null);
+
+  const list = songs || [];
+  const cleaned = cleanTitle(title);
+  const key = titleKey(cleaned);
+  const similar = key ? similarSongs(list, cleaned) : [];
+  const isMain = type === "hymn" && hymnal !== OTHER;
+  const otherNames = [
+    ...new Set(
+      list
+        .filter(
+          (s) =>
+            s.type === "hymn" &&
+            s.hymnal &&
+            !MAIN_HYMNALS.some((h) => h.id === String(s.hymnal).toLowerCase()),
+        )
+        .map((s) => s.hymnal),
+    ),
+  ];
+  const matchesHymn = list.some(
+    (s) => s.type === "hymn" && titleKey(s.title) === key,
+  );
+  const hymnalValue =
+    hymnal !== OTHER
+      ? hymnal
+      : otherChoice === NEW_NAME
+        ? otherName.trim()
+        : otherChoice;
+
+  let missing = null;
+  if (!key) missing = "Enter a title";
+  else if (type === "hymn" && !hymnalValue) missing = "Enter the hymnal name";
+  else if (isMain && !number.trim()) missing = "This hymnal needs a number";
+  else if (type === "contemporary" && matchesHymn && !author.trim())
+    missing = "Add the artist — a hymn has this title";
+
+  const submit = async (e) => {
+    e.preventDefault();
+    if (missing || busy) return;
+    setBusy(true);
+    setErrors([]);
+    setExisting(null);
+    const body = { title: cleaned, type };
+    if (type === "hymn") {
+      body.hymnal = hymnalValue;
+      if (number.trim()) body.number = String(number).trim();
+    } else if (author.trim()) {
+      body.author = author.trim();
+    }
+    try {
+      const res = await fetch("/api/songs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (data.status === "created") onCreated(data.song);
+      else if (data.status === "exists") setExisting(data.song);
+      else setErrors(data.errors || [data.error || "Could not save the song"]);
+    } catch (err) {
+      setErrors([err.message || "Could not save the song"]);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <form onSubmit={submit} className="space-y-3 rounded border p-3">
+      <label className="block">
+        <span className="text-sm">Title</span>
+        <input
+          aria-label="Title"
+          className="w-full rounded border px-2 py-1"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+        />
+      </label>
+
+      <div className="flex gap-4" role="radiogroup" aria-label="Song type">
+        {[
+          ["hymn", "Hymn"],
+          ["contemporary", "Contemporary"],
+        ].map(([v, label]) => (
+          <label key={v} className="flex items-center gap-1">
+            <input
+              type="radio"
+              name="song-type"
+              checked={type === v}
+              onChange={() => setType(v)}
+            />
+            {label}
+          </label>
+        ))}
+      </div>
+
+      {type === "hymn" && (
+        <>
+          <label className="block">
+            <span className="text-sm">Hymnal</span>
+            <select
+              aria-label="Hymnal"
+              className="w-full rounded border px-2 py-1"
+              value={hymnal}
+              onChange={(e) => setHymnal(e.target.value)}
+            >
+              {MAIN_HYMNALS.map((h) => (
+                <option key={h.id} value={h.id}>
+                  {h.name}
+                </option>
+              ))}
+              <option value={OTHER}>Other hymnal…</option>
+            </select>
+          </label>
+          {hymnal === OTHER && (
+            <div className="space-y-1">
+              {otherNames.length > 0 && (
+                <select
+                  aria-label="Other hymnal name"
+                  className="w-full rounded border px-2 py-1"
+                  value={otherChoice}
+                  onChange={(e) => setOtherChoice(e.target.value)}
+                >
+                  {otherNames.map((n) => (
+                    <option key={n} value={n}>
+                      {hymnalLabel(n)}
+                    </option>
+                  ))}
+                  <option value={NEW_NAME}>New name…</option>
+                </select>
+              )}
+              {(otherNames.length === 0 || otherChoice === NEW_NAME) && (
+                <input
+                  aria-label="New hymnal name"
+                  className="w-full rounded border px-2 py-1"
+                  placeholder="Hymnal name"
+                  value={otherName}
+                  onChange={(e) => setOtherName(e.target.value)}
+                />
+              )}
+            </div>
+          )}
+          <label className="block">
+            <span className="text-sm">
+              Number{isMain ? " (required)" : " (optional)"}
+            </span>
+            <input
+              aria-label="Number"
+              className="w-full rounded border px-2 py-1"
+              value={number}
+              onChange={(e) => setNumber(e.target.value)}
+            />
+          </label>
+        </>
+      )}
+
+      {type === "contemporary" && (
+        <label className="block">
+          <span className="text-sm">
+            Artist{matchesHymn ? " (required)" : ""}
+          </span>
+          <input
+            aria-label="Artist"
+            className="w-full rounded border px-2 py-1"
+            value={author}
+            onChange={(e) => setAuthor(e.target.value)}
+          />
+        </label>
+      )}
+
+      {similar.length > 0 && (
+        <div className="rounded bg-yellow-50 p-2 text-sm">
+          <div>Did you mean…?</div>
+          <ul>
+            {similar.map((s) => (
+              <li
+                key={s._id}
+                className="flex items-center justify-between gap-2"
+              >
+                <span>{pickLabel(s)}</span>
+                <button
+                  type="button"
+                  className="text-blue-700 underline"
+                  onClick={() => onCreated(s)}
+                >
+                  Use this one
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {cleaned && (
+        <div className="text-sm text-gray-600">
+          Will be saved as:{" "}
+          {type === "contemporary" && matchesHymn && author.trim()
+            ? withArtistSuffix(cleaned, author.trim())
+            : cleaned}
+        </div>
+      )}
+
+      {existing && (
+        <div className="rounded bg-blue-50 p-2 text-sm">
+          <div>That song is already in the database:</div>
+          <div className="flex items-center justify-between gap-2">
+            <span>{pickLabel(existing)}</span>
+            <button
+              type="button"
+              className="text-blue-700 underline"
+              onClick={() => onCreated(existing)}
+            >
+              Use this one
+            </button>
+          </div>
+        </div>
+      )}
+
+      {errors.length > 0 && (
+        <ul role="alert" className="text-sm text-red-700">
+          {errors.map((m) => (
+            <li key={m}>{m}</li>
+          ))}
+        </ul>
+      )}
+
+      <div className="flex justify-end gap-2">
+        <button type="button" onClick={onCancel}>
+          Cancel
+        </button>
+        <button
+          type="submit"
+          disabled={Boolean(missing) || busy}
+          title={missing || undefined}
+          className="rounded bg-blue-600 px-3 py-1 text-white disabled:opacity-50"
+        >
+          Save song
+        </button>
+      </div>
+    </form>
+  );
+};
+
+export default AddSongForm;
