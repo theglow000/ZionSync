@@ -58,7 +58,7 @@ export function useSongCatalog() {
     let live = true;
     listeners.add(setSongs);
     loadCatalog().then(
-      (list) => live && setSongs(list),
+      () => live && setSongs(catalog),
       (e) => live && setError(e),
     );
     return () => {

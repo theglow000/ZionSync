@@ -31,6 +31,8 @@ it("shares added and replaced songs with other hook instances and remounts", asy
   expect(b.result.current.songs[1].title).toBe("C");
   a.unmount();
   const c = renderHook(() => useSongCatalog());
-  await waitFor(() => expect(c.result.current.songs).toHaveLength(2));
+  await act(async () => {});
+  expect(c.result.current.songs).toHaveLength(2);
+  expect(c.result.current.songs[1].title).toBe("C");
   expect(global.fetch).toHaveBeenCalledTimes(1);
 });
