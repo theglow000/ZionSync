@@ -5,10 +5,10 @@
  */
 import { parseServiceDate } from "./avRotation";
 import { serviceDayName } from "./serviceDayName";
+import { titleKey } from "./songIdentity";
 
 /** Same song despite case, spacing and punctuation differences. */
-export const normalizeTitle = (title) =>
-  (title || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+export const normalizeTitle = titleKey;
 
 /**
  * @param {Array<{date: string, selections: object}>} serviceSongs every
