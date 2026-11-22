@@ -56,7 +56,7 @@ export async function syncSongUsageForDate(
   const wanted = new Map(); // songId hex -> pick
   for (const pick of Object.values(picks || {})) {
     const id = toId(pick?.songId);
-    if (id && !wanted.has(pick.songId)) wanted.set(pick.songId, pick);
+    if (id && !wanted.has(id.toHexString())) wanted.set(id.toHexString(), pick);
   }
 
   const window = dayWindow(dateStr);

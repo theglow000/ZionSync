@@ -73,6 +73,55 @@ describe("POST /api/song-usage by songId", () => {
     ).toBe(1);
   });
 
+  test("a manual add leaves another song's use that day, and its count, intact", async () => {
+    const mk = async (title, n) => {
+      const _id = new ObjectId();
+      await mockMongo.db.collection("songs").insertOne({
+        _id,
+        title,
+        type: "hymn",
+        identity: [title],
+        usageCount: n,
+      });
+      return _id;
+    };
+    const x = await mk("X", 1);
+    const y = await mk("Y", 0);
+    await mockMongo.db.collection("song_usage").insertOne({
+      songId: x,
+      title: "X",
+      type: "hymn",
+      uses: [
+        {
+          dateUsed: new Date(Date.UTC(2026, 3, 5, 12)),
+          service: "communion",
+          addedBy: "",
+        },
+      ],
+    });
+    const post = () =>
+      POST(
+        new Request("http://localhost/api/song-usage", {
+          method: "POST",
+          body: JSON.stringify({
+            songId: y.toHexString(),
+            date: "4/5/26",
+            service: "communion",
+          }),
+        }),
+      );
+    await post();
+    await post(); // repeating does not double-count Y
+    const xDoc = await mockMongo.db
+      .collection("song_usage")
+      .findOne({ songId: x });
+    expect(xDoc.uses).toHaveLength(1);
+    const count = async (id) =>
+      (await mockMongo.db.collection("songs").findOne({ _id: id })).usageCount;
+    expect(await count(x)).toBe(1);
+    expect(await count(y)).toBe(1);
+  });
+
   test("a title with no songId is rejected", async () => {
     const res = await POST(
       new Request("http://localhost/api/song-usage", {

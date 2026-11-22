@@ -111,15 +111,11 @@ export async function POST(request) {
       return NextResponse.json({ message: "Song not found" }, { status: 404 });
     }
 
-    // Replace any earlier entry for this service on that date
-    await db.collection("song_usage").updateMany(
-      { "uses.dateUsed": window, "uses.service": validatedData.service },
-      {
-        $pull: {
-          uses: { dateUsed: window, service: validatedData.service },
-        },
-      },
-    );
+    // Only this song's own entry for that date is replaced; other songs
+    // sung the same day are never touched.
+    await db
+      .collection("song_usage")
+      .updateOne({ songId }, { $pull: { uses: { dateUsed: window } } });
 
     const result = await db.collection("song_usage").updateOne(
       { songId },
@@ -136,15 +132,7 @@ export async function POST(request) {
       { upsert: true },
     );
 
-    // The pull above can touch other songs; keep every count honest
-    const touched = await db
-      .collection("song_usage")
-      .find({ songId: { $exists: true }, "uses.dateUsed": window })
-      .toArray();
-    await refreshSongStats(db, [
-      songId,
-      ...touched.map((d) => d.songId).filter((id) => !id.equals(songId)),
-    ]);
+    await refreshSongStats(db, [songId]);
 
     return NextResponse.json(result);
   } catch (e) {
