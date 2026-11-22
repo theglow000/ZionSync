@@ -38,14 +38,24 @@ describe("SongPicker", () => {
     expect(onPick).toHaveBeenCalledWith(songs[1]);
   });
 
-  it("offers add-new for an unknown title and saves nothing on blur", () => {
-    const { onPick, onAddNew } = setup();
+  it("typing without choosing saves nothing, even after leaving the box", () => {
+    const { onPick, onAddNew, onClear } = setup();
     fireEvent.change(box(), { target: { value: "Xyz Unknown Song" } });
+    expect(screen.getByText("+ Add as new song")).toBeInTheDocument();
     fireEvent.blur(box());
     expect(onPick).not.toHaveBeenCalled();
     expect(onAddNew).not.toHaveBeenCalled();
+    expect(onClear).not.toHaveBeenCalled();
+    expect(box()).toHaveValue("Xyz Unknown Song");
+    expect(screen.queryByLabelText("Clear song")).toBeNull();
+  });
+
+  it("offers add-new for an unknown title and reports the typed text", () => {
+    const { onPick, onAddNew } = setup();
+    fireEvent.change(box(), { target: { value: "Xyz Unknown Song" } });
     fireEvent.mouseDown(screen.getByText("+ Add as new song"));
     expect(onAddNew).toHaveBeenCalledWith("Xyz Unknown Song");
+    expect(onPick).not.toHaveBeenCalled();
   });
 
   it("hides add-new when the title already exists or is too short", () => {

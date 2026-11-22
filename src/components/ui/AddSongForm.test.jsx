@@ -92,3 +92,17 @@ describe("AddSongForm", () => {
     expect(screen.getByText("Save song")).toBeEnabled();
   });
 });
+
+it("clears the exists panel when a field changes", async () => {
+  respond({ status: "exists", song: songs[0] });
+  setup({ initialTitle: "Some Hymn" });
+  fireEvent.change(screen.getByLabelText("Number"), {
+    target: { value: "779" },
+  });
+  fireEvent.click(screen.getByText("Save song"));
+  await screen.findByText("Use this one");
+  fireEvent.change(screen.getByLabelText("Number"), {
+    target: { value: "780" },
+  });
+  expect(screen.queryByText(/already in the database/)).toBeNull();
+});

@@ -20,3 +20,17 @@ it("fetches once for all callers and supports add/replace", async () => {
   act(() => a.result.current.replaceSong({ _id: "2", title: "C" }));
   expect(a.result.current.songs[1].title).toBe("C");
 });
+
+it("shares added and replaced songs with other hook instances and remounts", async () => {
+  const a = renderHook(() => useSongCatalog());
+  const b = renderHook(() => useSongCatalog());
+  await waitFor(() => expect(b.result.current.songs).toHaveLength(1));
+  act(() => a.result.current.addSong({ _id: "2", title: "B" }));
+  expect(b.result.current.songs).toHaveLength(2);
+  act(() => a.result.current.replaceSong({ _id: "2", title: "C" }));
+  expect(b.result.current.songs[1].title).toBe("C");
+  a.unmount();
+  const c = renderHook(() => useSongCatalog());
+  await waitFor(() => expect(c.result.current.songs).toHaveLength(2));
+  expect(global.fetch).toHaveBeenCalledTimes(1);
+});

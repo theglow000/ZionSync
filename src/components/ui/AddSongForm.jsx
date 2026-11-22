@@ -24,6 +24,12 @@ const AddSongForm = ({ initialTitle = "", songs, onCreated, onCancel }) => {
   const [errors, setErrors] = useState([]);
   const [existing, setExisting] = useState(null);
 
+  const edit = (setter) => (e) => {
+    setter(e.target.value);
+    setErrors([]);
+    setExisting(null);
+  };
+
   const list = songs || [];
   const cleaned = cleanTitle(title);
   const key = titleKey(cleaned);
@@ -96,7 +102,7 @@ const AddSongForm = ({ initialTitle = "", songs, onCreated, onCancel }) => {
           aria-label="Title"
           className="w-full rounded border px-2 py-1"
           value={title}
-          onChange={(e) => setTitle(e.target.value)}
+          onChange={edit(setTitle)}
         />
       </label>
 
@@ -110,7 +116,11 @@ const AddSongForm = ({ initialTitle = "", songs, onCreated, onCancel }) => {
               type="radio"
               name="song-type"
               checked={type === v}
-              onChange={() => setType(v)}
+              onChange={() => {
+                setType(v);
+                setErrors([]);
+                setExisting(null);
+              }}
             />
             {label}
           </label>
@@ -125,7 +135,7 @@ const AddSongForm = ({ initialTitle = "", songs, onCreated, onCancel }) => {
               aria-label="Hymnal"
               className="w-full rounded border px-2 py-1"
               value={hymnal}
-              onChange={(e) => setHymnal(e.target.value)}
+              onChange={edit(setHymnal)}
             >
               {MAIN_HYMNALS.map((h) => (
                 <option key={h.id} value={h.id}>
@@ -142,7 +152,7 @@ const AddSongForm = ({ initialTitle = "", songs, onCreated, onCancel }) => {
                   aria-label="Other hymnal name"
                   className="w-full rounded border px-2 py-1"
                   value={otherChoice}
-                  onChange={(e) => setOtherChoice(e.target.value)}
+                  onChange={edit(setOtherChoice)}
                 >
                   {otherNames.map((n) => (
                     <option key={n} value={n}>
@@ -158,7 +168,7 @@ const AddSongForm = ({ initialTitle = "", songs, onCreated, onCancel }) => {
                   className="w-full rounded border px-2 py-1"
                   placeholder="Hymnal name"
                   value={otherName}
-                  onChange={(e) => setOtherName(e.target.value)}
+                  onChange={edit(setOtherName)}
                 />
               )}
             </div>
@@ -171,7 +181,7 @@ const AddSongForm = ({ initialTitle = "", songs, onCreated, onCancel }) => {
               aria-label="Number"
               className="w-full rounded border px-2 py-1"
               value={number}
-              onChange={(e) => setNumber(e.target.value)}
+              onChange={edit(setNumber)}
             />
           </label>
         </>
@@ -186,7 +196,7 @@ const AddSongForm = ({ initialTitle = "", songs, onCreated, onCancel }) => {
             aria-label="Artist"
             className="w-full rounded border px-2 py-1"
             value={author}
-            onChange={(e) => setAuthor(e.target.value)}
+            onChange={edit(setAuthor)}
           />
         </label>
       )}

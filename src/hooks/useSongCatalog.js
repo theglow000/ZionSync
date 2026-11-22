@@ -1,11 +1,21 @@
 import { useState, useEffect, useCallback } from "react";
 
-// One fetch per page load, shared by every caller.
+// One fetch per page load, shared by every caller. The loaded list also lives
+// at module level so adds/replaces reach every hook instance and remounts.
 let catalogPromise = null;
+let catalog = null;
+const listeners = new Set();
 
-/** Test-only: forget the shared fetch. */
+const publish = (next) => {
+  catalog = next;
+  listeners.forEach((fn) => fn(next));
+};
+
+/** Test-only: forget the shared fetch and list. */
 export function resetSongCatalogForTests() {
   catalogPromise = null;
+  catalog = null;
+  listeners.clear();
 }
 
 function loadCatalog() {
@@ -15,7 +25,15 @@ function loadCatalog() {
         if (!res.ok) throw new Error(`Catalog request failed (${res.status})`);
         return res.json();
       })
-      .then((body) => body.songs || [])
+      .then((body) => {
+        // Songs added while the fetch was in flight win over the fetched copy.
+        const fetched = body.songs || [];
+        const extra = (catalog || []).filter(
+          (s) => !fetched.some((f) => f._id === s._id),
+        );
+        publish([...fetched, ...extra]);
+        return catalog;
+      })
       .catch((e) => {
         catalogPromise = null; // let the next caller retry
         throw e;
@@ -24,37 +42,37 @@ function loadCatalog() {
   return catalogPromise;
 }
 
+const addSong = (song) => {
+  const list = catalog || [];
+  if (!list.some((s) => s._id === song._id)) publish([...list, song]);
+};
+const replaceSong = (song) => {
+  if (catalog) publish(catalog.map((s) => (s._id === song._id ? song : s)));
+};
+
 export function useSongCatalog() {
-  const [songs, setSongs] = useState(null);
+  const [songs, setSongs] = useState(catalog);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     let live = true;
+    listeners.add(setSongs);
     loadCatalog().then(
       (list) => live && setSongs(list),
       (e) => live && setError(e),
     );
     return () => {
       live = false;
+      listeners.delete(setSongs);
     };
   }, []);
 
-  const addSong = useCallback(
-    (song) =>
-      setSongs((prev) =>
-        prev && !prev.some((s) => s._id === song._id) ? [...prev, song] : prev,
-      ),
-    [],
-  );
-  const replaceSong = useCallback(
-    (song) =>
-      setSongs((prev) =>
-        prev ? prev.map((s) => (s._id === song._id ? song : s)) : prev,
-      ),
-    [],
-  );
-
-  return { songs, error, addSong, replaceSong };
+  return {
+    songs,
+    error,
+    addSong: useCallback(addSong, []),
+    replaceSong: useCallback(replaceSong, []),
+  };
 }
 
 export default useSongCatalog;
