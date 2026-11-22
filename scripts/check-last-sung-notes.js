@@ -18,10 +18,10 @@ const main = async () => {
   let same = 0,
     differ = 0;
   for (const doc of docs)
-    for (const sel of Object.values(doc.selections || {})) {
+    for (const sel of Object.values(doc.picks || {})) {
       const typed = (sel?.notes || "").match(/^Last (?:sung|used) (.+?)\.?$/im);
       if (!typed) continue;
-      const prev = findPreviousUse(docs, sel.title, doc.date);
+      const prev = findPreviousUse(docs, sel.songId, doc.date);
       const d = prev ? describePreviousUse(prev, doc.date) : null;
       const computed = d
         ? `${d.date}${d.dayName ? `, ${d.dayName}` : ""}`

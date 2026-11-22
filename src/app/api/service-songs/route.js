@@ -257,7 +257,12 @@ export async function POST(request) {
     // Song history follows the selections exactly (adds and swaps alike).
     // Advisory data: a failure here must not fail the save itself.
     try {
-      await syncSongUsageForDate(db, body.date, body.selections, {
+      // TODO(Task 7): replaced by pickStore.savePicks. Until then only
+      // selections that already carry a songId can be recorded.
+      const picks = Object.fromEntries(
+        Object.entries(body.selections || {}).filter(([, s]) => s?.songId),
+      );
+      await syncSongUsageForDate(db, body.date, picks, {
         service: serviceDetails?.type || "",
         addedBy: body.updatedBy || "",
       });

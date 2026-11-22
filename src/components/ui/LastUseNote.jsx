@@ -12,16 +12,16 @@ import {
  * other teams adding or swapping songs on earlier dates.
  */
 const LastUseNote = ({
-  title,
+  songId,
   serviceSongs,
   serviceDate,
   today,
   notesEmpty,
   onCopyNotes,
 }) => {
-  if (!title?.trim() || !serviceSongs || !serviceDate) return null;
+  if (!songId || !serviceSongs || !serviceDate) return null;
 
-  const prev = findPreviousUse(serviceSongs, title, serviceDate);
+  const prev = findPreviousUse(serviceSongs, songId, serviceDate);
   if (!prev) {
     return <p className="text-xs text-gray-500">No earlier record</p>;
   }

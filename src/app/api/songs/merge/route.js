@@ -3,11 +3,19 @@ import clientPromise from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
 import { readJsonBody } from "@/lib/apiSchemas";
 import { normalizeTitle } from "@/lib/songHistory";
-import {
-  refreshSongStats,
-  syncSongUsageForDate,
-  titlePattern,
-} from "@/lib/songUsageSync";
+import { refreshSongStats } from "@/lib/songUsageSync";
+import { escapeRegex } from "@/lib/escapeRegex";
+
+// TODO(Task 9): merge is rewritten on song ids; this legacy title match
+// (moved here from songUsageSync) goes with it.
+const SEPARATOR = "[^a-z0-9]*";
+const titlePattern = (key) => {
+  if (!/^[a-z0-9]+$/.test(key))
+    throw new Error("titlePattern expects a normalized title");
+  const body = key.split("").map(escapeRegex).join(SEPARATOR);
+  // nosemgrep: detect-non-literal-regexp -- input validated above
+  return new RegExp(`^${SEPARATOR}${body}${SEPARATOR}$`, "i");
+};
 
 // A merge re-syncs every service that used the song
 export const maxDuration = 60;
@@ -101,7 +109,7 @@ export async function POST(request) {
       _id: new ObjectId(sourceId),
     });
     // The merged history may never have needed a re-sync above
-    await refreshSongStats(db, new Set([targetSong.title]));
+    await refreshSongStats(db, [targetSong._id]);
 
     return NextResponse.json({
       success: true,
@@ -132,15 +140,6 @@ async function renamePicks(db, sourceSong, targetSong) {
     .collection("serviceDetails")
     .find({ "elements.selection.title": titlePattern(from) })
     .toArray();
-  const typeByDate = Object.fromEntries(
-    (
-      await db
-        .collection("serviceDetails")
-        .find({}, { projection: { date: 1, type: 1 } })
-        .toArray()
-    ).map((d) => [d.date, d.type || ""]),
-  );
-
   const services = await db
     .collection("service_songs")
     .find({}, { projection: { date: 1, selections: 1 } })
@@ -155,16 +154,6 @@ async function renamePicks(db, sourceSong, targetSong) {
     await db
       .collection("service_songs")
       .updateOne({ date: service.date }, { $set });
-    try {
-      const selections = { ...service.selections };
-      for (const key of Object.keys($set))
-        selections[key.replace("selections.", "")] = $set[key];
-      await syncSongUsageForDate(db, service.date, selections, {
-        service: typeByDate[service.date] || "",
-      });
-    } catch (syncError) {
-      console.error("Song history sync failed:", syncError);
-    }
   }
 
   for (const doc of details) {

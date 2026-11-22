@@ -6,21 +6,25 @@ import LastUseNote from "./LastUseNote";
 const serviceSongs = [
   {
     date: "2/8/26",
-    selections: {
-      song_0: {
+    picks: {
+      ln_0: {
+        songId: "aa",
         title: "This Little Light of Mine",
         notes:
           "Last sung January 18, 2026.\nVerses 1 and 2\nSing through twice.",
       },
     },
   },
-  { date: "11/15/26", selections: { song_1: { title: "Holy Spirit" } } },
+  {
+    date: "11/15/26",
+    picks: { ln_1: { songId: "bb", title: "Holy Spirit" } },
+  },
 ];
 
 const renderNote = (props) =>
   render(
     <LastUseNote
-      title="This Little Light of Mine"
+      songId="aa"
       serviceSongs={serviceSongs}
       serviceDate="10/18/26"
       today="10/13/26"
@@ -40,21 +44,21 @@ describe("LastUseNote", () => {
   });
 
   test("a use still ahead of today reads Scheduled", () => {
-    renderNote({ title: "Holy Spirit", serviceDate: "12/20/26" });
+    renderNote({ songId: "bb", serviceDate: "12/20/26" });
     expect(
       screen.getByText(/^Scheduled November 15, 2026/),
     ).toBeInTheDocument();
   });
 
   test("a song with no history says so without claiming 'never'", () => {
-    renderNote({ title: "Brand New Song" });
+    renderNote({ songId: "zz" });
     expect(screen.getByText("No earlier record")).toBeInTheDocument();
   });
 
   test("renders nothing until the history has loaded, or with no title", () => {
     const { container } = renderNote({ serviceSongs: null });
     expect(container).toBeEmptyDOMElement();
-    const { container: c2 } = renderNote({ title: "  " });
+    const { container: c2 } = renderNote({ songId: "" });
     expect(c2).toBeEmptyDOMElement();
   });
 

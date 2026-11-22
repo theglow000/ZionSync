@@ -211,7 +211,12 @@ export async function POST(request) {
       const saved = await db
         .collection("service_songs")
         .findOne({ date: serviceDate });
-      await syncSongUsageForDate(db, serviceDate, saved?.selections || {}, {
+      // TODO(Task 7): replaced by pickStore. Only selections with a songId
+      // can be recorded until then.
+      const picks = Object.fromEntries(
+        Object.entries(saved?.selections || {}).filter(([, s]) => s?.songId),
+      );
+      await syncSongUsageForDate(db, serviceDate, picks, {
         service: serviceDetails.type || "",
         addedBy: "Reference Panel",
       });

@@ -316,7 +316,7 @@ const SongSection = ({
         </div>
 
         <LastUseNote
-          title={songState.title}
+          songId={songState.songId}
           serviceSongs={serviceSongs}
           serviceDate={serviceDate}
           today={today}

@@ -3,12 +3,9 @@
  */
 import { POST } from "./route";
 
-const mockSync = jest.fn().mockResolvedValue(undefined);
 const mockRefresh = jest.fn().mockResolvedValue(undefined);
 jest.mock("@/lib/songUsageSync", () => ({
-  syncSongUsageForDate: (...args) => mockSync(...args),
   refreshSongStats: (...args) => mockRefresh(...args),
-  titlePattern: jest.requireActual("@/lib/songUsageSync").titlePattern,
 }));
 
 const SOURCE = "aaaaaaaaaaaaaaaaaaaaaaaa";
@@ -46,7 +43,6 @@ const merge = () =>
 
 describe("POST /api/songs/merge", () => {
   beforeEach(() => {
-    mockSync.mockClear();
     mockRefresh.mockClear();
     mockWrites.length = 0;
     mockState.song_usage = [];
@@ -111,10 +107,6 @@ describe("POST /api/songs/merge", () => {
     expect(details[2].$set["elements.0.content"]).toBe(
       "Opening Hymn: Shine, Jesus, Shine",
     );
-
-    // History re-synced for the renamed date only
-    expect(mockSync).toHaveBeenCalledTimes(1);
-    expect(mockSync.mock.calls[0][1]).toBe("3/15/26");
   });
 
   test("renamed picks take the kept song's links; history keeps the service type", async () => {
@@ -127,13 +119,12 @@ describe("POST /api/songs/merge", () => {
     expect(picks[2].$set["selections.song_0"].youtube).toBe(
       "https://youtu.be/kept",
     );
-    expect(mockSync.mock.calls[0][3]).toMatchObject({ service: "communion" });
   });
 
-  test("kept song's usage count and rotation are recomputed after the merge", async () => {
+  test("kept song's usage count is recomputed after the merge", async () => {
     await merge();
     expect(mockRefresh).toHaveBeenCalledTimes(1);
-    expect([...mockRefresh.mock.calls[0][1]]).toEqual(["Shine, Jesus, Shine"]);
+    expect([...mockRefresh.mock.calls[0][1]]).toEqual([TARGET]);
   });
 
   test("REGRESSION: two records with the exact same title never lose their history", async () => {

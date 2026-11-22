@@ -11,6 +11,7 @@ test("on a phone, copying last time's notes opens the notes box to show them", (
       label="Opening Hymn"
       songState={{
         type: "hymn",
+        songId: "aa",
         title: "A",
         number: "",
         hymnal: "",
@@ -26,7 +27,9 @@ test("on a phone, copying last time's notes opens the notes box to show them", (
       serviceSongs={[
         {
           date: "2/8/26",
-          selections: { song_0: { title: "A", notes: "Verses 1 and 2" } },
+          picks: {
+            ln_0: { songId: "aa", title: "A", notes: "Verses 1 and 2" },
+          },
         },
       ]}
       serviceDate="10/18/26"

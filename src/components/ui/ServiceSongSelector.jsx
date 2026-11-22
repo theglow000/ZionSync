@@ -32,11 +32,11 @@ const checkForDuplicateSongs = async (songs, currentDate) => {
   const duplicates = [];
   const currentServiceDate = new Date(currentDate); // This might be the issue
   for (const song of songs) {
-    if (!song?.title) continue;
+    if (!song?.songId) continue;
 
     try {
       const response = await fetchWithTimeout(
-        `/api/song-usage?title=${encodeURIComponent(song.title)}&months=1`,
+        `/api/song-usage?songId=${encodeURIComponent(song.songId)}&months=1`,
       );
       if (!response.ok) {
         console.error(

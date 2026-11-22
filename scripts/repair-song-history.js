@@ -159,7 +159,10 @@ const main = async () => {
   }
 
   for (const s of serviceSongs) {
-    await syncSongUsageForDate(db, s.date, s.selections, {
+    // Legacy repair (done 2026-10): history is keyed by songId now, so only
+    // services already converted to picks can be re-synced.
+    if (!s.picks) continue;
+    await syncSongUsageForDate(db, s.date, s.picks, {
       service: typeByDate[s.date] || "",
       addedBy: "history repair 2026-10",
     });

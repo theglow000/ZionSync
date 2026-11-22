@@ -167,7 +167,7 @@ const SongDatabase = () => {
     try {
       // First check if the song has usage history
       const usageResponse = await fetchWithTimeout(
-        `/api/song-usage?title=${encodeURIComponent(selectedSong.title)}`,
+        `/api/song-usage?songId=${selectedSong._id}`,
       );
 
       if (usageResponse.ok) {

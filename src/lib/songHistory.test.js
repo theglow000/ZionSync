@@ -8,8 +8,11 @@ import {
 
 const svc = (date, ...songs) => ({
   date,
-  selections: Object.fromEntries(
-    songs.map(([title, notes = ""], i) => [`song_${i}`, { title, notes }]),
+  picks: Object.fromEntries(
+    songs.map(([songId, notes = "", title = "stored copy"], i) => [
+      `ln_${i}`,
+      { songId, title, notes },
+    ]),
   ),
 });
 
@@ -24,39 +27,45 @@ describe("normalizeTitle", () => {
 
 describe("findPreviousUse", () => {
   const docs = [
-    svc("2/8/26", ["This Little Light of Mine", "Verses 1 and 2"]),
-    svc("3/22/26", ["Something Else"]),
-    svc("12/20/26", ["This little light of mine"]),
-    svc("1/18/26", ["This Little Light of Mine", "Older"]),
+    svc("2/8/26", ["aa", "Verses 1 and 2", "Old Spelling"]),
+    svc("3/22/26", ["bb"]),
+    svc("12/20/26", ["aa"]),
+    svc("1/18/26", ["aa", "Older"]),
   ];
 
   test("returns the latest service strictly before this one", () => {
-    expect(
-      findPreviousUse(docs, "This Little Light of Mine", "10/18/26"),
-    ).toEqual({ date: "2/8/26", notes: "Verses 1 and 2" });
+    expect(findPreviousUse(docs, "aa", "10/18/26")).toEqual({
+      date: "2/8/26",
+      notes: "Verses 1 and 2",
+    });
+  });
+
+  test("matches by songId even when the stored title copy differs", () => {
+    const d = [svc("2/8/26", ["aa", "n", "Completely Different Title"])];
+    expect(findPreviousUse(d, "aa", "3/1/26").date).toBe("2/8/26");
+    expect(findPreviousUse(d, "bb", "3/1/26")).toBeNull();
   });
 
   test("a later service is not 'previous', and the service itself is skipped", () => {
-    expect(
-      findPreviousUse(docs, "this little light of mine", "2/8/26"),
-    ).toEqual({ date: "1/18/26", notes: "Older" });
+    expect(findPreviousUse(docs, "aa", "2/8/26")).toEqual({
+      date: "1/18/26",
+      notes: "Older",
+    });
   });
 
   test("is fluid: a team adding the song in between changes the answer", () => {
-    const later = [...docs, svc("11/15/26", ["This Little Light of Mine"])];
-    expect(
-      findPreviousUse(later, "This Little Light of Mine", "12/20/26").date,
-    ).toBe("11/15/26");
+    const later = [...docs, svc("11/15/26", ["aa"])];
+    expect(findPreviousUse(later, "aa", "12/20/26").date).toBe("11/15/26");
   });
 
-  test("null when the song has no earlier service, or no title", () => {
-    expect(findPreviousUse(docs, "Unknown Song", "12/20/26")).toBeNull();
+  test("null when the song has no earlier service, or no id", () => {
+    expect(findPreviousUse(docs, "zz", "12/20/26")).toBeNull();
     expect(findPreviousUse(docs, "", "12/20/26")).toBeNull();
   });
 
   test("years compare as dates, not text", () => {
-    const d = [svc("12/28/25", ["A"]), svc("1/4/26", ["A"])];
-    expect(findPreviousUse(d, "A", "2/1/26").date).toBe("1/4/26");
+    const d = [svc("12/28/25", ["a"]), svc("1/4/26", ["a"])];
+    expect(findPreviousUse(d, "a", "2/1/26").date).toBe("1/4/26");
   });
 });
 

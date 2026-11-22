@@ -99,12 +99,15 @@ describe("POST /api/service-songs", () => {
 
   test("every save brings that date's song history in line with the picks", async () => {
     mockSync.mockClear();
-    const selections = { song_0: hymn("Amazing Grace", "123") };
+    const selections = {
+      song_0: { ...hymn("Amazing Grace", "123"), songId: "a".repeat(24) },
+      song_1: hymn("No Id Yet", "1"),
+    };
     await post(selections);
     expect(mockSync).toHaveBeenCalledWith(
       expect.anything(),
       "10/18/26",
-      selections,
+      { song_0: selections.song_0 },
       expect.objectContaining({ addedBy: "Ben" }),
     );
   });

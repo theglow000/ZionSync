@@ -11,14 +11,14 @@ import { titleKey } from "./songIdentity";
 export const normalizeTitle = titleKey;
 
 /**
- * @param {Array<{date: string, selections: object}>} serviceSongs every
+ * @param {Array<{date: string, picks: object}>} serviceSongs every
  *   service_songs document
+ * @param {string} songId hex id; the stored title copy never matters
  * @returns {{date: string, notes: string} | null} the latest service strictly
  *   before `beforeDate` that has this song
  */
-export function findPreviousUse(serviceSongs, title, beforeDate) {
-  const key = normalizeTitle(title);
-  if (!key) return null;
+export function findPreviousUse(serviceSongs, songId, beforeDate) {
+  if (!songId) return null;
   const before = parseServiceDate(beforeDate);
 
   let best = null;
@@ -26,8 +26,8 @@ export function findPreviousUse(serviceSongs, title, beforeDate) {
     if (!doc?.date) continue;
     const when = parseServiceDate(doc.date);
     if (!(when < before) || (best && when <= best.when)) continue;
-    const match = Object.values(doc.selections || {}).find(
-      (s) => normalizeTitle(s?.title) === key,
+    const match = Object.values(doc.picks || {}).find(
+      (p) => p?.songId === songId,
     );
     if (match) best = { when, date: doc.date, notes: match.notes || "" };
   }

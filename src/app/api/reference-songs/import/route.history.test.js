@@ -55,8 +55,8 @@ describe("POST /api/reference-songs/import — song history", () => {
     mockData.service_songs = {
       date: "10/18/26",
       selections: {
-        song_0: { title: "Be Thou My Vision" },
-        song_1: { title: "Amazing Grace" },
+        song_0: { title: "Be Thou My Vision", songId: "b".repeat(24) },
+        song_1: { title: "Amazing Grace", songId: "c".repeat(24) },
       },
     };
   });
