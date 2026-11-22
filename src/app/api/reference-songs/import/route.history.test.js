@@ -54,9 +54,9 @@ describe("POST /api/reference-songs/import — song history", () => {
     };
     mockData.service_songs = {
       date: "10/18/26",
-      selections: {
-        song_0: { title: "Be Thou My Vision", songId: "b".repeat(24) },
-        song_1: { title: "Amazing Grace", songId: "c".repeat(24) },
+      picks: {
+        ln_aaaaaaaaaaaa: { title: "Be Thou My Vision", songId: "b".repeat(24) },
+        ln_bbbbbbbbbbbb: { title: "Amazing Grace", songId: "c".repeat(24) },
       },
     };
   });
@@ -67,7 +67,7 @@ describe("POST /api/reference-songs/import — song history", () => {
     expect(mockSync).toHaveBeenCalledWith(
       expect.anything(),
       "10/18/26",
-      mockData.service_songs.selections,
+      mockData.service_songs.picks,
       expect.objectContaining({ service: "communion" }),
     );
     // No separate, differently-dated history write

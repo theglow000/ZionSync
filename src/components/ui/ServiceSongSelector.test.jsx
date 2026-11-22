@@ -16,13 +16,14 @@ const ok = (data) => ({
 });
 
 const elements = [
-  { type: "song_hymn", content: "Opening Hymn:" },
-  { type: "liturgy", content: "Greeting" },
-  { type: "song_hymn", content: "Hymn of the Day:" },
-  { type: "song_hymn", content: "Sending Song:" },
+  { id: "ln_open00000000", type: "song_hymn", content: "Opening Hymn:" },
+  { id: "ln_greet0000000", type: "liturgy", content: "Greeting" },
+  { id: "ln_day000000000", type: "song_hymn", content: "Hymn of the Day:" },
+  { id: "ln_send00000000", type: "song_hymn", content: "Sending Song:" },
 ];
 
-const hymn = (title, number) => ({
+const hymn = (title, number, songId) => ({
+  songId,
   type: "hymn",
   title,
   number,
@@ -34,23 +35,28 @@ const hymn = (title, number) => ({
 describe("ServiceSongSelector save", () => {
   beforeEach(() => {
     fetchWithTimeout.mockReset();
-    fetchWithTimeout.mockImplementation(async (url) => {
+    fetchWithTimeout.mockImplementation(async (url, options) => {
       if (url.startsWith("/api/service-songs?date=")) {
-        // Song 2 still blank: the stored map has only song_0 and song_2
+        // Hymn of the Day still blank: picks only on the first and last lines
         return ok({
           date: "10/18/26",
-          selections: {
-            song_0: hymn("Amazing Grace", "123"),
-            song_2: hymn("How Great Thou Art", "789"),
+          picks: {
+            ln_open00000000: hymn("Amazing Grace", "123", "a".repeat(24)),
+            ln_send00000000: hymn("How Great Thou Art", "789", "b".repeat(24)),
           },
+          unplaced: [],
         });
+      }
+      if (url === "/api/service-songs" && options?.method === "POST") {
+        const { picks } = JSON.parse(options.body);
+        return ok({ status: "saved", picks });
       }
       if (url.startsWith("/api/song-usage")) return ok([]);
       return ok({ success: true });
     });
   });
 
-  test("REGRESSION X1: saving with a blank middle slot keeps each song on its own line", async () => {
+  test("REGRESSION X1: saving with a blank middle line keeps each song on its own line", async () => {
     render(
       <ServiceSongSelector
         date="10/18/26"
@@ -72,22 +78,26 @@ describe("ServiceSongSelector save", () => {
     );
     fireEvent.click(await screen.findByText("Save Songs"));
 
-    let saved;
+    let picks;
     await waitFor(() => {
       const call = fetchWithTimeout.mock.calls.find(
-        ([url]) => url === "/api/service-details",
+        ([url, options]) =>
+          url === "/api/service-songs" && options?.method === "POST",
       );
       expect(call).toBeDefined();
-      saved = JSON.parse(call[1].body).elements;
+      picks = JSON.parse(call[1].body).picks;
     });
 
-    expect(saved[0].content).toBe(
-      "Opening Hymn: Amazing Grace #123 (Cranberry)",
-    );
-    expect(saved[2].content).toBe("Hymn of the Day: <Awaiting Song Selection>");
-    expect(saved[3].content).toBe(
-      "Sending Song: How Great Thou Art #789 (Cranberry)",
-    );
+    // Saved by line id and song id; the server writes the song lines
+    expect(picks).toEqual({
+      ln_open00000000: { songId: "a".repeat(24), notes: "" },
+      ln_send00000000: { songId: "b".repeat(24), notes: "" },
+    });
+    expect(
+      fetchWithTimeout.mock.calls.some(
+        ([url]) => url === "/api/service-details",
+      ),
+    ).toBe(false);
   });
 
   const renderPicker = (props) =>

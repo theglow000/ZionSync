@@ -211,12 +211,9 @@ export async function POST(request) {
       const saved = await db
         .collection("service_songs")
         .findOne({ date: serviceDate });
-      // TODO(Task 7): replaced by pickStore. Only selections with a songId
-      // can be recorded until then.
-      const picks = Object.fromEntries(
-        Object.entries(saved?.selections || {}).filter(([, s]) => s?.songId),
-      );
-      await syncSongUsageForDate(db, serviceDate, picks, {
+      // INTERIM (Task 10 rewrites this route): history follows the
+      // server-owned picks, so this import never erases songs saved there.
+      await syncSongUsageForDate(db, serviceDate, saved?.picks || {}, {
         service: serviceDetails.type || "",
         addedBy: "Reference Panel",
       });

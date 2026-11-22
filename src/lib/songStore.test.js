@@ -174,6 +174,44 @@ describe("updateSong", () => {
     expect(u.title).toBe("Amazing Grace (Alt)");
   });
 
+  test("rename re-renders the song line text on every service that picked it", async () => {
+    const a = await createSong(db, grace);
+    const id = String(a.song._id);
+    const pick = {
+      songId: id,
+      title: "Amazing Grace!",
+      type: "hymn",
+      number: "779",
+      hymnal: "cranberry",
+      author: "",
+      notes: "",
+    };
+    await db.collection("serviceDetails").insertOne({
+      date: "1/5/26",
+      elements: [
+        {
+          id: "ln_cccccccccccc",
+          type: "song_hymn",
+          content: "Prelude: Other #1 (Green)",
+          selection: { songId: "other", title: "Other", content: "Prelude" },
+        },
+        {
+          id: "ln_aaaaaaaaaaaa",
+          type: "song_hymn",
+          content: "Sending Song: Amazing Grace! #779 (Cranberry)",
+          selection: { ...pick, content: "Sending Song" },
+        },
+      ],
+    });
+    await updateSong(mongo.client, db, id, { title: "amazing grace (alt)" });
+    const sd = await db.collection("serviceDetails").findOne({});
+    expect(sd.elements[1].content).toBe(
+      "Sending Song: Amazing Grace (Alt) #779 (Cranberry)",
+    );
+    expect(sd.elements[1].selection.content).toBe("Sending Song");
+    expect(sd.elements[0].content).toBe("Prelude: Other #1 (Green)");
+  });
+
   test("switching a hymn to contemporary drops hymn fields", async () => {
     const a = await createSong(db, grace);
     const r = await updateSong(mongo.client, db, String(a.song._id), {

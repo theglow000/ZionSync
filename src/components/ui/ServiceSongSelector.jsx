@@ -17,7 +17,10 @@ import {
 import { useConfirm } from "../../hooks/useConfirm";
 import { LoadingSpinner } from "../shared";
 import { fetchWithTimeout } from "../../lib/api-utils";
-import { applySelectionsToElements } from "@/lib/serviceElements";
+import {
+  applyPicksToElements,
+  SELECTABLE_SONG_TYPE,
+} from "@/lib/serviceElements";
 import { formatServiceDate } from "@/lib/avRotation";
 
 // Constants
@@ -118,6 +121,20 @@ const cleanSongSelections = (selections) => {
   return cleanedSelections;
 };
 
+// INTERIM (Task 12 rewrites this card): the card still keys its song states
+// "song_N" by position, while the server stores picks by line id. These two
+// helpers translate at the edges, against the order of worship on screen.
+const songLinesOf = (details) =>
+  (details?.elements || []).filter((el) => el?.type === SELECTABLE_SONG_TYPE);
+
+const slotsFromPicks = (details, picks) => {
+  const slots = {};
+  songLinesOf(details).forEach((el, i) => {
+    if (el.id && picks?.[el.id]) slots[`song_${i}`] = picks[el.id];
+  });
+  return slots;
+};
+
 // Add near other helper functions
 const isValidSongData = (song) => {
   if (!song) return false;
@@ -186,6 +203,8 @@ const ServiceSongSelector = ({
   Logger.setContext("ServiceSongSelector");
 
   const { confirm, ConfirmDialog } = useConfirm();
+  const serviceDetailsRef = useRef(serviceDetails);
+  serviceDetailsRef.current = serviceDetails;
   const [serviceSongStates, setServiceSongStates] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -224,9 +243,10 @@ const ServiceSongSelector = ({
           throw new Error("Failed to fetch selections");
         const selectionsData = await selectionsResponse.json();
 
-        if (selectionsData?.selections) {
+        if (selectionsData?.picks) {
+          const current = serviceDetailsRef.current;
           const cleanedSelections = cleanSongSelections(
-            selectionsData.selections,
+            slotsFromPicks(current?.[date] || current, selectionsData.picks),
           );
           setServiceSongStates(cleanedSelections);
         }
@@ -413,13 +433,16 @@ const ServiceSongSelector = ({
         }
       }
 
-      // Add this section to save songs to the songs collection
+      // Add this section to save songs to the songs collection.
+      // INTERIM: the returned song id is what the pick is saved by.
+      const songIdBySlot = {};
       await Promise.all(
-        songSelections.map(async (song) => {
+        sortedKeys.map(async (slot) => {
+          const song = serviceSongStates[slot];
           if (!isValidSongData(song)) return;
 
           try {
-            await fetchWithTimeout("/api/songs", {
+            const res = await fetchWithTimeout("/api/songs", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
@@ -436,29 +459,14 @@ const ServiceSongSelector = ({
                 lastUpdated: new Date().toISOString(),
               }),
             });
+            const data = res?.ok ? await res.json() : null;
+            const id = data?.song?._id || song.songId;
+            if (id) songIdBySlot[slot] = String(id);
           } catch (error) {
             console.error(`Failed to save song: ${song.title}`, error);
           }
         }),
       );
-
-      // Proceed with existing save logic...
-      const serviceSongsResponse = await fetchWithTimeout(
-        "/api/service-songs",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            date,
-            selections: serviceSongStates,
-            updatedBy: currentUser?.name,
-          }),
-        },
-      );
-
-      if (!serviceSongsResponse.ok) {
-        throw new Error("Failed to save to service_songs");
-      }
 
       // FIXED: Update how we access service details
       // First check if serviceDetails is an object with date keys or if it's already the data for this date
@@ -470,31 +478,40 @@ const ServiceSongSelector = ({
         throw new Error(`No service elements found for date: ${date}`);
       }
 
-      // Map selections onto song lines by slot key (shared with the API route)
-      const updatedElements = applySelectionsToElements(
-        serviceDetailsForDate.elements,
-        serviceSongStates,
-      );
+      // Picks go to the server by line id; the server writes the song lines
+      const picks = {};
+      songLinesOf(serviceDetailsForDate).forEach((el, i) => {
+        const slot = `song_${i}`;
+        const songId = songIdBySlot[slot] || serviceSongStates[slot]?.songId;
+        if (!el.id || !songId) return;
+        picks[el.id] = {
+          songId: String(songId),
+          notes: serviceSongStates[slot]?.notes || "",
+        };
+      });
 
-      // Debug the final elements array
-      const serviceDetailsResponse = await fetchWithTimeout(
-        "/api/service-details",
+      const serviceSongsResponse = await fetchWithTimeout(
+        "/api/service-songs",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             date,
-            elements: updatedElements,
-            content: serviceDetailsForDate?.content,
-            type: serviceDetailsForDate?.type,
-            setting: serviceDetailsForDate?.setting,
+            picks,
+            updatedBy: currentUser?.name,
           }),
         },
       );
 
-      if (!serviceDetailsResponse.ok) {
-        throw new Error("Failed to update service details");
+      if (!serviceSongsResponse.ok) {
+        const failure = await serviceSongsResponse.json().catch(() => ({}));
+        throw new Error(failure?.error || "Failed to save to service_songs");
       }
+      const saved = await serviceSongsResponse.json();
+      const updatedElements = applyPicksToElements(
+        serviceDetailsForDate.elements,
+        saved?.picks || picks,
+      );
 
       // Update local state - adapt based on the structure of serviceDetails
       if (serviceDetails[date]) {

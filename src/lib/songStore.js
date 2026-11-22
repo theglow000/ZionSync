@@ -5,6 +5,7 @@
 import { ObjectId } from "mongodb";
 import { prepareSong, withArtistSuffix } from "@/lib/songIdentity";
 import { withTransaction } from "@/lib/dbTransaction";
+import { SELECTABLE_SONG_TYPE, songLineFields } from "@/lib/serviceElements";
 
 const EDITABLE = [
   "title",
@@ -174,6 +175,36 @@ async function syncCopies(db, session, songId, set, unset) {
         arrayFilters: [{ "e.selection.songId": songId }],
       },
     );
+  await rerenderSongLines(db, session, songId);
+}
+
+// Each song line's text ("<label>: <song details>") follows its refreshed
+// selection, written by line id like pickStore.savePicks.
+async function rerenderSongLines(db, session, songId) {
+  const services = await db
+    .collection("serviceDetails")
+    .find(
+      { "elements.selection.songId": songId },
+      { session, projection: { elements: 1 } },
+    )
+    .toArray();
+  for (const sd of services) {
+    const $set = {};
+    const arrayFilters = [];
+    for (const el of sd.elements || []) {
+      if (el?.type !== SELECTABLE_SONG_TYPE || !el.id) continue;
+      if (el.selection?.songId !== songId) continue;
+      const { content } = songLineFields(el, el.selection);
+      if (content === el.content) continue;
+      const f = `l${arrayFilters.length}`;
+      $set[`elements.$[${f}].content`] = content;
+      arrayFilters.push({ [`${f}.id`]: el.id });
+    }
+    if (arrayFilters.length)
+      await db
+        .collection("serviceDetails")
+        .updateOne({ _id: sd._id }, { $set }, { session, arrayFilters });
+  }
 }
 
 async function applyChange(client, db, existing, nextSong, copyKeys) {
