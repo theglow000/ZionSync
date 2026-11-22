@@ -11,6 +11,7 @@
     "format": "prettier --write \"**/*.{js,jsx,json,md}\"",
     "test": "jest",
     "test:watch": "jest --watch",
+    "test:live": "jest --testPathPattern liveShape",
     "type-check": "tsc --noEmit",
     "prepare": "husky"
   },
@@ -73,6 +74,7 @@
     "jest": "^29.7.0",
     "jest-environment-jsdom": "^29.7.0",
     "lint-staged": "^16.2.6",
+    "mongodb-memory-server": "^11.4.0",
     "postcss": "latest",
     "prettier": "^3.6.2",
     "tailwindcss": "latest"
