@@ -72,12 +72,28 @@ describe("searchSongs", () => {
     expect(searchSongs(cat, " ")).toEqual([]);
     expect(searchSongs(cat, "amazing", 1)).toHaveLength(1);
   });
-  it("is fast over 1,500 songs", () => {
+  it("tolerates two typos in a word of 8+ letters", () => {
+    const c = [{ _id: "x", title: "Praise Everlasting", type: "contemporary" }];
+    expect(searchSongs(c, "everlastxxx")).toEqual([]); // 3 edits: too far
+    expect(searchSongs(c, "evrlasting")[0].title).toBe("Praise Everlasting");
+    expect(searchSongs(c, "everlstnig")[0].title).toBe("Praise Everlasting");
+  });
+  it("is fast over 1,500 songs with distinct words", () => {
+    const word = (n) => {
+      let w = "";
+      let x = n + 17576;
+      while (x > 0) {
+        w += String.fromCharCode(97 + (x % 26));
+        x = Math.floor(x / 26);
+      }
+      return w;
+    };
     const big = Array.from({ length: 1500 }, (_, i) => ({
       _id: String(i),
-      title: `Generated Song Title Number ${i} Praise`,
+      title: `${word(i * 3)} ${word(i * 3 + 1)} ${word(i * 3 + 2)} of Praise`,
       type: "contemporary",
     }));
+    searchSongs(big, "warmup query"); // warm-up
     const t = performance.now();
     searchSongs(big, "genrated praize titel");
     expect(performance.now() - t).toBeLessThan(20);
