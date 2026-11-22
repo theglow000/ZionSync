@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import clientPromise from "@/lib/mongodb";
 
-export async function GET(request) {
+export async function GET(_request) {
   try {
     const client = await clientPromise;
     const db = client.db("church");

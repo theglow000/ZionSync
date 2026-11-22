@@ -10,7 +10,6 @@ const TeamSelectionModal = ({
   onClose,
   date,
   users,
-  currentUser,
   assignments,
   serviceDetails,
   onSelect,

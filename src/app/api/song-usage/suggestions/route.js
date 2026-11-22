@@ -67,11 +67,6 @@ export async function GET(request) {
       ])
       .toArray();
 
-    // Format analytics data
-    const formattedUsageData = {
-      frequency: usageData,
-    };
-
     // Replace the manual filtering code with the actual engine call
     const suggestions = await songSuggestionEngine.getSuggestions({
       allSongs,

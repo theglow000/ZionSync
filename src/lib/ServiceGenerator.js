@@ -7,7 +7,6 @@
 
 import {
   calculateEaster,
-  calculateAdventStart,
   calculateAshWednesday,
   getLiturgicalInfo,
   getSpecialDay,

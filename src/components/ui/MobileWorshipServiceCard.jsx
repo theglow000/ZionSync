@@ -1,13 +1,7 @@
 "use client";
 
 import React from "react";
-import {
-  ChevronDown,
-  ChevronUp,
-  Music2,
-  UserCircle,
-  BookOpen,
-} from "lucide-react";
+import { ChevronDown, ChevronUp, Music2, UserCircle } from "lucide-react";
 import ServiceSongSelector from "./ServiceSongSelector";
 import { getLiturgicalInfoForService } from "../../lib/LiturgicalCalendarService.js";
 import {
@@ -47,52 +41,6 @@ const MobileWorshipServiceCard = ({
     (element) => element.type === "song_hymn" && element.selection?.title,
   );
 
-  // Get readings to display in mobile view
-  const getReadingSections = () => {
-    if (!serviceDetails?.elements) return [];
-
-    return serviceDetails.elements
-      .filter(
-        (element) =>
-          element.type === "reading" ||
-          element.type === "message" ||
-          (element.type === "liturgy" &&
-            (element.content?.toLowerCase().includes("reading:") ||
-              element.content?.toLowerCase().includes("sermon:") ||
-              element.content?.toLowerCase().includes("gospel:"))),
-      )
-      .map((element) => {
-        const isSermon =
-          element.type === "message" ||
-          (element.content &&
-            element.content.toLowerCase().includes("sermon:"));
-
-        let label = "";
-        let content = element.content || "";
-
-        // Split only on first colon
-        const colonIndex = content.indexOf(":");
-        if (colonIndex !== -1) {
-          label = content.substring(0, colonIndex).trim();
-          content = content.substring(colonIndex + 1).trim();
-        } else {
-          label = element.label || "";
-        }
-
-        return {
-          id:
-            element.id || `reading_${Math.random().toString(36).substr(2, 9)}`,
-          label: label,
-          content: content,
-          reference: element.reference || "",
-          type: element.type,
-          isSermon,
-        };
-      });
-  };
-
-  const readings = getReadingSections();
-
   // Add helper function for the season class
   const getSeasonClass = () => {
     try {
@@ -131,7 +79,6 @@ const MobileWorshipServiceCard = ({
 
   // Get the season information
   const seasonClass = getSeasonClass();
-  const seasonInfo = serviceDetails?.liturgical;
 
   return (
     <div className="mb-4 rounded-lg overflow-hidden shadow-md bg-white">

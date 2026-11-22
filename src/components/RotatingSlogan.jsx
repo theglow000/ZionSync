@@ -15,7 +15,7 @@ const DISPLAY_DURATION = 8000; // 8 seconds per slogan
 
 const RotatingSlogan = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [_isTransitioning, setIsTransitioning] = useState(false);
 
   const rotateSlogan = useCallback(() => {
     setIsTransitioning(true);

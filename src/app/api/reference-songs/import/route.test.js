@@ -1,6 +1,5 @@
 import { POST } from "./route";
 import { NextResponse } from "next/server";
-import { ObjectId } from "mongodb";
 
 // Mock dependencies
 jest.mock("next/server", () => ({
@@ -88,10 +87,7 @@ jest.mock("@/lib/mongodb.js", () => {
 });
 
 // Retrieve the mock objects for testing
-const {
-  _mockClient: mockClient,
-  _mockDb: mockDb,
-} = require("@/lib/mongodb.js");
+const { _mockClient: mockClient } = require("@/lib/mongodb.js");
 
 // Mock console methods to reduce test noise
 jest.spyOn(console, "log").mockImplementation(() => {});

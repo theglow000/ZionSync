@@ -31,7 +31,7 @@ async function analyzeSongUsage() {
       let useDate;
       if (u.dateUsed) {
         // Handle M/D/YY format
-        const [month, day, year] = u.dateUsed.split("/");
+        const [month, , year] = u.dateUsed.split("/");
         useDate = `${month}/${year}`;
       } else if (u.timestamp) {
         const date = new Date(u.timestamp);

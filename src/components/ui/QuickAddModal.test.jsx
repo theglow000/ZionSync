@@ -99,7 +99,7 @@ describe("QuickAddModal Component", () => {
     confirm.mockClear();
 
     // Mock successful responses for API calls
-    fetchWithTimeout.mockImplementation((url, options) => {
+    fetchWithTimeout.mockImplementation((url, _options) => {
       if (url.includes("/api/upcoming-services")) {
         return Promise.resolve({
           ok: true,

@@ -9,18 +9,14 @@ import {
   ChevronDown,
   ChevronUp,
   X as XIcon,
-  Clock,
-  BarChart2,
-  Filter,
   CheckCircle,
-  ExternalLink,
   AlertCircle,
 } from "lucide-react";
 import { LITURGICAL_SEASONS } from "@/lib/LiturgicalSeasons.js";
 import { getLiturgicalInfo } from "@/lib/LiturgicalCalendarService";
 import { useConfirm } from "../../hooks/useConfirm";
 import { LoadingSpinner, EmptyState } from "../shared";
-import { fetchWithTimeout, apiPost } from "../../lib/api-utils";
+import { fetchWithTimeout } from "../../lib/api-utils";
 
 const SongRediscoveryPanel = () => {
   // Use confirm dialog hook
@@ -450,7 +446,7 @@ const SongRediscoveryPanel = () => {
   // Get seasonally appropriate label
   const getSeasonName = (seasonId) => {
     const season = Object.entries(LITURGICAL_SEASONS).find(
-      ([key, season]) => key.toLowerCase() === seasonId.toLowerCase(),
+      ([key, _season]) => key.toLowerCase() === seasonId.toLowerCase(),
     );
     return season ? season[1].name : seasonId;
   };

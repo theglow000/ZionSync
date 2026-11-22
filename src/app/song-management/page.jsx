@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React from "react";
 import { Card } from "@/components/ui/card";
 import SongDatabase from "@/components/ui/SongDatabase";
@@ -21,15 +22,19 @@ export default function SongManagementPage() {
           </Link>
 
           <div className="flex items-center gap-2">
-            <img
+            <Image
               src="/church-logo.png"
               alt="Church Logo"
-              className="h-10 object-contain"
+              className="h-10 object-contain w-auto"
+              width={4232}
+              height={2493}
             />
-            <img
+            <Image
               src="/ZionSyncLogo.png"
               alt="ZionSync Logo"
-              className="h-10 object-contain"
+              className="h-10 object-contain w-auto"
+              width={288}
+              height={162}
             />
           </div>
         </div>

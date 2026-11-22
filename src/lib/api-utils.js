@@ -178,7 +178,7 @@ export const parseJSON = async (response) => {
 
   try {
     return await response.json();
-  } catch (error) {
+  } catch {
     throw new Error("Invalid JSON response from server");
   }
 };

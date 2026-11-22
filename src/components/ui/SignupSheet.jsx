@@ -1,6 +1,7 @@
 "use client";
 
 // Add UserSelectionModal to the imports at the top
+import Image from "next/image";
 import React, {
   useState,
   useEffect,
@@ -968,10 +969,12 @@ const SignupSheet = ({
           <CardHeader className="border-b border-gray-200">
             {/* Desktop Header */}
             <div className="hidden md:flex items-center justify-center gap-12">
-              <img
+              <Image
                 src="/church-logo.png"
                 alt="Church Logo"
-                className="h-28 object-contain"
+                className="h-28 object-contain w-auto"
+                width={4232}
+                height={2493}
               />
               <div>
                 <h1 className="text-3xl font-bold text-center text-[#6B8E23]">
@@ -987,10 +990,12 @@ const SignupSheet = ({
                   />
                 </div>
               </div>
-              <img
+              <Image
                 src="/ZionSyncLogo.png"
                 alt="ZionSync Logo"
-                className="h-28 object-contain"
+                className="h-28 object-contain w-auto"
+                width={288}
+                height={162}
               />
             </div>
 
@@ -998,11 +1003,13 @@ const SignupSheet = ({
             <div className="flex md:hidden flex-col gap-4">
               <div className="flex justify-center gap-4 mb-2">
                 <div className="flex gap-2 items-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- src filename case does not match a /public file; left unchanged */}
                   <img
                     src="/church-Logo.png"
                     alt="Zion Church Sync Logo"
                     className="h-10 object-contain"
                   />
+                  {/* eslint-disable-next-line @next/next/no-img-element -- src filename case does not match a /public file; left unchanged */}
                   <img
                     src="/ZionSynclogo.png"
                     alt="ZionSync Logo"

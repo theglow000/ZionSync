@@ -187,7 +187,7 @@ export const API_ENDPOINTS = {
 export const VALIDATION = {
   USERNAME_MIN_LENGTH: 2,
   USERNAME_MAX_LENGTH: 50,
-  INVALID_CHARS_REGEX: /[<>{}[\]\\\/]/,
+  INVALID_CHARS_REGEX: /[<>{}[\]\\/]/,
 };
 
 // ===========================

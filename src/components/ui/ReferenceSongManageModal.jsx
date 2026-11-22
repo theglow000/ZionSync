@@ -6,7 +6,6 @@ import {
   Trash2,
   ChevronDown,
   ChevronUp,
-  RefreshCw,
   Search,
 } from "lucide-react";
 import { LoadingSpinner, EmptyState } from "../shared";

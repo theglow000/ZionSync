@@ -16,12 +16,10 @@ const MobileAVTeamCard = ({
   onSignup,
   onRemoveAssignment,
   onEditMember,
-  showAlertWithTimeout,
-  setAlertPosition,
   serviceTime = null, // Optional service time
   getAssignment, // Function to get assignment by date and serviceTime
 }) => {
-  const { date, day, title } = item;
+  const { date, day } = item;
 
   // Get assignment for this specific service time (or regular service)
   const assignment = getAssignment

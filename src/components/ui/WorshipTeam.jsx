@@ -5,6 +5,7 @@ import React, {
   useRef,
   useCallback,
 } from "react";
+import Image from "next/image";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
@@ -454,10 +455,12 @@ const WorshipTeam = ({
           <CardHeader className="border-b border-gray-200">
             {/* Desktop Header */}
             <div className="hidden md:flex items-center justify-center gap-12">
-              <img
+              <Image
                 src="/church-logo.png"
                 alt="Church Logo"
-                className="h-28 object-contain"
+                className="h-28 object-contain w-auto"
+                width={4232}
+                height={2493}
               />
               <div>
                 <h1 className="text-3xl font-bold text-center text-purple-700">
@@ -473,10 +476,12 @@ const WorshipTeam = ({
                   />
                 </div>
               </div>
-              <img
+              <Image
                 src="/ZionSyncLogo.png"
                 alt="ZionSync Logo"
-                className="h-28 object-contain"
+                className="h-28 object-contain w-auto"
+                width={288}
+                height={162}
               />
             </div>
 
@@ -484,15 +489,19 @@ const WorshipTeam = ({
             <div className="flex md:hidden flex-col gap-4">
               <div className="flex justify-center gap-4 mb-2">
                 <div className="flex gap-2 items-center">
-                  <img
+                  <Image
                     src="/church-logo.png"
                     alt="Church Logo"
-                    className="h-10 object-contain"
+                    className="h-10 object-contain w-auto"
+                    width={4232}
+                    height={2493}
                   />
-                  <img
+                  <Image
                     src="/ZionSyncLogo.png"
                     alt="ZionSync Logo"
-                    className="h-10 object-contain"
+                    className="h-10 object-contain w-auto"
+                    width={288}
+                    height={162}
                   />
                 </div>
               </div>

@@ -1,7 +1,5 @@
 // Update SongSuggestionEngine.test.js to use the class-based implementation
-import songSuggestionEngine, {
-  SongSuggestionEngine,
-} from "./SongSuggestionEngine";
+import { SongSuggestionEngine } from "./SongSuggestionEngine";
 import { getLiturgicalInfo } from "./LiturgicalCalendarService";
 
 // Mock dependencies

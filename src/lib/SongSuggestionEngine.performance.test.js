@@ -3,9 +3,7 @@
  *
  * These tests verify the engine remains performant with large datasets
  */
-import songSuggestionEngine, {
-  SongSuggestionEngine,
-} from "./SongSuggestionEngine";
+import songSuggestionEngine from "./SongSuggestionEngine";
 import { getLiturgicalInfo } from "./LiturgicalCalendarService";
 
 // Mock dependencies
@@ -107,7 +105,7 @@ describe("SongSuggestionEngine Performance", () => {
   // Setup mocks before all tests
   beforeAll(() => {
     // Configure liturgical info mock to return a properly structured object
-    getLiturgicalInfo.mockImplementation((date) => {
+    getLiturgicalInfo.mockImplementation((_date) => {
       return {
         seasonId: "ORDINARY_TIME",
         season: {
@@ -315,21 +313,18 @@ describe("SongSuggestionEngine Performance", () => {
     );
 
     // Third call - different type, but should still be fast
-    const { duration: thirdDuration } = await measurePerformance(
-      "cache-third",
-      async () => {
-        const result = await songSuggestionEngine.getSuggestions({
-          allSongs: songs,
-          usageData,
-          currentDate: new Date().toLocaleDateString("en-US"),
-          seasonId: "Ordinary",
-          type: "hymn",
-          limit: 10,
-          forceRefresh: false,
-        });
-        return result;
-      },
-    );
+    await measurePerformance("cache-third", async () => {
+      const result = await songSuggestionEngine.getSuggestions({
+        allSongs: songs,
+        usageData,
+        currentDate: new Date().toLocaleDateString("en-US"),
+        seasonId: "Ordinary",
+        type: "hymn",
+        limit: 10,
+        forceRefresh: false,
+      });
+      return result;
+    });
 
     // Cache should provide significant speedup, but relax the expectation for test environment
     expect(secondDuration).toBeLessThanOrEqual(firstDuration); // Should not be slower

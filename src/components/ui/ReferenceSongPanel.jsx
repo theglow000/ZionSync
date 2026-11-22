@@ -2,13 +2,9 @@ import React, { useState, useEffect } from "react";
 import {
   Search,
   RefreshCw,
-  Music,
-  Calendar,
   PlusCircle,
-  Info,
   ChevronDown,
   ChevronUp,
-  X as XIcon,
   ExternalLink,
   Layers,
   LayoutList,
@@ -55,13 +51,6 @@ const ReferenceSongPanel = () => {
 
   // UI state
   const [expandedSongId, setExpandedSongId] = useState(null);
-  const [importStatus, setImportStatus] = useState(null);
-  const [upcomingServices, setUpcomingServices] = useState([]);
-  const [showImportModal, setShowImportModal] = useState(false);
-  const [selectedSong, setSelectedSong] = useState(null);
-  const [selectedService, setSelectedService] = useState(null);
-  const [loadingServices, setLoadingServices] = useState(false);
-  const [selectedPosition, setSelectedPosition] = useState("song1");
 
   // Add new state for seasonal organization
   const [groupedSongs, setGroupedSongs] = useState({});

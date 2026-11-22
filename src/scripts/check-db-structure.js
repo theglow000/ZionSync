@@ -132,7 +132,7 @@ async function checkDatabaseStructure() {
             try {
               // Very simplistic string comparison, assumes M/D/YY format
               return doc.date >= formattedToday;
-            } catch (e) {
+            } catch {
               return false;
             }
           });

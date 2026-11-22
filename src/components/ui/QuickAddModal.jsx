@@ -11,7 +11,6 @@ const QuickAddModal = ({ isOpen, onClose, song }) => {
   const [isAdding, setIsAdding] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState(null);
-  const [selectedPosition, setSelectedPosition] = useState(null);
 
   // Reset state when modal opens or closes
   useEffect(() => {

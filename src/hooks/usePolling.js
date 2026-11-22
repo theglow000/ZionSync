@@ -78,7 +78,7 @@ export const usePolling = (callback, interval, options = {}) => {
     return () => {
       stop();
     };
-  }, [enabled, start, stop, ...dependencies]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [enabled, start, stop, ...dependencies]);
 
   return {
     start,

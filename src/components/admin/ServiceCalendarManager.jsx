@@ -19,7 +19,7 @@ const ServiceCalendarManager = () => {
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
   const [services, setServices] = useState([]);
   const [metadata, setMetadata] = useState(null);
-  const [keyDates, setKeyDates] = useState(null);
+  const [_keyDates, setKeyDates] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
   const [showGenerateModal, setShowGenerateModal] = useState(false);

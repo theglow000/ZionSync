@@ -90,7 +90,7 @@ export const useFetchOnMount = (
     return () => {
       controller.abort();
     };
-  }, [enabled, ...dependencies]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [enabled, ...dependencies]);
 
   // Manual refetch function
   const refetch = useCallback(() => {

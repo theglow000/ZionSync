@@ -11,9 +11,6 @@
 import { LITURGICAL_SEASONS } from "./LiturgicalSeasons.js";
 import { getLiturgicalInfo } from "./LiturgicalCalendarService.js";
 
-// How many songs to keep in the "recently suggested" memory
-const SUGGESTION_HISTORY_SIZE = 20;
-
 // How many times a song must be suggested before we reduce its priority
 const SUGGESTION_FREQUENCY_THRESHOLD = 3;
 
@@ -192,9 +189,6 @@ class SongSuggestionEngine {
     const scores = {};
     const now = new Date();
 
-    // Get current year
-    const currentYear = now.getFullYear();
-
     songs.forEach((song) => {
       let score = 0;
       const usage = usageLookup[song.title];
@@ -205,7 +199,6 @@ class SongSuggestionEngine {
         score += 100;
       } else if (usage.lastUsed) {
         const lastUsed = new Date(usage.lastUsed);
-        const lastUsedYear = lastUsed.getFullYear();
 
         // Calculate months since last usage
         const monthsAgo =
@@ -486,16 +479,16 @@ class SongSuggestionEngine {
   }
 
   // Existing methods remain unchanged
-  applyVarietyAlgorithm(sortedSongs) {
+  applyVarietyAlgorithm(_sortedSongs) {
     /* unchanged */
   }
-  balanceSongTypes(songs, limit) {
+  balanceSongTypes(_songs, _limit) {
     /* unchanged */
   }
-  recordSuggestions(songs, season) {
+  recordSuggestions(_songs, _season) {
     /* unchanged */
   }
-  filterCachedSuggestions(suggestions, { type, limit }) {
+  filterCachedSuggestions(_suggestions, { type: _type, limit: _limit }) {
     /* unchanged */
   }
   resetSuggestions() {

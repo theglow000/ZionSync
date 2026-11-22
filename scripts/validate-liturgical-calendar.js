@@ -9,7 +9,6 @@ import {
   calculateAdventStart,
   getSpecialDay,
   getCurrentSeason,
-  getLiturgicalInfo,
 } from "./src/lib/LiturgicalCalendarService.js";
 
 // Official dates from 2024-2025 LCMC Liturgical Calendar document

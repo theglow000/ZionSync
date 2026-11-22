@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import clientPromise from "@/lib/mongodb";
-import { getLiturgicalInfo } from "@/lib/LiturgicalCalendarService";
 import {
   liturgicalRequestSchema,
   createValidationResponse,
@@ -47,9 +46,7 @@ export async function GET(request) {
 
         // Validate date format using Zod before processing
         try {
-          const validatedDate = liturgicalRequestSchema.shape.date.parse(
-            service.date,
-          );
+          liturgicalRequestSchema.shape.date.parse(service.date);
           // If validation passes, continue with comparison logic
         } catch (error) {
           console.warn(
@@ -81,7 +78,7 @@ export async function GET(request) {
 
           // Months are equal, compare days
           return serviceParts[1] >= todayParts[1];
-        } catch (e) {
+        } catch {
           return false;
         }
       })
@@ -97,7 +94,7 @@ export async function GET(request) {
           if (aParts[0] !== bParts[0]) return aParts[0] - bParts[0];
           // Then days
           return aParts[1] - bParts[1];
-        } catch (e) {
+        } catch {
           return 0;
         }
       })

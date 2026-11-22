@@ -508,7 +508,6 @@ Postlude`,
     return () => {
       isMounted = false; // Cleanup to prevent state updates on unmounted component
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [date, customServices]);
 
   // Add a cleanup effect when the component unmounts

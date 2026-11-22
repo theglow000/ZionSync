@@ -1,12 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {
-  Check,
-  Filter,
-  Tag,
-  RefreshCw,
-  Search,
-  X as XIcon,
-} from "lucide-react";
+import { Check, Tag, Search, X as XIcon } from "lucide-react";
 import { LoadingSpinner, EmptyState } from "../shared";
 import { fetchWithTimeout } from "../../lib/api-utils";
 
@@ -32,7 +25,7 @@ const SeasonalTaggingTool = () => {
   const [selectedSongs, setSelectedSongs] = useState({});
   const [selectedSeasons, setSelectedSeasons] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [_error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [filterType, setFilterType] = useState("all");
   const [showTagged, setShowTagged] = useState(false);

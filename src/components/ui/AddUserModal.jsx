@@ -92,7 +92,7 @@ const AddUserModal = ({
     }
 
     // Check for invalid characters
-    const invalidChars = /[<>{}[\]\\\/]/;
+    const invalidChars = /[<>{}[\]\\/]/;
     if (invalidChars.test(trimmedName)) {
       setError("Name contains invalid characters");
       inputRef.current?.focus();

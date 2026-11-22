@@ -1,7 +1,5 @@
 // Add at the top with other imports
 import {
-  getLiturgicalInfoForService,
-  getSeasonForDate,
   getSpecialDay,
   getCurrentSeason,
   calculateEaster,
