@@ -365,7 +365,6 @@ expect(similarSongs(cat, "Ten Thousand Reasons")).toEqual([]); // documents the 
 
 - [ ] **Step 1:** Run the dry run (read-only). Show the keeper `report.md` as a page: the keeper list, title changes, line changes and title-cleanup examples, each in plain words with a proposed answer.
 - [ ] **Step 2:** Record the keeper's answers in the decisions file; re-run the dry run until the keeper list is empty and verify passes; run `npm run test:live` with `ZIONSYNC_FIXTURE` set to a fresh export.
-- [ ] **Step 3:** Ask the keeper (or the worship team) to spot-check five hymn numbers against a pew hymnal in each book; note results in the task file.
 
 ### Task 18: Release (keeper-approved, weeknight)
 
