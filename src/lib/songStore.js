@@ -5,7 +5,7 @@
 import { ObjectId } from "mongodb";
 import { prepareSong, withArtistSuffix } from "@/lib/songIdentity";
 import { withTransaction } from "@/lib/dbTransaction";
-import { refreshSongStats } from "@/lib/songUsageSync";
+import { refreshSongStats, usageDateKey } from "@/lib/songUsageSync";
 import { SELECTABLE_SONG_TYPE, songLineFields } from "@/lib/serviceElements";
 
 const EDITABLE = [
@@ -325,11 +325,25 @@ export async function mergeSongs(client, db, sourceId, targetId) {
     const usage = db.collection("song_usage");
     const from = await usage.findOne({ songId: srcId }, { session });
     if (from) {
+      // one use per song per service date, as syncSongUsageForDate keeps it
+      const into = await usage.findOne(
+        { songId: tgtId },
+        { session, projection: { "uses.dateUsed": 1 } },
+      );
+      const days = new Set(
+        (into?.uses || []).map((u) => usageDateKey(u.dateUsed)),
+      );
+      const moved = (from.uses || []).filter((u) => {
+        const day = usageDateKey(u.dateUsed);
+        if (days.has(day)) return false;
+        days.add(day);
+        return true;
+      });
       await usage.updateOne(
         { songId: tgtId },
         {
           $setOnInsert: { title: target.title, type: target.type },
-          $push: { uses: { $each: from.uses || [] } },
+          $push: { uses: { $each: moved } },
         },
         { session, upsert: true },
       );

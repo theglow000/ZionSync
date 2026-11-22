@@ -501,6 +501,28 @@ describe("mergeSongs", () => {
     ).toBe(1);
   });
 
+  test("a date both songs were used on keeps one use", async () => {
+    const { src, tgt, s, t } = await seed();
+    // same service day, another time-of-day convention (05:59 UTC next day)
+    await db.collection("song_usage").updateOne(
+      { songId: tgt._id },
+      {
+        $push: { uses: { dateUsed: new Date(Date.UTC(2026, 0, 6, 5, 59)) } },
+      },
+    );
+    await db
+      .collection("song_usage")
+      .updateOne({ songId: src._id }, { $push: { uses: { dateUsed: D3 } } });
+    await mergeSongs(mongo.client, db, s, t);
+    const usage = await db
+      .collection("song_usage")
+      .findOne({ songId: tgt._id });
+    // target: 1/6 (=1/5 service), 1/19; source adds 1/12 only
+    expect(usage.uses).toHaveLength(3);
+    const kept = await db.collection("songs").findOne({ _id: tgt._id });
+    expect(kept.usageCount).toBe(3);
+  });
+
   test("a target with no history takes the source's uses", async () => {
     const { tgt, s, t } = await seed();
     await db.collection("song_usage").deleteOne({ songId: tgt._id });
