@@ -5,10 +5,10 @@
 
 /* Season border colors - for indicators and accents */
 .season-border-advent {
-  border-color: #5D3FD3 !important; /* Deep Purple */
+  border-color: #5d3fd3 !important; /* Deep Purple */
 }
 .season-border-christmas {
-  border-color: #D4AF37 !important; /* Gold */
+  border-color: #d4af37 !important; /* Gold */
 }
 .season-border-epiphany {
   border-color: #008080 !important; /* Teal */
@@ -17,28 +17,28 @@
   border-color: #800020 !important; /* Burgundy */
 }
 .season-border-holy_week {
-  border-color: #8B0000 !important; /* Deep Red */
+  border-color: #8b0000 !important; /* Deep Red */
 }
 .season-border-easter {
-  border-color: #FFF0AA !important; /* Soft Gold */
+  border-color: #fff0aa !important; /* Soft Gold */
 }
 .season-border-pentecost_day {
-  border-color: #FF3131 !important; /* Red */
+  border-color: #ff3131 !important; /* Red */
 }
 .season-border-trinity {
-  border-color: #FFFFFF !important; /* White */
+  border-color: #ffffff !important; /* White */
 }
 .season-border-ordinary_time {
-  border-color: #556B2F !important; /* Green */
+  border-color: #556b2f !important; /* Green */
 }
 .season-border-reformation {
-  border-color: #FF0000 !important; /* Red */
+  border-color: #ff0000 !important; /* Red */
 }
 .season-border-all_saints {
-  border-color: #FFFFFF !important; /* White */
+  border-color: #ffffff !important; /* White */
 }
 .season-border-christ_king {
-  border-color: #FFFFFF !important; /* White */
+  border-color: #ffffff !important; /* White */
 }
 
 /* Season background colors - subtle versions for cards and headers */
@@ -64,7 +64,12 @@
   background-color: rgba(255, 49, 49, 0.1) !important; /* Red */
 }
 .season-bg-trinity {
-  background-color: rgba(255, 255, 255, 0.2) !important; /* White with overlay */
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.2
+  ) !important; /* White with overlay */
 }
 .season-bg-ordinary_time {
   background-color: rgba(85, 107, 47, 0.1) !important; /* Green */
@@ -73,18 +78,28 @@
   background-color: rgba(255, 0, 0, 0.1) !important; /* Red */
 }
 .season-bg-all_saints {
-  background-color: rgba(255, 255, 255, 0.2) !important; /* White with overlay */
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.2
+  ) !important; /* White with overlay */
 }
 .season-bg-christ_king {
-  background-color: rgba(255, 255, 255, 0.2) !important; /* White with overlay */
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.2
+  ) !important; /* White with overlay */
 }
 
 /* Season text colors - for text that needs seasonal coloring */
 .season-text-advent {
-  color: #5D3FD3 !important; /* Deep Purple */
+  color: #5d3fd3 !important; /* Deep Purple */
 }
 .season-text-christmas {
-  color: #D4AF37 !important; /* Gold */
+  color: #d4af37 !important; /* Gold */
 }
 .season-text-epiphany {
   color: #008080 !important; /* Teal */
@@ -93,22 +108,22 @@
   color: #800020 !important; /* Burgundy */
 }
 .season-text-holy_week {
-  color: #8B0000 !important; /* Deep Red */
+  color: #8b0000 !important; /* Deep Red */
 }
 .season-text-easter {
-  color: #BBA52F !important; /* Darker Gold for readability */
+  color: #bba52f !important; /* Darker Gold for readability */
 }
 .season-text-pentecost_day {
-  color: #FF3131 !important; /* Red */
+  color: #ff3131 !important; /* Red */
 }
 .season-text-trinity {
   color: #626262 !important; /* Dark gray for white season */
 }
 .season-text-ordinary_time {
-  color: #556B2F !important; /* Green */
+  color: #556b2f !important; /* Green */
 }
 .season-text-reformation {
-  color: #FF0000 !important; /* Red */
+  color: #ff0000 !important; /* Red */
 }
 .season-text-all_saints {
   color: #626262 !important; /* Dark gray for white season */
@@ -128,10 +143,10 @@
 
 /* Season indicator colors */
 .season-indicator-advent {
-  background-color: #5D3FD3; /* Deep Purple */
+  background-color: #5d3fd3; /* Deep Purple */
 }
 .season-indicator-christmas {
-  background-color: #D4AF37; /* Gold */
+  background-color: #d4af37; /* Gold */
 }
 .season-indicator-epiphany {
   background-color: #008080; /* Teal */
@@ -140,31 +155,31 @@
   background-color: #800020; /* Burgundy */
 }
 .season-indicator-holy_week {
-  background-color: #8B0000; /* Deep Red */
+  background-color: #8b0000; /* Deep Red */
 }
 .season-indicator-easter {
-  background-color: #FFF0AA; /* Soft Gold */
-  border: 1px solid #D4AF37; /* Add border for visibility */
+  background-color: #fff0aa; /* Soft Gold */
+  border: 1px solid #d4af37; /* Add border for visibility */
 }
 .season-indicator-pentecost_day {
-  background-color: #FF3131; /* Red */
+  background-color: #ff3131; /* Red */
 }
 .season-indicator-trinity {
-  background-color: #FFFFFF; /* White */
+  background-color: #ffffff; /* White */
   border: 1px solid #626262; /* Border for white indicator */
 }
 .season-indicator-ordinary_time {
-  background-color: #556B2F; /* Green */
+  background-color: #556b2f; /* Green */
 }
 .season-indicator-reformation {
-  background-color: #FF0000; /* Red */
+  background-color: #ff0000; /* Red */
 }
 .season-indicator-all_saints {
-  background-color: #FFFFFF; /* White */
+  background-color: #ffffff; /* White */
   border: 1px solid #626262; /* Border for white indicator */
 }
 .season-indicator-christ_king {
-  background-color: #FFFFFF; /* White */
+  background-color: #ffffff; /* White */
   border: 1px solid #626262; /* Border for white indicator */
 }
 
@@ -184,18 +199,42 @@
   z-index: 1;
 }
 
-.service-header-advent::before { background-color: #5D3FD3; }
-.service-header-christmas::before { background-color: #D4AF37; }
-.service-header-epiphany::before { background-color: #008080; }
-.service-header-lent::before { background-color: #800020; }
-.service-header-holy_week::before { background-color: #8B0000; }
-.service-header-easter::before { background-color: #FFF0AA; }
-.service-header-pentecost_day::before { background-color: #FF3131; }
-.service-header-trinity::before { background-color: #FFFFFF; }
-.service-header-ordinary_time::before { background-color: #556B2F; }
-.service-header-reformation::before { background-color: #FF0000; }
-.service-header-all_saints::before { background-color: #FFFFFF; }
-.service-header-christ_king::before { background-color: #FFFFFF; }
+.service-header-advent::before {
+  background-color: #5d3fd3;
+}
+.service-header-christmas::before {
+  background-color: #d4af37;
+}
+.service-header-epiphany::before {
+  background-color: #008080;
+}
+.service-header-lent::before {
+  background-color: #800020;
+}
+.service-header-holy_week::before {
+  background-color: #8b0000;
+}
+.service-header-easter::before {
+  background-color: #fff0aa;
+}
+.service-header-pentecost_day::before {
+  background-color: #ff3131;
+}
+.service-header-trinity::before {
+  background-color: #ffffff;
+}
+.service-header-ordinary_time::before {
+  background-color: #556b2f;
+}
+.service-header-reformation::before {
+  background-color: #ff0000;
+}
+.service-header-all_saints::before {
+  background-color: #ffffff;
+}
+.service-header-christ_king::before {
+  background-color: #ffffff;
+}
 
 /* Season pill - shows season name in a nice pill */
 .season-pill {
@@ -214,7 +253,7 @@
     padding: 1px 6px;
     font-size: 0.7rem;
   }
-  
+
   .season-indicator {
     width: 10px;
     height: 10px;
@@ -224,67 +263,115 @@
 
 /* Season header styling - full background with gradient */
 .season-header-ADVENT {
-  background: linear-gradient(90deg, rgba(63,81,181,0.15) 0%, rgba(63,81,181,0.05) 100%) !important;
-  border-left: 4px solid #3F51B5 !important; /* Deeper blue for Advent */
+  background: linear-gradient(
+    90deg,
+    rgba(63, 81, 181, 0.15) 0%,
+    rgba(63, 81, 181, 0.05) 100%
+  ) !important;
+  border-left: 4px solid #3f51b5 !important; /* Deeper blue for Advent */
   border-radius: 0.375rem;
 }
 
 .season-header-CHRISTMAS {
-  background: linear-gradient(90deg, rgba(212,175,55,0.15) 0%, rgba(212,175,55,0.05) 100%) !important;
-  border-left: 4px solid #D4AF37 !important; /* Gold */
+  background: linear-gradient(
+    90deg,
+    rgba(212, 175, 55, 0.15) 0%,
+    rgba(212, 175, 55, 0.05) 100%
+  ) !important;
+  border-left: 4px solid #d4af37 !important; /* Gold */
 }
 
 .season-header-EPIPHANY {
-  background: linear-gradient(90deg, rgba(0,128,100,0.15) 0%, rgba(0,128,100,0.05) 100%) !important;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 128, 100, 0.15) 0%,
+    rgba(0, 128, 100, 0.05) 100%
+  ) !important;
   border-left: 4px solid #008064 !important; /* Deeper green/teal */
 }
 
 .season-header-LENT {
-  background: linear-gradient(90deg, rgba(102,0,51,0.15) 0%, rgba(102,0,51,0.05) 100%) !important;
+  background: linear-gradient(
+    90deg,
+    rgba(102, 0, 51, 0.15) 0%,
+    rgba(102, 0, 51, 0.05) 100%
+  ) !important;
   border-left: 4px solid #660033 !important; /* Deep purple/burgundy */
 }
 
 .season-header-HOLY_WEEK {
-  background: linear-gradient(90deg, rgba(153,0,0,0.15) 0%, rgba(153,0,0,0.05) 100%) !important;
+  background: linear-gradient(
+    90deg,
+    rgba(153, 0, 0, 0.15) 0%,
+    rgba(153, 0, 0, 0.05) 100%
+  ) !important;
   border-left: 4px solid #990000 !important; /* Scarlet red */
 }
 
 .season-header-EASTER {
-  background: linear-gradient(90deg, rgba(255,223,0,0.15) 0%, rgba(255,223,0,0.05) 100%) !important;
-  border-left: 4px solid #FFDF00 !important; /* Bright gold */
+  background: linear-gradient(
+    90deg,
+    rgba(255, 223, 0, 0.15) 0%,
+    rgba(255, 223, 0, 0.05) 100%
+  ) !important;
+  border-left: 4px solid #ffdf00 !important; /* Bright gold */
 }
 
 .season-header-PENTECOST_DAY {
-  background: linear-gradient(90deg, rgba(255,0,0,0.15) 0%, rgba(255,0,0,0.05) 100%) !important;
-  border-left: 4px solid #FF0000 !important; /* Bright red */
+  background: linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.15) 0%,
+    rgba(255, 0, 0, 0.05) 100%
+  ) !important;
+  border-left: 4px solid #ff0000 !important; /* Bright red */
 }
 
 .season-header-TRINITY {
-  background: linear-gradient(90deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.1) 100%) !important;
-  border-left: 4px solid #FFFFFF !important; /* White with border */
-  box-shadow: -1px 0 0 0 rgba(0,0,0,0.2) !important;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.1) 100%
+  ) !important;
+  border-left: 4px solid #ffffff !important; /* White with border */
+  box-shadow: -1px 0 0 0 rgba(0, 0, 0, 0.2) !important;
 }
 
 .season-header-ORDINARY_TIME {
-  background: linear-gradient(90deg, rgba(34,139,34,0.15) 0%, rgba(34,139,34,0.05) 100%) !important;
-  border-left: 4px solid #228B22 !important; /* Forest green */
+  background: linear-gradient(
+    90deg,
+    rgba(34, 139, 34, 0.15) 0%,
+    rgba(34, 139, 34, 0.05) 100%
+  ) !important;
+  border-left: 4px solid #228b22 !important; /* Forest green */
 }
 
 .season-header-REFORMATION {
-  background: linear-gradient(90deg, rgba(255,0,0,0.15) 0%, rgba(255,0,0,0.05) 100%) !important;
-  border-left: 4px solid #FF0000 !important; /* Red */
+  background: linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.15) 0%,
+    rgba(255, 0, 0, 0.05) 100%
+  ) !important;
+  border-left: 4px solid #ff0000 !important; /* Red */
 }
 
 .season-header-ALL_SAINTS {
-  background: linear-gradient(90deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.1) 100%) !important;
-  border-left: 4px solid #FFFFFF !important; /* White */
-  box-shadow: -1px 0 0 0 rgba(0,0,0,0.2) !important;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.1) 100%
+  ) !important;
+  border-left: 4px solid #ffffff !important; /* White */
+  box-shadow: -1px 0 0 0 rgba(0, 0, 0, 0.2) !important;
 }
 
 /* Default for unknown seasons */
 .season-header-UNKNOWN {
   border-left: 4px solid #888888; /* Gray */
-  background: linear-gradient(90deg, rgba(136,136,136,0.08) 0%, rgba(136,136,136,0.02) 100%);
+  background: linear-gradient(
+    90deg,
+    rgba(136, 136, 136, 0.08) 0%,
+    rgba(136, 136, 136, 0.02) 100%
+  );
 }
 
 /* ===== CHEVRON TEXTURE FOR SPECIAL SERVICES ===== */
@@ -292,196 +379,366 @@
 /* Chevron pattern - V-shaped stripes - more visible version */
 /* Applied to td cells in table views (SignupSheet, AVTeam) */
 .special-service-header > td {
-  background-image: 
-    linear-gradient(135deg, rgba(255,255,255,0.18) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(255,255,255,0.18) 25%, transparent 25%),
-    linear-gradient(45deg, rgba(255,255,255,0.18) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(255,255,255,0.18) 25%, transparent 25%) !important;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.18) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.18) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.18) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.18) 25%, transparent 25%) !important;
   background-size: 20px 20px !important;
-  background-position: 10px 0, 10px 0, 0 0, 0 0 !important;
+  background-position:
+    10px 0,
+    10px 0,
+    0 0,
+    0 0 !important;
 }
 
 /* Applied directly to any element with the class */
 .special-service-header {
-  background-image: 
-    linear-gradient(135deg, rgba(255,255,255,0.18) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(255,255,255,0.18) 25%, transparent 25%),
-    linear-gradient(45deg, rgba(255,255,255,0.18) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(255,255,255,0.18) 25%, transparent 25%) !important;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.18) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.18) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.18) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.18) 25%, transparent 25%) !important;
   background-size: 20px 20px !important;
-  background-position: 10px 0, 10px 0, 0 0, 0 0 !important;
+  background-position:
+    10px 0,
+    10px 0,
+    0 0,
+    0 0 !important;
 }
 
 /* Major feast day specific background colors - WITH chevron pattern */
 .special-service-ash-wednesday {
   background-color: rgba(102, 0, 51, 0.15) !important;
-  background-image: 
-    linear-gradient(135deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(255,255,255,0.1) 25%, transparent 25%) !important;
-  background-size: auto, 12px 12px, 12px 12px, 12px 12px, 12px 12px !important;
-  background-position: 0 0, 6px 0, 6px 0, 0 0, 0 0 !important;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%) !important;
+  background-size:
+    auto,
+    12px 12px,
+    12px 12px,
+    12px 12px,
+    12px 12px !important;
+  background-position:
+    0 0,
+    6px 0,
+    6px 0,
+    0 0,
+    0 0 !important;
 }
 
 .special-service-holy-week {
   background-color: rgba(153, 0, 0, 0.15) !important;
-  background-image: 
-    linear-gradient(135deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(255,255,255,0.1) 25%, transparent 25%) !important;
-  background-size: auto, 12px 12px, 12px 12px, 12px 12px, 12px 12px !important;
-  background-position: 0 0, 6px 0, 6px 0, 0 0, 0 0 !important;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%) !important;
+  background-size:
+    auto,
+    12px 12px,
+    12px 12px,
+    12px 12px,
+    12px 12px !important;
+  background-position:
+    0 0,
+    6px 0,
+    6px 0,
+    0 0,
+    0 0 !important;
 }
 
 .special-service-easter {
   background-color: rgba(255, 223, 0, 0.18) !important;
-  background-image: 
-    linear-gradient(135deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(255,255,255,0.1) 25%, transparent 25%) !important;
-  background-size: auto, 12px 12px, 12px 12px, 12px 12px, 12px 12px !important;
-  background-position: 0 0, 6px 0, 6px 0, 0 0, 0 0 !important;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%) !important;
+  background-size:
+    auto,
+    12px 12px,
+    12px 12px,
+    12px 12px,
+    12px 12px !important;
+  background-position:
+    0 0,
+    6px 0,
+    6px 0,
+    0 0,
+    0 0 !important;
 }
 
 .special-service-pentecost {
   background-color: rgba(255, 0, 0, 0.15) !important;
-  background-image: 
-    linear-gradient(135deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(255,255,255,0.1) 25%, transparent 25%) !important;
-  background-size: auto, 12px 12px, 12px 12px, 12px 12px, 12px 12px !important;
-  background-position: 0 0, 6px 0, 6px 0, 0 0, 0 0 !important;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%) !important;
+  background-size:
+    auto,
+    12px 12px,
+    12px 12px,
+    12px 12px,
+    12px 12px !important;
+  background-position:
+    0 0,
+    6px 0,
+    6px 0,
+    0 0,
+    0 0 !important;
 }
 
 .special-service-christmas {
   background-color: rgba(212, 175, 55, 0.18) !important;
-  background-image: 
-    linear-gradient(135deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(255,255,255,0.1) 25%, transparent 25%) !important;
-  background-size: auto, 12px 12px, 12px 12px, 12px 12px, 12px 12px !important;
-  background-position: 0 0, 6px 0, 6px 0, 0 0, 0 0 !important;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%) !important;
+  background-size:
+    auto,
+    12px 12px,
+    12px 12px,
+    12px 12px,
+    12px 12px !important;
+  background-position:
+    0 0,
+    6px 0,
+    6px 0,
+    0 0,
+    0 0 !important;
 }
 
 .special-service-reformation {
   background-color: rgba(255, 0, 0, 0.15) !important;
-  background-image: 
-    linear-gradient(135deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(255,255,255,0.1) 25%, transparent 25%) !important;
-  background-size: auto, 12px 12px, 12px 12px, 12px 12px, 12px 12px !important;
-  background-position: 0 0, 6px 0, 6px 0, 0 0, 0 0 !important;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%) !important;
+  background-size:
+    auto,
+    12px 12px,
+    12px 12px,
+    12px 12px,
+    12px 12px !important;
+  background-position:
+    0 0,
+    6px 0,
+    6px 0,
+    0 0,
+    0 0 !important;
 }
 
 .special-service-all-saints {
   background-color: rgba(255, 255, 255, 0.25) !important;
-  background-image: 
-    linear-gradient(135deg, rgba(200,200,200,0.15) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(200,200,200,0.15) 25%, transparent 25%),
-    linear-gradient(45deg, rgba(200,200,200,0.15) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(200,200,200,0.15) 25%, transparent 25%) !important;
-  background-size: auto, 12px 12px, 12px 12px, 12px 12px, 12px 12px !important;
-  background-position: 0 0, 6px 0, 6px 0, 0 0, 0 0 !important;
+  background-image:
+    linear-gradient(135deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%) !important;
+  background-size:
+    auto,
+    12px 12px,
+    12px 12px,
+    12px 12px,
+    12px 12px !important;
+  background-position:
+    0 0,
+    6px 0,
+    6px 0,
+    0 0,
+    0 0 !important;
 }
 
 .special-service-trinity {
   background-color: rgba(255, 255, 255, 0.2) !important;
-  background-image: 
-    linear-gradient(135deg, rgba(200,200,200,0.15) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(200,200,200,0.15) 25%, transparent 25%),
-    linear-gradient(45deg, rgba(200,200,200,0.15) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(200,200,200,0.15) 25%, transparent 25%) !important;
-  background-size: auto, 12px 12px, 12px 12px, 12px 12px, 12px 12px !important;
-  background-position: 0 0, 6px 0, 6px 0, 0 0, 0 0 !important;
+  background-image:
+    linear-gradient(135deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%) !important;
+  background-size:
+    auto,
+    12px 12px,
+    12px 12px,
+    12px 12px,
+    12px 12px !important;
+  background-position:
+    0 0,
+    6px 0,
+    6px 0,
+    0 0,
+    0 0 !important;
 }
 
 .special-service-christ-king {
   background-color: rgba(255, 255, 255, 0.2) !important;
-  background-image: 
-    linear-gradient(135deg, rgba(200,200,200,0.15) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(200,200,200,0.15) 25%, transparent 25%),
-    linear-gradient(45deg, rgba(200,200,200,0.15) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(200,200,200,0.15) 25%, transparent 25%) !important;
-  background-size: auto, 12px 12px, 12px 12px, 12px 12px, 12px 12px !important;
-  background-position: 0 0, 6px 0, 6px 0, 0 0, 0 0 !important;
+  background-image:
+    linear-gradient(135deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%) !important;
+  background-size:
+    auto,
+    12px 12px,
+    12px 12px,
+    12px 12px,
+    12px 12px !important;
+  background-position:
+    0 0,
+    6px 0,
+    6px 0,
+    0 0,
+    0 0 !important;
 }
 
 .special-service-advent {
   background-color: rgba(75, 0, 130, 0.15) !important;
-  background-image: 
-    linear-gradient(135deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(255,255,255,0.1) 25%, transparent 25%) !important;
-  background-size: auto, 12px 12px, 12px 12px, 12px 12px, 12px 12px !important;
-  background-position: 0 0, 6px 0, 6px 0, 0 0, 0 0 !important;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%) !important;
+  background-size:
+    auto,
+    12px 12px,
+    12px 12px,
+    12px 12px,
+    12px 12px !important;
+  background-position:
+    0 0,
+    6px 0,
+    6px 0,
+    0 0,
+    0 0 !important;
 }
 
 .special-service-thanksgiving {
   background-color: rgba(205, 133, 63, 0.18) !important;
-  background-image: 
-    linear-gradient(135deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(255,255,255,0.1) 25%, transparent 25%) !important;
-  background-size: auto, 12px 12px, 12px 12px, 12px 12px, 12px 12px !important;
-  background-position: 0 0, 6px 0, 6px 0, 0 0, 0 0 !important;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%) !important;
+  background-size:
+    auto,
+    12px 12px,
+    12px 12px,
+    12px 12px,
+    12px 12px !important;
+  background-position:
+    0 0,
+    6px 0,
+    6px 0,
+    0 0,
+    0 0 !important;
 }
 
 .special-service-ascension {
   background-color: rgba(255, 255, 255, 0.2) !important;
-  background-image: 
-    linear-gradient(135deg, rgba(200,200,200,0.15) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(200,200,200,0.15) 25%, transparent 25%),
-    linear-gradient(45deg, rgba(200,200,200,0.15) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(200,200,200,0.15) 25%, transparent 25%) !important;
-  background-size: auto, 12px 12px, 12px 12px, 12px 12px, 12px 12px !important;
-  background-position: 0 0, 6px 0, 6px 0, 0 0, 0 0 !important;
+  background-image:
+    linear-gradient(135deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%) !important;
+  background-size:
+    auto,
+    12px 12px,
+    12px 12px,
+    12px 12px,
+    12px 12px !important;
+  background-position:
+    0 0,
+    6px 0,
+    6px 0,
+    0 0,
+    0 0 !important;
 }
 
 .special-service-transfiguration {
   background-color: rgba(255, 255, 255, 0.2) !important;
-  background-image: 
-    linear-gradient(135deg, rgba(200,200,200,0.15) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(200,200,200,0.15) 25%, transparent 25%),
-    linear-gradient(45deg, rgba(200,200,200,0.15) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(200,200,200,0.15) 25%, transparent 25%) !important;
-  background-size: auto, 12px 12px, 12px 12px, 12px 12px, 12px 12px !important;
-  background-position: 0 0, 6px 0, 6px 0, 0 0, 0 0 !important;
+  background-image:
+    linear-gradient(135deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%) !important;
+  background-size:
+    auto,
+    12px 12px,
+    12px 12px,
+    12px 12px,
+    12px 12px !important;
+  background-position:
+    0 0,
+    6px 0,
+    6px 0,
+    0 0,
+    0 0 !important;
 }
 
 .special-service-baptism {
   background-color: rgba(255, 255, 255, 0.2) !important;
-  background-image: 
-    linear-gradient(135deg, rgba(200,200,200,0.15) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(200,200,200,0.15) 25%, transparent 25%),
-    linear-gradient(45deg, rgba(200,200,200,0.15) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(200,200,200,0.15) 25%, transparent 25%) !important;
-  background-size: auto, 12px 12px, 12px 12px, 12px 12px, 12px 12px !important;
-  background-position: 0 0, 6px 0, 6px 0, 0 0, 0 0 !important;
+  background-image:
+    linear-gradient(135deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%) !important;
+  background-size:
+    auto,
+    12px 12px,
+    12px 12px,
+    12px 12px,
+    12px 12px !important;
+  background-position:
+    0 0,
+    6px 0,
+    6px 0,
+    0 0,
+    0 0 !important;
 }
 
 .special-service-epiphany {
-  background: linear-gradient(90deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.15) 100%) !important;
-  background-image: 
-    linear-gradient(90deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.15) 100%),
-    linear-gradient(135deg, rgba(200,200,200,0.15) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(200,200,200,0.15) 25%, transparent 25%),
-    linear-gradient(45deg, rgba(200,200,200,0.15) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(200,200,200,0.15) 25%, transparent 25%) !important;
-  background-size: auto, 12px 12px, 12px 12px, 12px 12px, 12px 12px !important;
-  background-position: 0 0, 6px 0, 6px 0, 0 0, 0 0 !important;
-  border-left: 4px solid #FFFFFF !important;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0.15) 100%
+  ) !important;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.3) 0%,
+      rgba(255, 255, 255, 0.15) 100%
+    ),
+    linear-gradient(135deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(200, 200, 200, 0.15) 25%, transparent 25%) !important;
+  background-size:
+    auto,
+    12px 12px,
+    12px 12px,
+    12px 12px,
+    12px 12px !important;
+  background-position:
+    0 0,
+    6px 0,
+    6px 0,
+    0 0,
+    0 0 !important;
+  border-left: 4px solid #ffffff !important;
 }
 
 /* Default for unknown seasons */
 .season-header-unknown {
   border-left: 4px solid #888888; /* Gray */
-  background: linear-gradient(90deg, rgba(136,136,136,0.08) 0%, rgba(136,136,136,0.02) 100%);
+  background: linear-gradient(
+    90deg,
+    rgba(136, 136, 136, 0.08) 0%,
+    rgba(136, 136, 136, 0.02) 100%
+  );
 }

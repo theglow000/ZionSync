@@ -14,14 +14,20 @@ export async function PATCH(request, { params }) {
     }
     const parsedBody = await readJsonBody(request);
     if (!parsedBody.success) return parsedBody.response;
+    const links = parsedBody.data;
+    if (!links || typeof links !== "object" || Array.isArray(links))
+      return NextResponse.json(
+        { error: "Body must be an object" },
+        { status: 400 },
+      );
+    if (Object.values(links).some((v) => v != null && typeof v !== "string"))
+      return NextResponse.json(
+        { error: "Links must be text" },
+        { status: 400 },
+      );
 
     const client = await clientPromise;
-    const result = await setSongLinks(
-      client,
-      client.db("church"),
-      id,
-      parsedBody.data,
-    );
+    const result = await setSongLinks(client, client.db("church"), id, links);
     if (result.status === "missing")
       return NextResponse.json({ error: "Song not found" }, { status: 404 });
     return NextResponse.json({ status: "updated", song: result.song });

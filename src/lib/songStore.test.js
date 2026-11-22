@@ -211,7 +211,7 @@ describe("setSongLinks", () => {
     ).toEqual({ status: "missing" });
   });
 
-  test("copies links onto picks that reference the song", async () => {
+  test("does not copy links onto picks", async () => {
     const a = await createSong(db, grace);
     const id = String(a.song._id);
     await db.collection("service_songs").insertOne({
@@ -221,7 +221,69 @@ describe("setSongLinks", () => {
     });
     await setSongLinks(mongo.client, db, id, { hymnaryLink: "https://h/1" });
     const ss = await db.collection("service_songs").findOne({});
-    expect(ss.picks.ln_aaaaaaaaaaaa.hymnaryLink).toBe("https://h/1");
+    expect(ss.picks.ln_aaaaaaaaaaaa).not.toHaveProperty("hymnaryLink");
+    const song = await db.collection("songs").findOne({ _id: a.song._id });
+    expect(song.hymnaryLink).toBe("https://h/1");
+  });
+
+  test("an empty link is removed", async () => {
+    const a = await createSong(db, { ...grace, youtubeLink: "https://y/1" });
+    const r = await setSongLinks(mongo.client, db, String(a.song._id), {
+      youtubeLink: "",
+    });
+    expect(r.song).not.toHaveProperty("youtubeLink");
+  });
+});
+
+describe("type and field validation", () => {
+  test("create rejects a bad type and non-text fields", async () => {
+    const bad = await createSong(db, { title: "X", type: "banana" });
+    expect(bad.status).toBe("invalid");
+    expect(await db.collection("songs").countDocuments()).toBe(0);
+    const obj = await createSong(db, {
+      title: "X",
+      type: "contemporary",
+      author: {},
+    });
+    expect(obj.status).toBe("invalid");
+    const long = await createSong(db, {
+      title: "x".repeat(201),
+      type: "contemporary",
+    });
+    expect(long.status).toBe("invalid");
+  });
+
+  test("update rejects a bad type", async () => {
+    const a = await createSong(db, grace);
+    const r = await updateSong(mongo.client, db, String(a.song._id), {
+      type: "banana",
+    });
+    expect(r.status).toBe("invalid");
+  });
+});
+
+describe("exists picks the best match", () => {
+  test("two songs match by identity: the one matching most keys wins", async () => {
+    const songs = db.collection("songs");
+    await songs.insertMany([
+      {
+        title: "Other",
+        titleKey: "other",
+        type: "hymn",
+        identity: ["h|cranberry|t|other", "h|cranberry|n|779"],
+      },
+      {
+        title: "Amazing Grace!",
+        titleKey: "amazinggrace",
+        type: "hymn",
+        identity: ["h|cranberry|t|amazinggrace"],
+      },
+    ]);
+    const r = await createSong(db, grace);
+    expect(r.status).toBe("exists");
+    // Tie at one key each? Other matches 1 (number), the title one matches 1:
+    // the title-key match wins the tie.
+    expect(r.song.titleKey).toBe("amazinggrace");
   });
 });
 

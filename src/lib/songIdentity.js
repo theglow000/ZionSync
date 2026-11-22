@@ -79,12 +79,30 @@ export function identityKeys(song) {
 
 const trimmed = (v) => (typeof v === "string" ? v.trim() : v);
 
+const STRING_FIELDS = ["title", "author", "hymnal", "number", "tune"];
+const MAX_LEN = { title: 200, author: 200, hymnal: 100 };
+
 export function prepareSong(input) {
   const errors = [];
   const src = input || {};
+  for (const k of Object.keys(src)) {
+    if (
+      (STRING_FIELDS.includes(k) || /Link$/.test(k) || k === "link") &&
+      src[k] != null &&
+      typeof src[k] !== "string"
+    )
+      errors.push(`${k} must be text`);
+  }
+  if (errors.length) return { ok: false, errors };
+  for (const [k, max] of Object.entries(MAX_LEN)) {
+    if (typeof src[k] === "string" && src[k].trim().length > max)
+      errors.push(`${k} must be less than ${max} characters`);
+  }
   const title = cleanTitle(src.title);
   if (!title) errors.push("A song needs a title");
   if (!src.type) errors.push("A song needs a type");
+  else if (src.type !== "hymn" && src.type !== "contemporary")
+    errors.push("Type must be hymn or contemporary");
 
   const song = { ...src, title };
   for (const [k, v] of Object.entries(src)) {

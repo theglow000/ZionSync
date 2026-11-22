@@ -5,6 +5,7 @@ import { POST, DELETE } from "./route";
 
 const mockInsertOne = jest.fn();
 const mockFindOne = jest.fn();
+const mockFind = jest.fn();
 const mockUpdateOne = jest.fn().mockResolvedValue({ modifiedCount: 1 });
 
 jest.mock("@/lib/mongodb", () => ({
@@ -13,6 +14,7 @@ jest.mock("@/lib/mongodb", () => ({
     db: () => ({
       collection: () => ({
         findOne: mockFindOne,
+        find: () => ({ toArray: mockFind }),
         insertOne: mockInsertOne,
         updateOne: mockUpdateOne,
         deleteOne: jest.fn().mockResolvedValue({ deletedCount: 1 }),
@@ -59,9 +61,14 @@ describe("POST /api/songs", () => {
     mockInsertOne.mockRejectedValue(
       Object.assign(new Error("dup"), { code: 11000 }),
     );
-    mockFindOne
-      .mockResolvedValueOnce(null) // hymn-title check
-      .mockResolvedValueOnce({ _id: "e1", title: "Good Good Father" });
+    mockFind.mockResolvedValue([
+      {
+        _id: "e1",
+        title: "Good Good Father",
+        titleKey: "x",
+        identity: ["c|t|goodgoodfather"],
+      },
+    ]);
     const res = await post({ title: "Good Good Father", type: "contemporary" });
     expect(res.status).toBe(200);
     expect((await res.json()).status).toBe("exists");

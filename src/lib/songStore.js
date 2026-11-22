@@ -82,11 +82,20 @@ export async function createSong(db, input) {
     return { status: "created", song: { ...doc, _id: insertedId } };
   } catch (e) {
     if (e?.code !== 11000) throw e;
-    const song = await db
+    const matches = await db
       .collection("songs")
-      .findOne({ identity: { $in: doc.identity } });
-    if (!song) throw e;
-    return { status: "exists", song };
+      .find({ identity: { $in: doc.identity } })
+      .toArray();
+    if (!matches.length) throw e;
+    const score = (m) =>
+      m.identity.filter((k) => doc.identity.includes(k)).length;
+    matches.sort(
+      (a, b) =>
+        score(b) - score(a) ||
+        Number(b.titleKey === doc.titleKey) -
+          Number(a.titleKey === doc.titleKey),
+    );
+    return { status: "exists", song: matches[0] };
   }
 }
 
@@ -223,10 +232,7 @@ export async function updateSong(client, db, id, fields) {
   if (clash) return { status: "clash", song: clash };
 
   try {
-    const song = await applyChange(client, db, existing, prep.song, [
-      ...PICK_FACTS,
-      ...LINKS,
-    ]);
+    const song = await applyChange(client, db, existing, prep.song, PICK_FACTS);
     return { status: "updated", song };
   } catch (e) {
     if (e?.code !== 11000) throw e;
@@ -239,19 +245,24 @@ export async function updateSong(client, db, id, fields) {
   }
 }
 
+// Links live only on the song record (never copied onto picks).
 export async function setSongLinks(client, db, id, links) {
   const _id = toId(id);
   if (!_id) return { status: "missing" };
-  const existing = await db.collection("songs").findOne({ _id });
-  if (!existing) return { status: "missing" };
-  const next = { ...existing };
+  const set = {};
+  const unset = {};
   for (const k of LINKS) {
     if (!(links && k in links)) continue;
     const v = String(links[k] ?? "").trim();
-    if (v) next[k] = v;
-    else delete next[k];
+    if (v) set[k] = v;
+    else unset[k] = "";
   }
-  const song = await applyChange(client, db, existing, next, LINKS);
+  const update = { $set: { ...set, lastUpdated: new Date() } };
+  if (Object.keys(unset).length) update.$unset = unset;
+  const song = await db
+    .collection("songs")
+    .findOneAndUpdate({ _id }, update, { returnDocument: "after" });
+  if (!song) return { status: "missing" };
   return { status: "updated", song };
 }
 
