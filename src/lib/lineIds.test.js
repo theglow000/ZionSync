@@ -67,6 +67,25 @@ describe("lineIds", () => {
     expect(out[1].id).not.toBe("ln_x");
   });
 
+  test("legacy id-less element keeps its fields and gets a fresh id", () => {
+    const prev = [{ type: "song_hymn", content: "Hymn:", notes: "keep" }];
+    const out = assignLineIds(prev, ["Hymn: X"], classify);
+    expect(out[0].id).toMatch(/^ln_[a-z0-9]{12}$/);
+    expect(out[0].notes).toBe("keep");
+    expect(out[0].type).toBe("song_hymn");
+  });
+
+  test("new lines set required from type; empty label never label-matches", () => {
+    const prev = [el("ln_a", ": old")];
+    const out = assignLineIds(prev, [": x", "Welcome"], classify);
+    expect(out[0].id).not.toBe("ln_a");
+    expect(out[1].required).toBe(false);
+    expect(out[1].type).toBe("liturgy");
+    expect(assignLineIds([], ["Opening Hymn:"], classify)[0].required).toBe(
+      true,
+    );
+  });
+
   test("songLineIds returns only song lines", () => {
     expect(songLineIds([el("ln_a", "x"), el("ln_b", "y", "liturgy")])).toEqual([
       "ln_a",

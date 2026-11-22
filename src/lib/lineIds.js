@@ -20,13 +20,16 @@ export function newLineId() {
 const labelOf = (text) => text.split(":")[0].trim().toLowerCase();
 
 export function assignLineIds(previous, lines, classify) {
-  // A previous element whose id already appeared earlier is a legacy
-  // duplicate: only the first keeps the id.
+  // Legacy elements with a missing or already-seen id still match (they keep
+  // their type, notes and reference) but get a fresh id; only the first
+  // holder of an id keeps it.
   const seen = new Set();
+  const stale = new Set();
   const candidates = [];
   (previous || []).forEach((el) => {
-    if (!el || !el.content || !el.id || seen.has(el.id)) return;
-    seen.add(el.id);
+    if (!el || !el.content) return;
+    if (!el.id || seen.has(el.id)) stale.add(el);
+    else seen.add(el.id);
     candidates.push(el);
   });
 
@@ -41,20 +44,22 @@ export function assignLineIds(previous, lines, classify) {
   const exact = (t) => t.toLowerCase().trim();
   lines.forEach((line, i) => claim(i, exact, exact(line)));
   lines.forEach((line, i) => {
-    if (!matched[i]) claim(i, labelOf, labelOf(line));
+    if (!matched[i] && labelOf(line)) claim(i, labelOf, labelOf(line));
   });
 
   return lines.map((line, i) => {
     const el = matched[i];
     if (!el) {
+      const type = classify(line);
       return {
         id: newLineId(),
-        type: classify(line),
+        type,
         content: line,
+        required: type !== "liturgy",
         selection: null,
       };
     }
-    return { ...el, content: line };
+    return { ...el, id: stale.has(el) ? newLineId() : el.id, content: line };
   });
 }
 
