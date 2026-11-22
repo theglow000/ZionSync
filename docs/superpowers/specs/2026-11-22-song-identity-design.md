@@ -1,6 +1,6 @@
 # ZionSync Song Identity — Pick From the Database — Design
 
-Status: DRAFT, keeper's answers folded in; awaiting final approval (2026-11-22)
+Status: APPROVED by the keeper 2026-11-22
 Project: ZionSync (`~/projects/zionsync/`). Related: reliability rebuild
 (`2026-10-16-zionsync-reliability-design.md`, approved 2026-11-22 without item 1).
 
