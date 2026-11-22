@@ -2,12 +2,15 @@ import { NextResponse } from "next/server";
 import clientPromise from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
 import {
-  validateSongData,
+  validateSongExtras,
   validateQueryParams,
   songQuerySchema,
   createValidationResponse,
 } from "@/lib/validation";
 import { readJsonBody } from "@/lib/apiSchemas";
+import { createSong } from "@/lib/songStore";
+
+export const maxDuration = 60;
 
 export async function GET(request) {
   try {
@@ -67,85 +70,22 @@ export async function POST(request) {
     if (!parsedBody.success) return parsedBody.response;
     const body = parsedBody.data;
 
-    // Validate input data
-    const validation = validateSongData(body);
-    if (!validation.success) {
-      return createValidationResponse(validation.errors);
-    }
+    const extras = validateSongExtras(body);
+    if (!extras.success) return createValidationResponse(extras.errors);
 
-    const validatedData = validation.data;
     const client = await clientPromise;
     const db = client.db("church");
-
-    // Structured song data with songOrder field for Proclaim presentation planning
-    const songData = {
-      title: validatedData.title,
-      type: validatedData.type,
-      notes: validatedData.notes,
-      youtubeLink: validatedData.youtubeLink,
-      songOrder: validatedData.songOrder, // For Proclaim component order (Chorus, Verse 1, etc.)
-      seasonalTags: validatedData.seasonalTags,
-      seasonalTagsConfidence: validatedData.seasonalTagsConfidence,
-      usageCount: 0, // Initialize usage count for analytics
-
-      // Type-specific fields
-      ...(validatedData.type === "hymn"
-        ? {
-            number: validatedData.number,
-            hymnal: validatedData.hymnal,
-            hymnaryLink: validatedData.hymnaryLink,
-          }
-        : {
-            author: validatedData.author,
-            songSelectLink: validatedData.songSelectLink,
-          }),
-    };
-
-    // Check if song already exists
-    const existingSong = validatedData._id
-      ? await db
-          .collection("songs")
-          .findOne({ _id: new ObjectId(validatedData._id) })
-      : await db.collection("songs").findOne({ title: validatedData.title });
-
-    if (existingSong) {
-      const result = await db
-        .collection("songs")
-        .updateOne(
-          validatedData._id
-            ? { _id: new ObjectId(validatedData._id) }
-            : { title: validatedData.title },
-          {
-            $set: {
-              // Only fields the caller actually sent. The worship song picker
-              // re-saves every song on each service save; schema defaults for
-              // fields it never sends (notes, tags, song order) must not wipe
-              // what the song database holds.
-              ...Object.fromEntries(
-                Object.entries(songData).filter(
-                  ([key]) =>
-                    // usageCount is server-owned (kept in step with history)
-                    key !== "usageCount" &&
-                    (key === "title" ||
-                      key === "type" ||
-                      Object.prototype.hasOwnProperty.call(body, key)),
-                ),
-              ),
-              lastUpdated: new Date(),
-            },
-          },
-        );
-      return NextResponse.json(result);
+    const result = await createSong(db, body);
+    if (result.status === "invalid") {
+      return NextResponse.json(
+        { error: result.errors.join("; "), errors: result.errors },
+        { status: 400 },
+      );
     }
-
-    // Add new song
-    const result = await db.collection("songs").insertOne({
-      ...songData,
-      created: new Date(),
-      lastUpdated: new Date(),
-    });
-
-    return NextResponse.json(result);
+    return NextResponse.json(
+      { status: result.status, song: result.song },
+      { status: result.status === "created" ? 201 : 200 },
+    );
   } catch (e) {
     console.error("Error in POST /api/songs:", e);
     return NextResponse.json({ error: e.message }, { status: 500 });
@@ -178,7 +118,7 @@ export async function DELETE(request) {
 
     // Check if this song has usage history
     const usageHistory = await db.collection("song_usage").findOne({
-      title: songToDelete.title,
+      songId: new ObjectId(id),
     });
 
     // Delete the song from the songs collection
@@ -194,7 +134,7 @@ export async function DELETE(request) {
     // but preserving the history for analytics
     if (usageHistory) {
       await db.collection("song_usage").updateOne(
-        { title: songToDelete.title },
+        { songId: new ObjectId(id) },
         {
           $set: {
             status: "deleted",

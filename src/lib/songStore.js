@@ -1,0 +1,267 @@
+/**
+ * Song store: the only way songs are created or changed.
+ * Identity rules live in songIdentity.js; this adds the database side.
+ */
+import { ObjectId } from "mongodb";
+import { prepareSong, withArtistSuffix } from "@/lib/songIdentity";
+import { withTransaction } from "@/lib/dbTransaction";
+
+const EDITABLE = [
+  "title",
+  "type",
+  "hymnal",
+  "number",
+  "tune",
+  "author",
+  "hymnaryLink",
+  "songSelectLink",
+  "youtubeLink",
+  "notes",
+  "songOrder",
+  "seasonalTags",
+  "seasonalTagsConfidence",
+];
+const LINKS = ["hymnaryLink", "songSelectLink", "youtubeLink"];
+const PICK_FACTS = ["title", "type", "number", "hymnal", "author"];
+const CATALOG_FIELDS = [
+  "title",
+  "type",
+  "hymnal",
+  "number",
+  "tune",
+  "author",
+  ...LINKS,
+];
+const HYMN_TITLE_ERROR = "This title is also a hymn — add the artist";
+
+const only = (src, keys) =>
+  Object.fromEntries(
+    keys.filter((k) => src && k in src).map((k) => [k, src[k]]),
+  );
+
+// prepareSong plus the hymn-title rule. Returns { song } or { errors }.
+async function prepareWithHymnRule(db, record, selfId) {
+  let prepared = prepareSong(record);
+  if (!prepared.ok) return { errors: prepared.errors };
+  if (prepared.song.type === "contemporary") {
+    const hymn = await db.collection("songs").findOne({
+      type: "hymn",
+      titleKey: prepared.song.titleKey,
+      ...(selfId && { _id: { $ne: selfId } }),
+    });
+    if (hymn) {
+      const author = String(prepared.song.author || "").trim();
+      if (!author) return { errors: [HYMN_TITLE_ERROR] };
+      prepared = prepareSong({
+        ...prepared.song,
+        title: withArtistSuffix(prepared.song.title, author),
+      });
+      if (!prepared.ok) return { errors: prepared.errors };
+    }
+  }
+  return { song: prepared.song };
+}
+
+const toId = (id) => (ObjectId.isValid(id) ? new ObjectId(id) : null);
+
+export async function createSong(db, input) {
+  const prep = await prepareWithHymnRule(db, only(input, EDITABLE));
+  if (prep.errors) return { status: "invalid", errors: prep.errors };
+  const now = new Date();
+  const doc = {
+    notes: "",
+    songOrder: "",
+    seasonalTags: [],
+    ...prep.song,
+    usageCount: 0,
+    created: now,
+    lastUpdated: now,
+  };
+  try {
+    const { insertedId } = await db.collection("songs").insertOne(doc);
+    return { status: "created", song: { ...doc, _id: insertedId } };
+  } catch (e) {
+    if (e?.code !== 11000) throw e;
+    const song = await db
+      .collection("songs")
+      .findOne({ identity: { $in: doc.identity } });
+    if (!song) throw e;
+    return { status: "exists", song };
+  }
+}
+
+// Copy changed song facts onto every pick/selection that references it.
+async function syncCopies(db, session, songId, set, unset) {
+  const update = {};
+  if (Object.keys(set).length) update.$set = set;
+  if (Object.keys(unset).length) update.$unset = unset;
+  const prefixed = (prefix) => ({
+    ...(update.$set && {
+      $set: Object.fromEntries(
+        Object.entries(update.$set).map(([k, v]) => [prefix + k, v]),
+      ),
+    }),
+    ...(update.$unset && {
+      $unset: Object.fromEntries(
+        Object.keys(update.$unset).map((k) => [prefix + k, ""]),
+      ),
+    }),
+  });
+  if (!update.$set && !update.$unset) return;
+
+  // picks is keyed by line id, so find the line ids that reference the song.
+  const docs = await db
+    .collection("service_songs")
+    .find(
+      {
+        $or: [
+          {
+            $expr: {
+              $gt: [
+                {
+                  $size: {
+                    $filter: {
+                      input: { $objectToArray: { $ifNull: ["$picks", {}] } },
+                      cond: { $eq: ["$$this.v.songId", songId] },
+                    },
+                  },
+                },
+                0,
+              ],
+            },
+          },
+          { "unplaced.songId": songId },
+        ],
+      },
+      { session, projection: { picks: 1, unplaced: 1 } },
+    )
+    .toArray();
+  for (const d of docs) {
+    const lineIds = Object.entries(d.picks || {})
+      .filter(([, p]) => p?.songId === songId)
+      .map(([lineId]) => lineId);
+    const hasUnplaced = (d.unplaced || []).some((p) => p?.songId === songId);
+    const ops = {};
+    for (const op of ["$set", "$unset"]) {
+      const merged = {};
+      for (const lineId of lineIds)
+        Object.assign(merged, prefixed(`picks.${lineId}.`)[op]);
+      if (hasUnplaced) Object.assign(merged, prefixed("unplaced.$[u].")[op]);
+      if (Object.keys(merged).length) ops[op] = merged;
+    }
+    await db.collection("service_songs").updateOne({ _id: d._id }, ops, {
+      session,
+      ...(hasUnplaced && { arrayFilters: [{ "u.songId": songId }] }),
+    });
+  }
+
+  await db
+    .collection("serviceDetails")
+    .updateMany(
+      { "elements.selection.songId": songId },
+      prefixed("elements.$[e].selection."),
+      {
+        session,
+        arrayFilters: [{ "e.selection.songId": songId }],
+      },
+    );
+}
+
+async function applyChange(client, db, existing, nextSong, copyKeys) {
+  const idHex = String(existing._id);
+  const set = {};
+  const unset = {};
+  for (const k of copyKeys) {
+    const v = nextSong[k];
+    if (v === undefined || v === "") {
+      if (PICK_FACTS.includes(k)) set[k] = "";
+      else unset[k] = "";
+    } else set[k] = v;
+  }
+  const changed = copyKeys.filter((k) => existing[k] !== nextSong[k]);
+  const doc = { ...nextSong, _id: existing._id, lastUpdated: new Date() };
+  await withTransaction(client, async (session) => {
+    await db
+      .collection("songs")
+      .replaceOne({ _id: existing._id }, doc, { session });
+    if (!changed.length) return;
+    await syncCopies(db, session, idHex, set, unset);
+    if (changed.includes("title"))
+      await db
+        .collection("song_usage")
+        .updateMany(
+          { songId: existing._id },
+          { $set: { title: nextSong.title } },
+          { session },
+        );
+  });
+  return doc;
+}
+
+// Signature note: takes `client` first because it updates copies in other
+// collections inside one transaction.
+export async function updateSong(client, db, id, fields) {
+  const _id = toId(id);
+  if (!_id) return { status: "missing" };
+  const existing = await db.collection("songs").findOne({ _id });
+  if (!existing) return { status: "missing" };
+
+  const merged = { ...existing, ...only(fields, EDITABLE) };
+  if (merged.type === "contemporary") {
+    // an existing suffix stays; the hymn rule only fires on a bare title
+    delete merged.hymnal;
+    delete merged.number;
+    delete merged.tune;
+  }
+  const prep = await prepareWithHymnRule(db, merged, _id);
+  if (prep.errors) return { status: "invalid", errors: prep.errors };
+
+  const clash = await db.collection("songs").findOne({
+    _id: { $ne: _id },
+    identity: { $in: prep.song.identity },
+  });
+  if (clash) return { status: "clash", song: clash };
+
+  try {
+    const song = await applyChange(client, db, existing, prep.song, [
+      ...PICK_FACTS,
+      ...LINKS,
+    ]);
+    return { status: "updated", song };
+  } catch (e) {
+    if (e?.code !== 11000) throw e;
+    const other = await db.collection("songs").findOne({
+      _id: { $ne: _id },
+      identity: { $in: prep.song.identity },
+    });
+    if (!other) throw e;
+    return { status: "clash", song: other };
+  }
+}
+
+export async function setSongLinks(client, db, id, links) {
+  const _id = toId(id);
+  if (!_id) return { status: "missing" };
+  const existing = await db.collection("songs").findOne({ _id });
+  if (!existing) return { status: "missing" };
+  const next = { ...existing };
+  for (const k of LINKS) {
+    if (!(links && k in links)) continue;
+    const v = String(links[k] ?? "").trim();
+    if (v) next[k] = v;
+    else delete next[k];
+  }
+  const song = await applyChange(client, db, existing, next, LINKS);
+  return { status: "updated", song };
+}
+
+export async function catalogSongs(db) {
+  const projection = Object.fromEntries(CATALOG_FIELDS.map((k) => [k, 1]));
+  const docs = await db.collection("songs").find({}, { projection }).toArray();
+  return docs.map((d) => {
+    const out = { _id: String(d._id) };
+    for (const k of CATALOG_FIELDS)
+      if (d[k] !== undefined && d[k] !== null && d[k] !== "") out[k] = d[k];
+    return out;
+  });
+}

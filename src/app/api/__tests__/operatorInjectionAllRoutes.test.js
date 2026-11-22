@@ -10,6 +10,8 @@ import * as serviceSongs from "../service-songs/route";
 import * as songUsage from "../song-usage/route";
 import * as referenceSongById from "../reference-songs/[id]/route";
 import * as calendarGenerate from "../service-calendar/generate/route";
+import * as songById from "../songs/[id]/route";
+import * as songLinks from "../songs/[id]/links/route";
 import * as songMerge from "../songs/merge/route";
 import * as referenceImport from "../reference-songs/import/route";
 import * as calendarRevert from "../service-calendar/revert/route";
@@ -53,6 +55,8 @@ const params = { params: Promise.resolve({ id: "65f000000000000000000000" }) };
 
 const cases = [
   ["songs POST", songs.POST, "POST"],
+  ["songs/[id] PATCH", songById.PATCH, "PATCH"],
+  ["songs/[id]/links PATCH", songLinks.PATCH, "PATCH"],
   ["service-details POST", serviceDetails.POST, "POST"],
   ["service-songs POST", serviceSongs.POST, "POST"],
   ["song-usage POST", songUsage.POST, "POST"],

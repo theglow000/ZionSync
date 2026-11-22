@@ -103,9 +103,16 @@ export function prepareSong(input) {
     } else {
       song.hymnal = main ? main.id : cleanTitle(raw);
       const number = normalizeHymnNumber(src.number);
-      song.number = number;
+      if (number) song.number = number;
+      else delete song.number;
       if (main && !number) errors.push(`A ${main.name} hymn needs its number`);
     }
+  }
+
+  if (src.type === "contemporary") {
+    delete song.hymnal;
+    delete song.number;
+    delete song.tune;
   }
 
   if (errors.length) return { ok: false, errors };

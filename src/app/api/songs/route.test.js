@@ -1,19 +1,21 @@
 /**
  * @jest-environment node
  */
-import { POST } from "./route";
+import { POST, DELETE } from "./route";
 
-const mockUpdateOne = jest.fn().mockResolvedValue({ modifiedCount: 1 });
+const mockInsertOne = jest.fn();
 const mockFindOne = jest.fn();
+const mockUpdateOne = jest.fn().mockResolvedValue({ modifiedCount: 1 });
 
 jest.mock("@/lib/mongodb", () => ({
   __esModule: true,
   default: Promise.resolve({
     db: () => ({
       collection: () => ({
-        updateOne: mockUpdateOne,
         findOne: mockFindOne,
-        insertOne: jest.fn().mockResolvedValue({ insertedId: "x" }),
+        insertOne: mockInsertOne,
+        updateOne: mockUpdateOne,
+        deleteOne: jest.fn().mockResolvedValue({ deletedCount: 1 }),
       }),
     }),
   }),
@@ -27,54 +29,55 @@ const post = (body) =>
     }),
   );
 
-const existing = {
-  title: "This Little Light of Mine",
-  type: "hymn",
-  number: "677",
-  hymnal: "cranberry",
-  notes: "Only one verse; sing it through twice.",
-  songOrder: "Verse 1, Chorus",
-  seasonalTags: ["epiphany"],
-  usageCount: 4,
-};
+beforeEach(() => {
+  jest.clearAllMocks();
+  mockFindOne.mockResolvedValue(null);
+  mockInsertOne.mockResolvedValue({ insertedId: "abc" });
+});
 
-describe("POST /api/songs on an existing song", () => {
-  beforeEach(() => {
-    mockUpdateOne.mockClear();
-    mockFindOne.mockResolvedValue(existing);
+describe("POST /api/songs", () => {
+  test("only a title is a 400", async () => {
+    const res = await post({ title: "x" });
+    expect(res.status).toBe(400);
+    expect(mockInsertOne).not.toHaveBeenCalled();
   });
 
-  test("REGRESSION: a service save never overwrites the song's notes, tags or order", async () => {
-    // The shape the worship song picker sends: song facts, no notes
-    await post({
-      title: "This Little Light of Mine",
-      type: "hymn",
-      number: "677",
-      hymnal: "cranberry",
-      hymnaryLink: "https://hymnary.org/hymn/ELW2006/677",
-      youtubeLink: "https://youtu.be/zUZ804_v4fY",
-    });
-    const { $set } = mockUpdateOne.mock.calls[0][1];
-    expect($set.number).toBe("677");
-    expect($set.hymnaryLink).toBe("https://hymnary.org/hymn/ELW2006/677");
-    for (const field of ["notes", "songOrder", "seasonalTags", "usageCount"])
-      expect($set).not.toHaveProperty(field);
+  test("creates with 201", async () => {
+    const res = await post({ title: "Good Good Father", type: "contemporary" });
+    expect(res.status).toBe(201);
+    const body = await res.json();
+    expect(body.status).toBe("created");
+    expect(body.song.title).toBe("Good Good Father");
   });
 
-  test("an edit that sends notes still updates them", async () => {
-    await post({
-      title: "This Little Light of Mine",
-      type: "hymn",
-      notes: "New arrangement",
-    });
-    expect(mockUpdateOne.mock.calls[0][1].$set.notes).toBe("New arrangement");
+  test("never upserts by title: an existing song is not updated", async () => {
+    await post({ title: "Good Good Father", type: "contemporary" });
+    expect(mockUpdateOne).not.toHaveBeenCalled();
   });
 
-  test("REGRESSION: a Song Database edit never resets the usage count", async () => {
-    // SongDatabase and the seasonal tagger send the whole song back
-    await post({ ...existing, notes: "Fixed a typo", usageCount: 7 });
-    expect(mockUpdateOne.mock.calls[0][1].$set).not.toHaveProperty(
-      "usageCount",
+  test("duplicate returns 200 exists", async () => {
+    mockInsertOne.mockRejectedValue(
+      Object.assign(new Error("dup"), { code: 11000 }),
     );
+    mockFindOne
+      .mockResolvedValueOnce(null) // hymn-title check
+      .mockResolvedValueOnce({ _id: "e1", title: "Good Good Father" });
+    const res = await post({ title: "Good Good Father", type: "contemporary" });
+    expect(res.status).toBe(200);
+    expect((await res.json()).status).toBe("exists");
+  });
+});
+
+describe("DELETE /api/songs", () => {
+  test("marks usage history by songId", async () => {
+    mockFindOne.mockResolvedValue({ _id: "x", title: "T" });
+    const res = await DELETE(
+      new Request("http://localhost/api/songs?id=65f000000000000000000000", {
+        method: "DELETE",
+      }),
+    );
+    expect(res.status).toBe(200);
+    const [filter] = mockUpdateOne.mock.calls[0];
+    expect(Object.keys(filter)).toEqual(["songId"]);
   });
 });

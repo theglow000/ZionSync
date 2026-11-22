@@ -110,3 +110,27 @@ describe("prepareSong", () => {
     });
   });
 });
+
+describe("prepareSong field hygiene", () => {
+  it("contemporary drops hymn fields", () => {
+    const { song } = prepareSong({
+      type: "contemporary",
+      title: "x",
+      hymnal: "green",
+      number: "4",
+      tune: "T",
+    });
+    expect(song).not.toHaveProperty("hymnal");
+    expect(song).not.toHaveProperty("number");
+    expect(song).not.toHaveProperty("tune");
+  });
+  it("an Other-hymnal hymn without a number has no number key", () => {
+    const { song } = prepareSong({
+      type: "hymn",
+      title: "x",
+      hymnal: "Some Book",
+      number: "",
+    });
+    expect(song).not.toHaveProperty("number");
+  });
+});

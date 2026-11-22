@@ -1,109 +1,31 @@
 import { z } from "zod";
 
-// Base song schema with common fields
-const baseSongSchema = z.object({
-  title: z
-    .string()
-    .min(1, "Title is required")
-    .max(200, "Title must be less than 200 characters")
-    .trim(),
-  type: z.enum(["hymn", "contemporary"], {
-    errorMap: () => ({
-      message: "Type must be either 'hymn' or 'contemporary'",
-    }),
-  }),
+// Song fields not owned by prepareSong (title, type, hymnal, number, author
+// and links are cleaned and checked there).
+const songExtrasSchema = z.object({
   notes: z
     .string()
     .max(1000, "Notes must be less than 1000 characters")
-    .optional()
-    .default(""),
-  youtubeLink: z
-    .string()
-    .url("Invalid YouTube URL")
-    .refine((url) => url.includes("youtube.com") || url.includes("youtu.be"), {
-      message: "Must be a valid YouTube URL",
-    })
-    .optional()
-    .default(""),
+    .optional(),
   songOrder: z
     .string()
     .max(500, "Song order must be less than 500 characters")
-    .optional()
-    .default(""),
-  seasonalTags: z.array(z.string()).optional().default([]),
+    .optional(),
+  seasonalTags: z.array(z.string()).optional(),
   seasonalTagsConfidence: z
     .record(z.string(), z.number().min(0).max(1))
-    .optional()
-    .default({}),
-  _id: z.string().optional(), // For updates
+    .optional(),
 });
 
-// Hymn-specific schema
-const hymnSpecificSchema = z.object({
-  number: z
-    .string()
-    .max(10, "Hymn number must be less than 10 characters")
-    .optional()
-    .default(""),
-  hymnal: z
-    .string()
-    .max(100, "Hymnal name must be less than 100 characters")
-    .optional()
-    .default(""),
-  hymnaryLink: z.string().url("Invalid Hymnary URL").optional().default(""),
-});
-
-// Contemporary-specific schema
-const contemporarySpecificSchema = z.object({
-  author: z
-    .string()
-    .max(200, "Author name must be less than 200 characters")
-    .optional()
-    .default(""),
-  songSelectLink: z
-    .string()
-    .url("Invalid SongSelect URL")
-    .optional()
-    .default(""),
-});
-
-// Complete song schemas
-export const hymnSchema = baseSongSchema.merge(hymnSpecificSchema);
-export const contemporarySchema = baseSongSchema.merge(
-  contemporarySpecificSchema,
-);
-
-// Main song validation function
-export function validateSongData(data) {
-  try {
-    if (data.type === "hymn") {
-      return {
-        success: true,
-        data: hymnSchema.parse(data),
-        errors: null,
-      };
-    } else if (data.type === "contemporary") {
-      return {
-        success: true,
-        data: contemporarySchema.parse(data),
-        errors: null,
-      };
-    } else {
-      return {
-        success: false,
-        data: null,
-        errors: ["Type must be either 'hymn' or 'contemporary'"],
-      };
-    }
-  } catch (error) {
-    return {
-      success: false,
-      data: null,
-      errors: error.errors?.map(
-        (err) => `${err.path.join(".")}: ${err.message}`,
-      ) || [error.message],
-    };
-  }
+export function validateSongExtras(data) {
+  const result = songExtrasSchema.safeParse(data || {});
+  if (result.success) return { success: true, errors: null };
+  return {
+    success: false,
+    errors: result.error.errors.map(
+      (err) => `${err.path.join(".")}: ${err.message}`,
+    ),
+  };
 }
 
 // Query parameter validation schemas
