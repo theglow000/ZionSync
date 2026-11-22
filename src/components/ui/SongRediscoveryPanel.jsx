@@ -211,7 +211,7 @@ const SongRediscoveryPanel = () => {
               const hasSelection = !!element.selection;
 
               return {
-                id: `song_${index}`,
+                id: element.id,
                 label,
                 hasSelection,
                 selectionDetails: element.selection
@@ -463,7 +463,7 @@ const SongRediscoveryPanel = () => {
         body: JSON.stringify({
           referenceSongId: selectedSong._id,
           serviceDate: selectedService.date,
-          position: selectedPosition,
+          lineId: selectedPosition,
           songData: {
             type: selectedSong.type,
             title: selectedSong.title,

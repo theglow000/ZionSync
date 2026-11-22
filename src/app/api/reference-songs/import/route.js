@@ -1,19 +1,33 @@
 import { NextResponse } from "next/server";
 import clientPromise from "@/lib/mongodb.js";
 import { readJsonBody } from "@/lib/apiSchemas";
-import { escapeRegex } from "@/lib/escapeRegex";
-import { syncSongUsageForDate } from "@/lib/songUsageSync";
+import { createSong } from "@/lib/songStore";
+import { savePicks } from "@/lib/pickStore";
 
+// Song creation, the pick save and Atlas reads can run past Vercel's 10s default
+export const maxDuration = 60;
+
+const LINE_GONE_MESSAGE =
+  "This line was removed by the pastor — your card will reload.";
+
+// Body: { referenceSongId, serviceDate, lineId, updatedBy?, songData }
 export async function POST(request) {
   try {
     const parsedBody = await readJsonBody(request);
     if (!parsedBody.success) return parsedBody.response;
-    const requestData = parsedBody.data;
-    const { referenceSongId, serviceDate, position, songData } = requestData;
+    const { referenceSongId, serviceDate, lineId, updatedBy, songData } =
+      parsedBody.data;
 
-    if (!referenceSongId || !serviceDate || !position) {
+    if (!referenceSongId || !serviceDate || !lineId) {
       return NextResponse.json(
         { message: "Missing required fields" },
+        { status: 400 },
+      );
+    }
+
+    if (!songData || !songData.title) {
+      return NextResponse.json(
+        { message: "Reference song data is missing or invalid" },
         { status: 400 },
       );
     }
@@ -21,211 +35,75 @@ export async function POST(request) {
     const client = await clientPromise;
     const db = client.db("church");
 
-    // 1. Get reference song data
-    const referenceSong = songData;
-
-    if (!referenceSong || !referenceSong.title) {
-      return NextResponse.json(
-        { message: "Reference song data is missing or invalid" },
-        { status: 400 },
-      );
-    }
-
-    // 2. Check if this song already exists in the song library
-    let existingSong = null;
-    let songId = null;
-    let wasExisting = false;
-
-    // IMPROVED LOOKUP: Try multiple strategies to find a matching song
-
-    // First try a case-insensitive exact match on title and type
-    existingSong = await db.collection("songs").findOne({
-      title: {
-        $regex: new RegExp(`^${escapeRegex(referenceSong.title)}$`, "i"),
-      },
-      type: referenceSong.type,
-    });
-
-    // If it's a hymn with number and hymnal, try matching on those too
-    if (
-      !existingSong &&
-      referenceSong.type === "hymn" &&
-      referenceSong.number &&
-      referenceSong.hymnal
-    ) {
-      existingSong = await db.collection("songs").findOne({
-        type: "hymn",
-        number: referenceSong.number,
-        hymnal: referenceSong.hymnal,
-      });
-    }
-
-    if (existingSong) {
-      // Use the existing song
-      songId = existingSong._id;
-      wasExisting = true;
-    } else {
-      // Add the reference song to the song library
-      const newSong = {
-        title: referenceSong.title,
-        type: referenceSong.type,
-        number: referenceSong.number || "",
-        hymnal: referenceSong.hymnal || "",
-        author: referenceSong.author || "",
-        hymnaryLink:
-          referenceSong.type === "hymn" &&
-          referenceSong.number &&
-          referenceSong.hymnal
-            ? `https://hymnary.org/hymn/${referenceSong.hymnal}${referenceSong.number}`
-            : "",
-        songSelectLink: "",
-        youtubeLink: referenceSong.youtube || "",
-        notes: referenceSong.notes || "",
-        created: new Date().toISOString(),
-        lastUpdated: new Date().toISOString(),
-        addedFromReference: true,
-      };
-
-      // Insert the new song into the collection
-      const result = await db.collection("songs").insertOne(newSong);
-      songId = result.insertedId;
-      existingSong = newSong; // Use this song data for insertion
-    }
-
-    // 3. Get the service to update
-    const serviceDetails = await db
+    // The service and the chosen line must exist before a song is created
+    const service = await db
       .collection("serviceDetails")
-      .findOne({ date: serviceDate });
-
-    if (!serviceDetails) {
+      .findOne({ date: serviceDate }, { projection: { elements: 1 } });
+    if (!service) {
       return NextResponse.json(
         { message: `No service found for date: ${serviceDate}` },
         { status: 404 },
       );
     }
-
-    // 4. Map positions to element indices
-    // Find the element to update (based on the position ID format song_X)
-    let elementIndex = -1;
-    const songPositionMappings = [];
-
-    if (serviceDetails.elements) {
-      let songPositionCounter = 0;
-
-      for (let i = 0; i < serviceDetails.elements.length; i++) {
-        const element = serviceDetails.elements[i];
-
-        if (element.type === "song_hymn") {
-          const currentPositionId = `song_${songPositionCounter}`;
-          songPositionMappings.push({
-            positionId: currentPositionId,
-            elementIndex: i,
-          });
-
-          if (currentPositionId === position) {
-            elementIndex = i;
-          }
-
-          songPositionCounter++;
-        }
-      }
+    const lineExists = (service.elements || []).some(
+      (el) => el.type === "song_hymn" && el.id === lineId,
+    );
+    if (!lineExists) {
+      return NextResponse.json({ message: LINE_GONE_MESSAGE }, { status: 409 });
     }
 
-    if (elementIndex === -1) {
+    // The song store decides whether this is a new song or one we have
+    // under another spelling ("exists" hands back that song).
+    const created = await createSong(db, {
+      title: songData.title,
+      type: songData.type,
+      hymnal: songData.hymnal,
+      number: songData.number == null ? "" : String(songData.number),
+      author: songData.author,
+      youtubeLink: songData.youtube,
+      notes: songData.notes,
+    });
+    if (created.status === "invalid") {
       return NextResponse.json(
-        {
-          message: `Position ${position} not found in service for date ${serviceDate}`,
-        },
+        { message: created.errors.join("; "), errors: created.errors },
+        { status: 400 },
+      );
+    }
+    const song = created.song;
+    const songId = String(song._id);
+
+    // savePicks takes the date's full picks: send the current ones, plus this
+    const saved = await db
+      .collection("service_songs")
+      .findOne({ date: serviceDate }, { projection: { picks: 1 } });
+    const picks = Object.fromEntries(
+      Object.entries(saved?.picks || {}).map(([id, p]) => [
+        id,
+        { songId: p.songId, notes: p.notes || "" },
+      ]),
+    );
+    picks[lineId] = { songId, notes: "" };
+
+    const result = await savePicks(client, db, {
+      date: serviceDate,
+      picks,
+      updatedBy: typeof updatedBy === "string" ? updatedBy : "",
+    });
+    if (result.status === "line-gone") {
+      return NextResponse.json({ message: LINE_GONE_MESSAGE }, { status: 409 });
+    }
+    if (result.status !== "saved") {
+      return NextResponse.json(
+        { message: "That song is not in the Song Database." },
         { status: 400 },
       );
     }
 
-    // 5. Update the service with the song selection
-    const songSelection = {
-      type: existingSong.type,
-      title: existingSong.title,
-      number: existingSong.number || "",
-      hymnal: existingSong.hymnal || "",
-      author: existingSong.author || "",
-      sheetMusic: existingSong.hymnaryLink || existingSong.songSelectLink || "",
-      youtube: existingSong.youtubeLink || "",
-      notes: existingSong.notes || "",
-    };
-
-    // Create updated elements array with the song selection
-    const updatedElements = [...serviceDetails.elements];
-    updatedElements[elementIndex] = {
-      ...updatedElements[elementIndex],
-      selection: songSelection,
-      reference:
-        existingSong.type === "hymn" &&
-        existingSong.number &&
-        existingSong.hymnal
-          ? `#${existingSong.number} - ${existingSong.hymnal}`
-          : existingSong.author
-            ? `by ${existingSong.author}`
-            : "",
-    };
-
-    // Update serviceDetails collection
-    await db.collection("serviceDetails").updateOne(
-      { date: serviceDate },
-      {
-        $set: {
-          elements: updatedElements,
-          lastUpdated: new Date().toISOString(),
-        },
-      },
-    );
-
-    // 6. Update service_songs collection for compatibility
-    // Find the position number from the mapping
-    const positionMatch = songPositionMappings.find(
-      (m) => m.positionId === position,
-    );
-    const positionNumber = positionMatch
-      ? parseInt(position.replace("song_", ""), 10)
-      : -1;
-
-    if (positionNumber !== -1) {
-      const serviceKey = `song_${positionNumber}`;
-      const updateObject = {};
-      updateObject[`selections.${serviceKey}`] = songSelection;
-
-      await db.collection("service_songs").updateOne(
-        { date: serviceDate },
-        {
-          $set: updateObject,
-          $setOnInsert: {
-            timestamp: new Date().toISOString(),
-            updatedBy: null,
-          },
-        },
-        { upsert: true },
-      );
-    }
-
-    // 7. Song history follows the service's full, current picks (this
-    // also drops a song this import replaced). Advisory: never fail the add.
-    try {
-      const saved = await db
-        .collection("service_songs")
-        .findOne({ date: serviceDate });
-      // INTERIM (Task 10 rewrites this route): history follows the
-      // server-owned picks, so this import never erases songs saved there.
-      await syncSongUsageForDate(db, serviceDate, saved?.picks || {}, {
-        service: serviceDetails.type || "",
-        addedBy: "Reference Panel",
-      });
-    } catch (syncError) {
-      console.error("Song history sync failed:", syncError);
-    }
-
     return NextResponse.json({
-      message: `Successfully added "${existingSong.title}" to the service on ${serviceDate}`,
+      message: `Successfully added "${song.title}" to the service on ${serviceDate}`,
       success: true,
-      songId: songId,
-      wasExisting: wasExisting,
+      songId,
+      wasExisting: created.status === "exists",
     });
   } catch (error) {
     console.error("Error importing reference song:", error);

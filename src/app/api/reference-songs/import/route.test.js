@@ -1,196 +1,205 @@
+/**
+ * @jest-environment node
+ */
 import { POST } from "./route";
-import { NextResponse } from "next/server";
+import { startMemoryMongo } from "@/tests/helpers/memoryMongo";
+import { ensureIndexes } from "@/lib/dbIndexes";
+import { createSong } from "@/lib/songStore";
+import { savePicks } from "@/lib/pickStore";
 
-// Mock dependencies
-jest.mock("next/server", () => ({
-  NextResponse: {
-    json: jest.fn((data, options) => ({ data, options })),
+let mockMongo;
+let db;
+jest.mock("@/lib/mongodb.js", () => ({
+  __esModule: true,
+  // a thenable, so the client is read when the route awaits it
+  default: {
+    then: (ok, fail) => Promise.resolve(mockMongo.client).then(ok, fail),
   },
 }));
 
-// Mock ObjectId from mongodb
-jest.mock("mongodb", () => ({
-  ObjectId: jest.fn((id) => id),
-}));
-
-// We need to use a factory function for the MongoDB mock
-// to avoid reference errors with Jest's hoisting
-jest.mock("@/lib/mongodb.js", () => {
-  // Create the mock structure inside the factory
-  const mockDb = {
-    collection: jest.fn().mockImplementation((collectionName) => {
-      if (collectionName === "songs") {
-        return {
-          find: jest.fn().mockReturnValue({
-            toArray: jest.fn().mockResolvedValue([]),
-          }),
-          findOne: jest.fn().mockImplementation((query) => {
-            // Check if this is a query for an existing song by title
-            if (query?.title === "Amazing Grace") {
-              return Promise.resolve({
-                _id: "existing123",
-                title: "Amazing Grace",
-                lyrics: "Amazing grace, how sweet the sound",
-                type: "hymn",
-              });
-            }
-            return Promise.resolve(null);
-          }),
-          insertOne: jest.fn().mockResolvedValue({
-            insertedId: "new123",
-          }),
-        };
-      } else if (collectionName === "service_details") {
-        return {
-          findOne: jest.fn().mockResolvedValue({
-            date: "3/15/25",
-            elements: [],
-          }),
-          updateOne: jest.fn().mockResolvedValue({ modifiedCount: 1 }),
-        };
-      } else if (collectionName === "service_songs") {
-        return {
-          updateOne: jest.fn().mockResolvedValue({ modifiedCount: 1 }),
-        };
-      } else if (collectionName === "reference_songs") {
-        return {
-          findOne: jest.fn().mockResolvedValue({
-            _id: "ref123",
-            title: "Amazing Grace",
-            lyrics: "Amazing grace, how sweet the sound",
-            type: "hymn",
-          }),
-        };
-      }
-      return {
-        find: jest.fn().mockReturnValue({
-          toArray: jest.fn().mockResolvedValue([]),
-        }),
-        findOne: jest.fn().mockResolvedValue(null),
-        updateOne: jest.fn().mockResolvedValue({ modifiedCount: 1 }),
-        insertOne: jest.fn().mockResolvedValue({ insertedId: "new123" }),
-      };
-    }),
-  };
-
-  const mockClient = {
-    db: jest.fn().mockReturnValue(mockDb),
-  };
-
-  // Export both the clientPromise mock and the internals for testing
-  return {
-    __esModule: true,
-    default: Promise.resolve(mockClient),
-    _mockClient: mockClient,
-    _mockDb: mockDb,
-  };
+beforeAll(async () => {
+  mockMongo = await startMemoryMongo();
+  db = mockMongo.db;
+}, 120000);
+afterAll(async () => {
+  await mockMongo.stop();
 });
 
-// Retrieve the mock objects for testing
-const { _mockClient: mockClient } = require("@/lib/mongodb.js");
+const DATE = "10/18/26";
+const LINE_A = "ln_aaaaaaaaaaaa";
+const LINE_B = "ln_bbbbbbbbbbbb";
+const LINE_C = "ln_cccccccccccc";
 
-// Mock console methods to reduce test noise
-jest.spyOn(console, "log").mockImplementation(() => {});
-jest.spyOn(console, "error").mockImplementation(() => {});
+let grace;
+beforeEach(async () => {
+  for (const c of ["songs", "song_usage", "service_songs", "serviceDetails"])
+    await db.collection(c).deleteMany({});
+  await ensureIndexes(db);
+  grace = (
+    await createSong(db, {
+      title: "Amazing Grace",
+      type: "hymn",
+      hymnal: "cranberry",
+      number: "779",
+    })
+  ).song;
+  await db.collection("serviceDetails").insertOne({
+    date: DATE,
+    type: "communion",
+    elements: [
+      { id: LINE_A, type: "song_hymn", content: "Opening Hymn:" },
+      { id: LINE_B, type: "song_hymn", content: "Hymn of the Day:" },
+      { id: LINE_C, type: "liturgy", content: "Greeting" },
+    ],
+  });
+});
+
+const post = (body) =>
+  POST(
+    new Request("http://localhost/api/reference-songs/import", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+  );
+const picks = async () =>
+  (await db.collection("service_songs").findOne({ date: DATE }))?.picks;
+
+const shine = {
+  title: "Shine, Jesus, Shine",
+  type: "contemporary",
+  author: "Graham Kendrick",
+};
 
 describe("POST /api/reference-songs/import", () => {
-  // Reset all mocks before each test
-  beforeEach(() => {
-    jest.clearAllMocks();
+  test("creates the song and puts the pick on the chosen line id", async () => {
+    const res = await post({
+      referenceSongId: "ref1",
+      serviceDate: DATE,
+      lineId: LINE_B,
+      updatedBy: "Tester",
+      songData: shine,
+    });
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.wasExisting).toBe(false);
+    const song = await db
+      .collection("songs")
+      .findOne({ titleKey: "shinejesusshine" });
+    expect(body.songId).toBe(String(song._id));
+    const p = await picks();
+    expect(p[LINE_B]).toMatchObject({
+      songId: String(song._id),
+      title: "Shine, Jesus, Shine",
+    });
+    // links are never copied onto the pick
+    expect(p[LINE_B]).not.toHaveProperty("youtubeLink");
   });
 
-  test("imports a reference song to a service successfully", async () => {
-    const mockRequest = {
-      json: jest.fn().mockResolvedValue({
-        referenceSongId: "ref123",
-        serviceDate: "3/15/25",
-        position: "opening",
-        songData: {
-          title: "Amazing Grace",
-          lyrics: "Amazing grace, how sweet the sound",
-          type: "hymn",
-        },
-      }),
-    };
+  test("a title that exists in another spelling attaches the existing song", async () => {
+    const res = await post({
+      referenceSongId: "ref1",
+      serviceDate: DATE,
+      lineId: LINE_A,
+      songData: {
+        title: "AMAZING  grace!",
+        type: "hymn",
+        hymnal: "Cranberry",
+        number: 779,
+      },
+    });
+    expect(res.status).toBe(200);
+    expect((await res.json()).wasExisting).toBe(true);
+    expect(await db.collection("songs").countDocuments()).toBe(1);
+    expect((await picks())[LINE_A].songId).toBe(String(grace._id));
+  });
 
-    const response = await POST(mockRequest);
+  test("keeps the date's other picks and their notes", async () => {
+    await savePicks(mockMongo.client, db, {
+      date: DATE,
+      picks: { [LINE_A]: { songId: String(grace._id), notes: "Verses 1-3" } },
+      updatedBy: "Tester",
+    });
+    await post({
+      referenceSongId: "ref1",
+      serviceDate: DATE,
+      lineId: LINE_B,
+      songData: shine,
+    });
+    const p = await picks();
+    expect(p[LINE_A]).toMatchObject({
+      songId: String(grace._id),
+      notes: "Verses 1-3",
+    });
+    expect(Object.keys(p).sort()).toEqual([LINE_A, LINE_B]);
+  });
 
-    // Verify that the DB was queried correctly
-    expect(mockClient.db).toHaveBeenCalledWith("church");
+  test("replacing a line swaps in the new song", async () => {
+    await savePicks(mockMongo.client, db, {
+      date: DATE,
+      picks: { [LINE_A]: { songId: String(grace._id), notes: "old" } },
+      updatedBy: "Tester",
+    });
+    await post({
+      referenceSongId: "ref1",
+      serviceDate: DATE,
+      lineId: LINE_A,
+      songData: shine,
+    });
+    expect((await picks())[LINE_A].title).toBe("Shine, Jesus, Shine");
+  });
 
-    // Verify the response format
-    expect(NextResponse.json).toHaveBeenCalled();
-    expect(response).toBeDefined();
+  test("a line the pastor removed answers 409 and saves nothing", async () => {
+    const res = await post({
+      referenceSongId: "ref1",
+      serviceDate: DATE,
+      lineId: "ln_gone00000000",
+      songData: shine,
+    });
+    expect(res.status).toBe(409);
+    expect((await res.json()).message).toBe(
+      "This line was removed by the pastor — your card will reload.",
+    );
+    expect(await picks()).toBeUndefined();
+  });
+
+  test("a date with no service is 404", async () => {
+    const res = await post({
+      referenceSongId: "ref1",
+      serviceDate: "1/1/30",
+      lineId: LINE_A,
+      songData: shine,
+    });
+    expect(res.status).toBe(404);
   });
 
   test("returns 400 when required fields are missing", async () => {
-    const mockRequest = {
-      json: jest.fn().mockResolvedValue({
-        // Missing serviceDate
-        referenceSongId: "ref123",
-        position: "opening",
-        songData: {
-          title: "Amazing Grace",
-          type: "hymn",
-        },
-      }),
-    };
-
-    await POST(mockRequest);
-
-    expect(NextResponse.json).toHaveBeenCalledWith(
-      { message: "Missing required fields" },
-      { status: 400 },
-    );
+    const res = await post({
+      referenceSongId: "ref1",
+      lineId: LINE_A,
+      songData: shine,
+    });
+    expect(res.status).toBe(400);
+    expect((await res.json()).message).toBe("Missing required fields");
   });
 
   test("returns 400 when song data is invalid", async () => {
-    const mockRequest = {
-      json: jest.fn().mockResolvedValue({
-        referenceSongId: "ref123",
-        serviceDate: "3/15/25",
-        position: "opening",
-        songData: {
-          // Missing title
-          lyrics: "Amazing grace, how sweet the sound",
-          type: "hymn",
-        },
-      }),
-    };
-
-    await POST(mockRequest);
-
-    expect(NextResponse.json).toHaveBeenCalledWith(
-      { message: "Reference song data is missing or invalid" },
-      { status: 400 },
-    );
+    const res = await post({
+      referenceSongId: "ref1",
+      serviceDate: DATE,
+      lineId: LINE_A,
+      songData: { type: "hymn" },
+    });
+    expect(res.status).toBe(400);
   });
 
-  test("handles database errors gracefully", async () => {
-    // Force an error in the database operation
-    mockClient.db.mockImplementationOnce(() => {
-      throw new Error("Database connection error");
+  test("returns 400 with the reasons when the song is not valid", async () => {
+    const res = await post({
+      referenceSongId: "ref1",
+      serviceDate: DATE,
+      lineId: LINE_A,
+      songData: { title: "Some Hymn", type: "hymn", hymnal: "Cranberry" },
     });
-
-    const mockRequest = {
-      json: jest.fn().mockResolvedValue({
-        referenceSongId: "ref123",
-        serviceDate: "3/15/25",
-        position: "opening",
-        songData: {
-          title: "Amazing Grace",
-          lyrics: "Amazing grace, how sweet the sound",
-          type: "hymn",
-        },
-      }),
-    };
-
-    await POST(mockRequest);
-
-    // Verify error is handled correctly
-    expect(NextResponse.json).toHaveBeenCalledWith(
-      expect.objectContaining({ error: expect.any(String) }),
-      { status: 500 },
-    );
+    expect(res.status).toBe(400);
+    expect((await res.json()).message).toMatch(/number/i);
   });
 });

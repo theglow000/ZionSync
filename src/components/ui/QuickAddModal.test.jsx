@@ -28,6 +28,7 @@ const mockUpcomingServices = [
     },
     elements: [
       {
+        id: "ln_000000000001",
         type: "song_hymn",
         content: "Opening Hymn: ",
         selection: {
@@ -38,16 +39,19 @@ const mockUpcomingServices = [
         },
       },
       {
+        id: "ln_000000000002",
         type: "song_hymn",
         content: "Hymn of the Day: ",
         selection: null,
       },
       {
+        id: "ln_000000000003",
         type: "song_hymn",
         content: "Communion Hymn: ",
         selection: null,
       },
       {
+        id: "ln_000000000004",
         type: "song_hymn",
         content: "Closing Hymn: ",
         selection: {
@@ -70,21 +74,25 @@ const mockUpcomingServices = [
     },
     elements: [
       {
+        id: "ln_000000000005",
         type: "song_hymn",
         content: "Opening Hymn: ",
         selection: null,
       },
       {
+        id: "ln_000000000006",
         type: "song_hymn",
         content: "Hymn of the Day: ",
         selection: null,
       },
       {
+        id: "ln_000000000007",
         type: "song_hymn",
         content: "Communion Hymn: ",
         selection: null,
       },
       {
+        id: "ln_000000000008",
         type: "song_hymn",
         content: "Closing Hymn: ",
         selection: null,
@@ -263,6 +271,14 @@ describe("QuickAddModal Component", () => {
         }),
       );
     });
+
+    // The chosen line is sent by its id, never by position
+    const importCall = fetchWithTimeout.mock.calls.find(([url]) =>
+      url.includes("/api/reference-songs/import"),
+    );
+    const sent = JSON.parse(importCall[1].body);
+    expect(sent.lineId).toBe("ln_000000000002");
+    expect(sent).not.toHaveProperty("position");
 
     // Should show success message - matches actual message format
     expect(

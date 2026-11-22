@@ -3,6 +3,9 @@ import { X as XIcon, Calendar, AlertCircle } from "lucide-react";
 import { LoadingSpinner, EmptyState } from "../shared";
 import { fetchWithTimeout } from "../../lib/api-utils";
 
+const LINE_GONE =
+  "This line was removed by the pastor — your card will reload.";
+
 const QuickAddModal = ({ isOpen, onClose, song }) => {
   const [upcomingServices, setUpcomingServices] = useState([]);
   const [selectedService, setSelectedService] = useState(null);
@@ -77,7 +80,7 @@ const QuickAddModal = ({ isOpen, onClose, song }) => {
               const hasSelection = !!element.selection;
 
               return {
-                id: `song_${index}`,
+                id: element.id,
                 label,
                 hasSelection,
                 selectionDetails: element.selection
@@ -132,8 +135,8 @@ const QuickAddModal = ({ isOpen, onClose, song }) => {
   };
 
   // Add song to the selected slot
-  const addSongToSlot = async (position) => {
-    if (!selectedService || !position) return;
+  const addSongToSlot = async (lineId) => {
+    if (!selectedService || !lineId) return;
 
     try {
       setIsAdding(true);
@@ -148,7 +151,7 @@ const QuickAddModal = ({ isOpen, onClose, song }) => {
         body: JSON.stringify({
           referenceSongId: song._id,
           serviceDate: selectedService.date,
-          position: position,
+          lineId,
           songData: {
             type: song.type,
             title: song.title,
@@ -175,7 +178,11 @@ const QuickAddModal = ({ isOpen, onClose, song }) => {
       }, 1500);
     } catch (err) {
       console.error("Error adding song to service:", err);
-      setError("Failed to add song to service. Please try again.");
+      setError(
+        err.message === LINE_GONE
+          ? err.message
+          : "Failed to add song to service. Please try again.",
+      );
     } finally {
       setIsAdding(false);
     }

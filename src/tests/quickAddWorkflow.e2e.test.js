@@ -110,6 +110,7 @@ describe("Quick Add Workflow E2E Test", () => {
       },
       elements: [
         {
+          id: "ln_000000000001",
           type: "song_hymn",
           content: "Opening Hymn: ",
           selection: {
@@ -118,16 +119,19 @@ describe("Quick Add Workflow E2E Test", () => {
           },
         },
         {
+          id: "ln_000000000002",
           type: "song_hymn",
           content: "Hymn of the Day: ",
           selection: null,
         },
         {
+          id: "ln_000000000003",
           type: "song_hymn",
           content: "Communion Hymn: ",
           selection: null,
         },
         {
+          id: "ln_000000000004",
           type: "song_hymn",
           content: "Closing Hymn: ",
           selection: {
@@ -148,11 +152,13 @@ describe("Quick Add Workflow E2E Test", () => {
       },
       elements: [
         {
+          id: "ln_000000000005",
           type: "song_hymn",
           content: "Opening Hymn: ",
           selection: null,
         },
         {
+          id: "ln_000000000006",
           type: "song_hymn",
           content: "Closing Hymn: ",
           selection: null,
