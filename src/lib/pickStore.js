@@ -10,7 +10,12 @@
 import { ObjectId } from "mongodb";
 import { withTransaction } from "@/lib/dbTransaction";
 import { songLineIds } from "@/lib/lineIds";
-import { SELECTABLE_SONG_TYPE, songLineFields } from "@/lib/serviceElements";
+import {
+  SELECTABLE_SONG_TYPE,
+  applyPicksToElements,
+  labelForElement,
+  songLineFields,
+} from "@/lib/serviceElements";
 import { syncSongUsageForDate } from "@/lib/songUsageSync";
 
 const isHexId = (v) =>
@@ -36,29 +41,36 @@ const sameFields = (a, b) => JSON.stringify(a) === JSON.stringify(b);
  */
 export async function savePicks(client, db, { date, picks, updatedBy }) {
   const requested = Object.entries(picks || {});
-
   const songIds = [...new Set(requested.map(([, p]) => p?.songId))];
-  const songs = await db
-    .collection("songs")
-    .find(
-      { _id: { $in: songIds.filter(isHexId).map((id) => new ObjectId(id)) } },
-      { projection: { title: 1, type: 1, number: 1, hymnal: 1, author: 1 } },
-    )
-    .toArray();
-  const songById = new Map(songs.map((s) => [String(s._id), s]));
-  const unknown = songIds.filter((id) => !songById.has(id));
-  if (unknown.length) return { status: "unknown-song", songIds: unknown };
+  let full = {};
 
-  const full = Object.fromEntries(
-    requested.map(([lineId, p]) => [
-      lineId,
-      pickFromSong(songById.get(p.songId), p.notes),
-    ]),
-  );
-
-  // The line check and the writes share one transaction, so a line removed
-  // by the pastor between them makes the transaction retry, not misplace.
+  // The song and line checks and the writes share one transaction, so a line
+  // removed by the pastor between them makes the transaction retry, not
+  // misplace.
   const result = await withTransaction(client, async (session) => {
+    const songs = await db
+      .collection("songs")
+      .find(
+        {
+          _id: { $in: songIds.filter(isHexId).map((id) => new ObjectId(id)) },
+        },
+        {
+          session,
+          projection: { title: 1, type: 1, number: 1, hymnal: 1, author: 1 },
+        },
+      )
+      .toArray();
+    const songById = new Map(songs.map((s) => [String(s._id), s]));
+    const unknown = songIds.filter((id) => !songById.has(id));
+    if (unknown.length) return { status: "unknown-song", songIds: unknown };
+
+    full = Object.fromEntries(
+      requested.map(([lineId, p]) => [
+        lineId,
+        pickFromSong(songById.get(p.songId), p.notes),
+      ]),
+    );
+
     const details = await db
       .collection("serviceDetails")
       .findOne({ date }, { session, projection: { elements: 1, type: 1 } });
@@ -80,7 +92,9 @@ export async function savePicks(client, db, { date, picks, updatedBy }) {
       { session, upsert: true },
     );
 
-    const $set = {};
+    // Always written, even when no line changes: a concurrent saveOrder
+    // then hits a write conflict and retries instead of both committing.
+    const $set = { picksUpdatedAt: new Date() };
     const arrayFilters = [];
     for (const el of elements) {
       if (el?.type !== SELECTABLE_SONG_TYPE || !el.id) continue;
@@ -94,10 +108,13 @@ export async function savePicks(client, db, { date, picks, updatedBy }) {
       $set[`elements.$[${f}].selection`] = next.selection;
       arrayFilters.push({ [`${f}.id`]: el.id });
     }
-    if (arrayFilters.length)
-      await db
-        .collection("serviceDetails")
-        .updateOne({ date }, { $set }, { session, arrayFilters });
+    await db
+      .collection("serviceDetails")
+      .updateOne(
+        { date },
+        { $set },
+        arrayFilters.length ? { session, arrayFilters } : { session },
+      );
 
     return { status: "saved", service: details?.type || "" };
   });
@@ -116,4 +133,116 @@ export async function savePicks(client, db, { date, picks, updatedBy }) {
   }
 
   return { status: "saved", picks: full };
+}
+
+/** The reasons an order of worship cannot be saved, or [] if it can. */
+function orderErrors({ date, elements }) {
+  if (typeof date !== "string" || !date) return ["Date is required"];
+  if (!Array.isArray(elements)) return ["Elements must be a list"];
+  const errors = [];
+  const seen = new Set();
+  elements.forEach((el, i) => {
+    const id = el?.id;
+    if (typeof id !== "string" || !id) {
+      errors.push(`Line ${i + 1} has no id`);
+    } else if (seen.has(id)) {
+      errors.push(`Line ${i + 1} shares the id ${id} with an earlier line`);
+    }
+    seen.add(id);
+  });
+  return errors;
+}
+
+/**
+ * Saves the pastor's order of worship. Song lines' `selection` and `content`
+ * come only from the date's saved picks: any `selection` in the request is
+ * ignored. A pick whose line is gone moves to `service_songs.unplaced`
+ * (kept, never shown) and is returned so the pastor can be told.
+ *
+ * @param {{ date, type, content, setting, elements, liturgical? }} input
+ * @returns {{ status: "saved", unplaced: Array<{ lineId, label, title }> }
+ *   | { status: "invalid", errors: string[] }}
+ */
+export async function saveOrder(
+  client,
+  db,
+  { date, type, content, setting, elements, liturgical },
+) {
+  const errors = orderErrors({ date, elements });
+  if (errors.length) return { status: "invalid", errors };
+
+  const incoming = elements.map((el) => ({ ...el, selection: null }));
+  const reason = `line removed ${date}`;
+
+  const result = await withTransaction(client, async (session) => {
+    const songsDoc = await db
+      .collection("service_songs")
+      .findOne({ date }, { session, projection: { picks: 1, unplaced: 1 } });
+    const previous = await db
+      .collection("serviceDetails")
+      .findOne({ date }, { session, projection: { elements: 1 } });
+
+    const allPicks = songsDoc?.picks || {};
+    const live = new Set(songLineIds(incoming));
+    const kept = {};
+    const moved = [];
+    for (const [lineId, pick] of Object.entries(allPicks)) {
+      if (live.has(lineId)) kept[lineId] = pick;
+      else moved.push({ ...pick, lineId, reason });
+    }
+
+    const $set = {
+      date,
+      content,
+      type,
+      setting,
+      elements: applyPicksToElements(incoming, kept),
+      lastUpdated: new Date().toISOString(),
+    };
+    if (liturgical !== undefined) $set.liturgical = liturgical;
+    await db
+      .collection("serviceDetails")
+      .updateOne({ date }, { $set }, { session, upsert: true });
+
+    // Always written when the date has picks, so a concurrent savePicks
+    // hits a write conflict and retries instead of both committing.
+    if (songsDoc)
+      await db.collection("service_songs").updateOne(
+        { date },
+        {
+          $set: {
+            picks: kept,
+            unplaced: [...(songsDoc.unplaced || []), ...moved],
+            timestamp: new Date(),
+          },
+        },
+        { session },
+      );
+
+    const labelOf = new Map(
+      (previous?.elements || []).map((el) => [el?.id, labelForElement(el)]),
+    );
+    return {
+      kept,
+      unplaced: moved.map((p) => ({
+        lineId: p.lineId,
+        label: labelOf.get(p.lineId) || "",
+        title: p.title || "",
+      })),
+    };
+  });
+
+  // A removed line's song is no longer that date's use. History is advisory
+  // and runs after the commit; a failure never fails the save.
+  if (result.unplaced.length) {
+    try {
+      await syncSongUsageForDate(db, date, result.kept, {
+        service: type || "",
+      });
+    } catch (e) {
+      console.error("Song history sync failed:", e);
+    }
+  }
+
+  return { status: "saved", unplaced: result.unplaced };
 }

@@ -3,6 +3,10 @@ import clientPromise from "@/lib/mongodb";
 import { getLiturgicalInfo } from "@/lib/LiturgicalCalendarService";
 import { readJsonBody } from "@/lib/apiSchemas";
 import { classifyLine } from "@/lib/elementClassifier";
+import { saveOrder } from "@/lib/pickStore";
+
+// Song history sync and Atlas reads can run past Vercel's 10s default
+export const maxDuration = 60;
 
 export async function GET(request) {
   try {
@@ -135,15 +139,16 @@ export async function POST(request) {
     if (!parsedBody.success) return parsedBody.response;
     const body = parsedBody.data;
 
-    if (!body.date) {
-      throw new Error("Date is required");
+    if (typeof body.date !== "string" || !body.date) {
+      return NextResponse.json(
+        { error: "Date is required", errors: ["Date is required"] },
+        { status: 400 },
+      );
     }
 
-    const client = await clientPromise;
-    const db = client.db("church");
-
     // Add liturgical information to the POST data
-    if (!body.liturgical) {
+    let liturgical = body.liturgical;
+    if (!liturgical) {
       // Parse date string to Date object (assuming format M/D/YY)
       const [month, day, yearShort] = body.date
         .split("/")
@@ -152,11 +157,8 @@ export async function POST(request) {
       const fullYear = yearShort < 50 ? 2000 + yearShort : 1900 + yearShort;
       const serviceDate = new Date(fullYear, month - 1, day);
 
-      // Get liturgical information using our service
       const liturgicalInfo = getLiturgicalInfo(serviceDate);
-
-      // Add liturgical information to the body
-      body.liturgical = {
+      liturgical = {
         season: liturgicalInfo.seasonId,
         seasonName: liturgicalInfo.season.name,
         color: liturgicalInfo.color,
@@ -165,25 +167,28 @@ export async function POST(request) {
       };
     }
 
-    const updateDoc = {
+    const client = await clientPromise;
+    const db = client.db("church");
+
+    // Song lines' selections come only from the worship team's saved picks
+    const result = await saveOrder(client, db, {
       date: body.date,
-      content: body.content,
       type: body.type,
+      content: body.content,
       setting: body.setting,
       elements: body.elements,
-      liturgical: body.liturgical,
-      lastUpdated: new Date().toISOString(),
-    };
+      liturgical,
+    });
 
-    await db
-      .collection("serviceDetails")
-      .updateOne({ date: body.date }, { $set: updateDoc }, { upsert: true });
-
-    // Return the updated document
-    const updated = await db
-      .collection("serviceDetails")
-      .findOne({ date: body.date });
-    return NextResponse.json(updated);
+    if (result.status === "invalid")
+      return NextResponse.json(
+        {
+          error: "The order of worship could not be saved.",
+          errors: result.errors,
+        },
+        { status: 400 },
+      );
+    return NextResponse.json({ status: "saved", unplaced: result.unplaced });
   } catch (e) {
     console.error("POST Error:", e);
     return NextResponse.json({ error: e.message }, { status: 500 });

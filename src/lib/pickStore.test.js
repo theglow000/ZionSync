@@ -4,7 +4,7 @@
 import { startMemoryMongo } from "@/tests/helpers/memoryMongo";
 import { ensureIndexes } from "@/lib/dbIndexes";
 import { createSong } from "@/lib/songStore";
-import { savePicks } from "./pickStore";
+import { saveOrder, savePicks } from "./pickStore";
 
 let mongo;
 let db;
@@ -207,5 +207,129 @@ describe("savePicks", () => {
     );
     expect(spy).toHaveBeenCalled();
     spy.mockRestore();
+  });
+});
+
+describe("savePicks transaction touches", () => {
+  test("a pick save always writes the date's order of worship, so a concurrent order save conflicts", async () => {
+    await save({});
+    expect((await details()).picksUpdatedAt).toBeInstanceOf(Date);
+  });
+});
+
+describe("saveOrder", () => {
+  const order = (elements, extra = {}) =>
+    saveOrder(mongo.client, db, {
+      date: DATE,
+      type: "communion",
+      content: elements.map((e) => e.content).join("\n"),
+      setting: "",
+      elements,
+      ...extra,
+    });
+
+  test("a pastor save carrying a stale selection does not change the worship team's pick", async () => {
+    await save({ [LINE_A]: { songId: String(grace._id) } });
+    const r = await order([
+      {
+        id: LINE_A,
+        type: "song_hymn",
+        content: "Opening Hymn: Shine, Jesus, Shine - Graham Kendrick",
+        selection: { songId: String(shine._id), title: "Shine, Jesus, Shine" },
+      },
+      { id: "ln_gggggggggggg", type: "liturgy", content: "Greeting" },
+      { id: LINE_B, type: "song_hymn", content: "Sending Song:" },
+    ]);
+    expect(r).toEqual({ status: "saved", unplaced: [] });
+
+    const line = await lineById(LINE_A);
+    expect(line.content).toBe("Opening Hymn: Amazing Grace #779 (Cranberry)");
+    expect(line.selection).toMatchObject({
+      songId: String(grace._id),
+      title: "Amazing Grace",
+      content: "Opening Hymn",
+    });
+    expect((await lineById(LINE_B)).selection).toBeNull();
+    const ss = await db.collection("service_songs").findOne({ date: DATE });
+    expect(ss.picks[LINE_A].songId).toBe(String(grace._id));
+    const sd = await details();
+    expect(sd.type).toBe("communion");
+    expect(typeof sd.lastUpdated).toBe("string");
+  });
+
+  test("removing a picked song line moves its pick to unplaced and returns it", async () => {
+    await save({
+      [LINE_A]: { songId: String(grace._id) },
+      [LINE_B]: { songId: String(shine._id), notes: "Verse 1" },
+    });
+    const r = await order([
+      { id: LINE_A, type: "song_hymn", content: "Opening Hymn:" },
+      { id: "ln_gggggggggggg", type: "liturgy", content: "Greeting" },
+    ]);
+    expect(r).toEqual({
+      status: "saved",
+      unplaced: [
+        { lineId: LINE_B, label: "Sending Song", title: "Shine, Jesus, Shine" },
+      ],
+    });
+
+    const ss = await db.collection("service_songs").findOne({ date: DATE });
+    expect(Object.keys(ss.picks)).toEqual([LINE_A]);
+    expect(ss.unplaced).toEqual([
+      expect.objectContaining({
+        lineId: LINE_B,
+        songId: String(shine._id),
+        title: "Shine, Jesus, Shine",
+        notes: "Verse 1",
+        reason: `line removed ${DATE}`,
+      }),
+    ]);
+    const sd = await details();
+    expect(sd.elements.map((e) => e.id)).toEqual([LINE_A, "ln_gggggggggggg"]);
+    expect(sd.elements[0].content).toBe(
+      "Opening Hymn: Amazing Grace #779 (Cranberry)",
+    );
+    // The removed line's song is no longer that date's use
+    const shineUse = await db
+      .collection("song_usage")
+      .findOne({ songId: shine._id });
+    expect(shineUse.uses).toEqual([]);
+  });
+
+  test("two elements sharing an id are refused and nothing is written", async () => {
+    const r = await order([
+      { id: LINE_A, type: "song_hymn", content: "Opening Hymn:" },
+      { id: LINE_A, type: "song_hymn", content: "Sending Song:" },
+    ]);
+    expect(r.status).toBe("invalid");
+    expect(r.errors.length).toBeGreaterThan(0);
+    expect((await details()).elements).toHaveLength(3);
+  });
+
+  test("an element without an id is refused", async () => {
+    const r = await order([{ type: "liturgy", content: "Greeting" }]);
+    expect(r.status).toBe("invalid");
+  });
+
+  test("a first save for a new date upserts the order with no picks doc", async () => {
+    const r = await saveOrder(mongo.client, db, {
+      date: "1/11/26",
+      type: "no_communion",
+      content: "Opening Hymn:",
+      setting: "",
+      elements: [{ id: LINE_A, type: "song_hymn", content: "Opening Hymn:" }],
+      liturgical: { season: "epiphany" },
+    });
+    expect(r).toEqual({ status: "saved", unplaced: [] });
+    const sd = await db
+      .collection("serviceDetails")
+      .findOne({ date: "1/11/26" });
+    expect(sd.elements[0].content).toBe(
+      "Opening Hymn: <Awaiting Song Selection>",
+    );
+    expect(sd.liturgical).toEqual({ season: "epiphany" });
+    expect(
+      await db.collection("service_songs").countDocuments({ date: "1/11/26" }),
+    ).toBe(0);
   });
 });

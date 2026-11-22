@@ -1828,12 +1828,11 @@ const SignupSheet = ({
                   // Mark this existing element as used
                   usedExistingElements.set(bestMatch.id, true);
 
+                  // Keep the line's own id: song picks follow line ids,
+                  // and the server sets song selections from the picks.
                   return {
                     ...newElement,
-                    selection: bestMatch.selection,
                     reference: bestMatch.reference,
-                    // Preserve ID for better continuation
-                    id: bestMatch.id,
                   };
                 }
 
@@ -1858,16 +1857,29 @@ const SignupSheet = ({
               if (!response.ok)
                 throw new Error("Failed to save service details");
 
-              // Update local state with merged data
+              // Song lines come back from the server with the worship
+              // team's picks applied; reload the saved date when possible.
+              let saved = null;
+              try {
+                const reload = await fetchWithTimeout(
+                  `${API_ENDPOINTS.SERVICE_DETAILS}?date=${editingDate}`,
+                );
+                if (reload.ok) saved = await reload.json();
+              } catch (e) {
+                console.error("Error reloading service details:", e);
+              }
+
               setServiceDetails((prev) => ({
                 ...prev,
-                [editingDate]: {
-                  ...prev[editingDate],
-                  elements: updatedElements,
-                  type: serviceData.type,
-                  setting: serviceData.setting,
-                  content: serviceData.content,
-                },
+                [editingDate]: saved?.date
+                  ? { ...prev[editingDate], ...saved }
+                  : {
+                      ...prev[editingDate],
+                      elements: updatedElements,
+                      type: serviceData.type,
+                      setting: serviceData.setting,
+                      content: serviceData.content,
+                    },
               }));
 
               setShowPastorInput(false);
