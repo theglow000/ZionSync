@@ -39,30 +39,19 @@ export async function GET(request) {
     // Get all songs from the database
     const allSongs = await db.collection("songs").find({}).toArray();
 
-    // Get usage analytics data
+    // One history doc per songId: its use count and latest use
     const usageData = await db
       .collection("song_usage")
       .aggregate([
-        // Group by song title to calculate frequency and last used
-        {
-          $group: {
-            _id: "$title",
-            count: { $sum: 1 },
-            lastUsed: { $max: "$dateUsed" },
-          },
-        },
-
-        // Project to the desired output format
+        { $match: { songId: { $exists: true } } },
         {
           $project: {
             _id: 0,
-            title: "$_id",
-            count: 1,
-            lastUsed: 1,
+            songId: 1,
+            count: { $size: { $ifNull: ["$uses", []] } },
+            lastUsed: { $max: "$uses.dateUsed" },
           },
         },
-
-        // Sort by count descending
         { $sort: { count: -1 } },
       ])
       .toArray();

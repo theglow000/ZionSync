@@ -81,7 +81,7 @@ const SongRediscoveryPanel = () => {
         const usageData = {
           frequency: songsData.songs
             ? songsData.songs.map((song) => ({
-                title: song.title,
+                songId: String(song._id),
                 type: song.type || "unknown",
                 count: song.usageCount || 0,
                 lastUsed: song.lastUsed || null,
@@ -291,7 +291,7 @@ const SongRediscoveryPanel = () => {
       let matchesTimeframe = true;
       if (timeframeFilter !== "all") {
         const usageInfo = usageAnalytics.frequency.find(
-          (u) => u.title === song.title,
+          (u) => u.songId === String(song._id),
         );
         const hasBeenUsed = usageInfo && usageInfo.count > 0;
 
@@ -316,16 +316,13 @@ const SongRediscoveryPanel = () => {
     // Get unused or rarely used songs
     const songUsage = {};
     usageAnalytics.frequency.forEach((item) => {
-      songUsage[item.title] = item.count || 0;
+      songUsage[item.songId] = item.count || 0;
     });
+    const countOf = (song) => songUsage[String(song._id)] || 0;
 
     // Songs with no usage or used only once
-    const unusedSongs = filteredSongs.filter(
-      (song) => !songUsage[song.title] || songUsage[song.title] === 0,
-    );
-    const rarelyUsedSongs = filteredSongs.filter(
-      (song) => songUsage[song.title] === 1,
-    );
+    const unusedSongs = filteredSongs.filter((song) => countOf(song) === 0);
+    const rarelyUsedSongs = filteredSongs.filter((song) => countOf(song) === 1);
 
     // Get songs matching the current or upcoming liturgical season
     const seasonalSongs = {};
@@ -436,9 +433,9 @@ const SongRediscoveryPanel = () => {
   };
 
   // Get song usage count from analytics
-  const getSongUsageCount = (songTitle) => {
+  const getSongUsageCount = (songId) => {
     const usage = usageAnalytics.frequency.find(
-      (item) => item.title === songTitle,
+      (item) => item.songId === String(songId),
     );
     return usage ? usage.count : 0;
   };
@@ -493,15 +490,6 @@ const SongRediscoveryPanel = () => {
         message: `Added "${selectedSong.title}" to service on ${selectedService.date}`,
         type: "success",
       });
-
-      // Update song usage data (optional)
-      const analyticsResponse = await fetchWithTimeout(
-        "/api/song-usage/analytics",
-      );
-      if (analyticsResponse.ok) {
-        const analyticsData = await analyticsResponse.json();
-        setUsageAnalytics(analyticsData || { frequency: [] });
-      }
     } catch (error) {
       console.error("Error adding song to service:", error);
       setAlert({
@@ -1059,7 +1047,7 @@ const SongRediscoveryPanel = () => {
                                         ? "Hymn"
                                         : "Contemporary"}
                                     </span>
-                                    {getSongUsageCount(song.title) === 0 && (
+                                    {getSongUsageCount(song._id) === 0 && (
                                       <span className="text-xs px-1.5 py-0.5 bg-yellow-50 text-yellow-700 rounded">
                                         Never Used
                                       </span>

@@ -25,19 +25,32 @@ export async function GET() {
     );
 
     // Get all songs from the database with their seasonal tags
-    const songs = await db.collection("songs").find({}).toArray();
+    const songs = await db
+      .collection("songs")
+      .find({}, { projection: { title: 1, type: 1, seasonalTags: 1 } })
+      .toArray();
 
-    // Get song usage data to determine comfort levels
-    const songUsageData = await db.collection("song_usage").find({}).toArray();
+    // Use counts per songId (one history doc per song)
+    const songUsageData = await db
+      .collection("song_usage")
+      .aggregate([
+        { $match: { songId: { $exists: true } } },
+        {
+          $project: {
+            _id: 0,
+            songId: 1,
+            count: { $size: { $ifNull: ["$uses", []] } },
+          },
+        },
+      ])
+      .toArray();
 
-    // Calculate comfort levels for songs
+    // Simple comfort model - more usage = more comfort
     const songComfortMap = {};
-    songUsageData.forEach((song) => {
-      const usageCount = song.uses ? song.uses.length : 0;
-      // Simple comfort model - more usage = more comfort
-      const comfortLevel = Math.min(10, usageCount);
-      songComfortMap[song.title] = comfortLevel;
+    songUsageData.forEach((doc) => {
+      songComfortMap[String(doc.songId)] = Math.min(10, doc.count);
     });
+    const comfortOf = (song) => songComfortMap[String(song._id)] || 0;
 
     // Season readiness metrics for current season
     const currentSeasonSongs = songs.filter(
@@ -51,15 +64,14 @@ export async function GET() {
       color: LITURGICAL_SEASONS[currentSeasonId].color,
       totalSongs: currentSeasonSongs.length,
       highComfortSongs: currentSeasonSongs.filter(
-        (song) => (songComfortMap[song.title] || 0) >= 7,
+        (song) => comfortOf(song) >= 7,
       ).length,
       daysRemaining: daysRemaining,
       readinessScore:
         currentSeasonSongs.length > 0
           ? Math.round(
-              (currentSeasonSongs.filter(
-                (song) => (songComfortMap[song.title] || 0) >= 7,
-              ).length /
+              (currentSeasonSongs.filter((song) => comfortOf(song) >= 7)
+                .length /
                 currentSeasonSongs.length) *
                 100,
             )
@@ -77,16 +89,13 @@ export async function GET() {
       seasonName: LITURGICAL_SEASONS[nextSeasonId].name,
       color: LITURGICAL_SEASONS[nextSeasonId].color,
       totalSongs: nextSeasonSongs.length,
-      highComfortSongs: nextSeasonSongs.filter(
-        (song) => (songComfortMap[song.title] || 0) >= 7,
-      ).length,
+      highComfortSongs: nextSeasonSongs.filter((song) => comfortOf(song) >= 7)
+        .length,
       daysRemaining: daysRemaining,
       readinessScore:
         nextSeasonSongs.length > 0
           ? Math.round(
-              (nextSeasonSongs.filter(
-                (song) => (songComfortMap[song.title] || 0) >= 7,
-              ).length /
+              (nextSeasonSongs.filter((song) => comfortOf(song) >= 7).length /
                 nextSeasonSongs.length) *
                 100,
             )
@@ -96,13 +105,14 @@ export async function GET() {
     // Get top songs for upcoming season that need practice (medium comfort)
     const songsNeedingPractice = nextSeasonSongs
       .filter((song) => {
-        const comfort = songComfortMap[song.title] || 0;
+        const comfort = comfortOf(song);
         return comfort > 0 && comfort < 7; // Medium comfort - needs practice
       })
       .map((song) => ({
+        _id: song._id,
         title: song.title,
         type: song.type,
-        comfortScore: songComfortMap[song.title] || 0,
+        comfortScore: comfortOf(song),
       }))
       .sort((a, b) => a.comfortScore - b.comfortScore) // Sort by comfort (ascending)
       .slice(0, 5); // Get top 5

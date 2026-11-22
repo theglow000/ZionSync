@@ -77,7 +77,7 @@ describe("SongSuggestionEngine Performance", () => {
       lastUsed.setDate(lastUsed.getDate() - daysAgo);
 
       frequency.push({
-        title: song.title,
+        songId: song._id,
         count,
         lastUsed,
       });

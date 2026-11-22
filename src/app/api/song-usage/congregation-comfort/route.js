@@ -7,15 +7,22 @@ export async function GET(_request) {
     const db = client.db("church");
 
     // Get all songs
-    const songs = await db.collection("songs").find({}).toArray();
+    const songs = await db
+      .collection("songs")
+      .find({}, { projection: { title: 1, type: 1, seasonalTags: 1 } })
+      .toArray();
 
-    // Get song usage data
-    const songUsage = await db.collection("song_usage").find({}).toArray();
-
-    // Create a map of song usage for faster lookup
+    // History is one doc per songId
+    const songUsage = await db
+      .collection("song_usage")
+      .find(
+        { songId: { $exists: true } },
+        { projection: { songId: 1, "uses.dateUsed": 1 } },
+      )
+      .toArray();
     const usageMap = {};
-    songUsage.forEach((song) => {
-      usageMap[song.title] = song.uses || [];
+    songUsage.forEach((doc) => {
+      usageMap[String(doc.songId)] = doc.uses || [];
     });
 
     // Process each song to calculate comfort score
@@ -29,7 +36,7 @@ export async function GET(_request) {
 
     // Process each song to calculate comfort metrics
     songs.forEach((song) => {
-      const uses = usageMap[song.title] || [];
+      const uses = usageMap[String(song._id)] || [];
 
       // Sort uses by date (newest first)
       const sortedUses = [...uses].sort(
@@ -70,6 +77,7 @@ export async function GET(_request) {
       }
 
       const processedSong = {
+        _id: song._id,
         title: song.title,
         type: song.type,
         comfortScore,

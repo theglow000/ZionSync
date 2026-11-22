@@ -7,7 +7,10 @@ export async function GET() {
     const db = client.db("church");
 
     // Get all songs to analyze
-    const songs = await db.collection("songs").find({}).toArray();
+    const songs = await db
+      .collection("songs")
+      .find({}, { projection: { type: 1, seasonalTags: 1 } })
+      .toArray();
 
     // Calculate the seasonal distribution with song type breakdown
     const seasonalDistributionData =

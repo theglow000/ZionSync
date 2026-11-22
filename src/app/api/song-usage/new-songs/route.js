@@ -29,19 +29,19 @@ export async function GET(request) {
     const songUsageData = await db
       .collection("song_usage")
       .find({
-        title: { $in: recentSongs.map((song) => song.title) },
+        songId: { $in: recentSongs.map((song) => song._id) },
       })
       .toArray();
 
-    // Create a map of song usage for faster lookup
+    // History is one doc per songId
     const usageMap = {};
-    songUsageData.forEach((song) => {
-      usageMap[song.title] = song.uses || [];
+    songUsageData.forEach((doc) => {
+      usageMap[String(doc.songId)] = doc.uses || [];
     });
 
     // Process the data to include usage metrics
     const processedSongs = recentSongs.map((song) => {
-      const uses = usageMap[song.title] || [];
+      const uses = usageMap[String(song._id)] || [];
 
       // Sort uses by date (newest first)
       const sortedUses = [...uses].sort(

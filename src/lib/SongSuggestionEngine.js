@@ -110,10 +110,10 @@ class SongSuggestionEngine {
         eligibleSongs = eligibleSongs.filter((song) => song.type === type);
       }
 
-      // Create usage lookup for faster access
+      // Usage by song id (history is one song_usage doc per songId)
       const usageLookup = {};
       usageData.frequency.forEach((item) => {
-        usageLookup[item.title] = {
+        usageLookup[String(item.songId)] = {
           count: item.count || 0,
           lastUsed: item.lastUsed || null,
         };
@@ -191,7 +191,7 @@ class SongSuggestionEngine {
 
     songs.forEach((song) => {
       let score = 0;
-      const usage = usageLookup[song.title];
+      const usage = usageLookup[String(song._id)];
 
       // Factor 1: Usage recency and frequency with seasonal awareness
       if (!usage || usage.count === 0) {
@@ -387,7 +387,7 @@ class SongSuggestionEngine {
     };
 
     // Add usage information
-    const usage = usageLookup[song.title];
+    const usage = usageLookup[String(song._id)];
     if (usage) {
       context.lastUsed = usage.lastUsed;
       context.usageCount = usage.count || 0;

@@ -1,138 +1,93 @@
 /**
  * @jest-environment node
  */
-import { POST } from "./route";
+import { ObjectId } from "mongodb";
+import { startMemoryMongo } from "@/tests/helpers/memoryMongo";
+import { ensureIndexes } from "@/lib/dbIndexes";
 
-const mockRefresh = jest.fn().mockResolvedValue(undefined);
-jest.mock("@/lib/songUsageSync", () => ({
-  refreshSongStats: (...args) => mockRefresh(...args),
-}));
-
-const SOURCE = "aaaaaaaaaaaaaaaaaaaaaaaa";
-const TARGET = "bbbbbbbbbbbbbbbbbbbbbbbb";
-const mockState = {};
-const mockWrites = [];
-
+let mockMongo;
 jest.mock("@/lib/mongodb", () => ({
   __esModule: true,
-  default: Promise.resolve({
-    db: () => ({
-      collection: (name) => ({
-        findOne: async (q) =>
-          name === "songs"
-            ? mockState.songs.find((s) => s._id === String(q._id)) || null
-            : (mockState[name] || []).find((d) => d.title === q.title) || null,
-        find: () => ({ toArray: async () => mockState[name] || [] }),
-        updateOne: async (...args) => mockWrites.push([name, ...args]),
-        deleteOne: async (q) => {
-          mockWrites.push([name, q, "delete"]);
-          return { deletedCount: 1 };
-        },
-      }),
-    }),
-  }),
+  default: {
+    db: () => mockMongo.db,
+    startSession: (...a) => mockMongo.client.startSession(...a),
+  },
 }));
+import { POST } from "./route";
 
-const merge = () =>
+beforeAll(async () => {
+  mockMongo = await startMemoryMongo();
+  await ensureIndexes(mockMongo.db);
+}, 120000);
+afterAll(async () => {
+  await mockMongo.stop();
+});
+
+const merge = (body) =>
   POST(
     new Request("http://localhost/api/songs/merge", {
       method: "POST",
-      body: JSON.stringify({ sourceId: SOURCE, targetId: TARGET }),
+      body: JSON.stringify(body),
     }),
   );
 
 describe("POST /api/songs/merge", () => {
-  beforeEach(() => {
-    mockRefresh.mockClear();
-    mockWrites.length = 0;
-    mockState.song_usage = [];
-    mockState.songs = [
-      { _id: SOURCE, title: "Shine, Jesus Shine", type: "hymn" },
+  test("merges by id: picks re-pointed with notes kept, source deleted", async () => {
+    const db = mockMongo.db;
+    const src = new ObjectId();
+    const tgt = new ObjectId();
+    await db.collection("songs").insertMany([
       {
-        _id: TARGET,
+        _id: src,
+        title: "Shine Jesus Shine",
+        titleKey: "shinejesusshine",
+        identity: ["a"],
+        type: "contemporary",
+      },
+      {
+        _id: tgt,
         title: "Shine, Jesus, Shine",
+        titleKey: "shinejesusshine",
+        identity: ["b"],
         type: "hymn",
         number: "671",
         hymnal: "cranberry",
-        youtube: "https://youtu.be/kept",
       },
-    ];
-    mockState.service_songs = [
-      {
-        date: "3/15/26",
-        selections: {
-          song_0: { title: "Shine, Jesus Shine", notes: "All verses" },
+    ]);
+    await db.collection("service_songs").insertOne({
+      date: "3/15/26",
+      picks: {
+        ln_aaaaaaaaaaaa: {
+          songId: String(src),
+          title: "Shine Jesus Shine",
+          type: "contemporary",
+          notes: "All verses",
         },
       },
-      { date: "3/22/26", selections: { song_0: { title: "Other" } } },
-    ];
-    mockState.serviceDetails = [
-      {
-        date: "3/15/26",
-        type: "communion",
-        elements: [
-          {
-            type: "song_hymn",
-            content: "Opening Hymn: Shine, Jesus Shine",
-            selection: { title: "Shine, Jesus Shine" },
-          },
-        ],
-      },
-    ];
-  });
+    });
 
-  test("REGRESSION: services that used the merged song now name the kept song", async () => {
-    const res = await merge();
+    const res = await merge({ sourceId: String(src), targetId: String(tgt) });
     expect(res.status).toBe(200);
-
-    const picks = mockWrites.find(
-      ([n, q]) => n === "service_songs" && q.date === "3/15/26",
-    );
-    const sel = picks[2].$set["selections.song_0"];
-    expect(sel).toMatchObject({
+    expect(await res.json()).toEqual({
+      success: true,
+      message: "Songs merged successfully",
+    });
+    expect(await db.collection("songs").findOne({ _id: src })).toBeNull();
+    const ss = await db.collection("service_songs").findOne({});
+    expect(ss.picks.ln_aaaaaaaaaaaa).toMatchObject({
+      songId: String(tgt),
       title: "Shine, Jesus, Shine",
       number: "671",
       notes: "All verses",
     });
+  });
+
+  test("missing ids are 400; unknown song is 404; self-merge is 400", async () => {
+    expect((await merge({ sourceId: "x" })).status).toBe(400);
+    const a = String(new ObjectId());
     expect(
-      mockWrites.some(
-        ([n, q]) => n === "service_songs" && q.date === "3/22/26",
-      ),
-    ).toBe(false);
-
-    const details = mockWrites.find(([n]) => n === "serviceDetails");
-    expect(details[2].$set["elements.0.selection"].title).toBe(
-      "Shine, Jesus, Shine",
-    );
-    expect(details[2].$set["elements.0.content"]).toBe(
-      "Opening Hymn: Shine, Jesus, Shine",
-    );
-  });
-
-  test("renamed picks take the kept song's links; history keeps the service type", async () => {
-    mockState.service_songs[0].selections.song_0.youtube =
-      "https://youtu.be/old";
-    await merge();
-    const picks = mockWrites.find(
-      ([n, q]) => n === "service_songs" && q.date === "3/15/26",
-    );
-    expect(picks[2].$set["selections.song_0"].youtube).toBe(
-      "https://youtu.be/kept",
-    );
-  });
-
-  test("kept song's usage count is recomputed after the merge", async () => {
-    await merge();
-    expect(mockRefresh).toHaveBeenCalledTimes(1);
-    expect([...mockRefresh.mock.calls[0][1]]).toEqual([TARGET]);
-  });
-
-  test("REGRESSION: two records with the exact same title never lose their history", async () => {
-    mockState.songs[0].title = mockState.songs[1].title;
-    mockState.song_usage = [
-      { _id: "u1", title: "Shine, Jesus, Shine", uses: [{ dateUsed: "x" }] },
-    ];
-    await merge();
-    expect(mockWrites.some(([n]) => n === "song_usage")).toBe(false);
+      (await merge({ sourceId: a, targetId: String(new ObjectId()) })).status,
+    ).toBe(404);
+    expect((await merge({ sourceId: a, targetId: a })).status).toBe(400);
   });
 });

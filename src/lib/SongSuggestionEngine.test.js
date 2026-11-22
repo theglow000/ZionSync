@@ -51,13 +51,9 @@ describe("SongSuggestionEngine", () => {
       { songTitle: "Cornerstone", date: "2023-04-10" },
     ],
     frequency: [
-      { title: "Amazing Grace", count: 5, lastUsed: new Date("2023-12-25") },
-      {
-        title: "How Great Thou Art",
-        count: 3,
-        lastUsed: new Date("2024-01-15"),
-      },
-      { title: "Cornerstone", count: 1, lastUsed: new Date("2023-04-10") },
+      { songId: "song1", count: 5, lastUsed: new Date("2023-12-25") },
+      { songId: "song2", count: 3, lastUsed: new Date("2024-01-15") },
+      { songId: "song3", count: 1, lastUsed: new Date("2023-04-10") },
     ],
   };
 
@@ -76,6 +72,20 @@ describe("SongSuggestionEngine", () => {
   });
 
   describe("getSuggestions", () => {
+    test("history is matched by song id, never by title", async () => {
+      const twin = { ...mockSongs[0], _id: "song1b" };
+      const result = await engine.getSuggestions({
+        allSongs: [mockSongs[0], twin],
+        usageData: mockUsageData,
+        type: "all",
+        limit: 10,
+      });
+      const used = result.find((s) => s._id === "song1");
+      const unused = result.find((s) => s._id === "song1b");
+      expect(used.liturgicalContext.usageCount).toBe(5);
+      expect(unused.liturgicalContext.usageCount).toBe(0);
+    });
+
     test("returns unused songs first", async () => {
       const result = await engine.getSuggestions({
         allSongs: mockSongs,

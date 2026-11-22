@@ -9,6 +9,7 @@ import {
   updateSong,
   setSongLinks,
   catalogSongs,
+  mergeSongs,
 } from "./songStore";
 
 let mongo;
@@ -338,5 +339,192 @@ describe("catalogSongs", () => {
         number: "779",
       },
     ]);
+  });
+});
+
+describe("mergeSongs", () => {
+  const D1 = new Date(Date.UTC(2026, 0, 5, 12));
+  const D2 = new Date(Date.UTC(2026, 0, 12, 12));
+  const D3 = new Date(Date.UTC(2026, 0, 19, 12));
+
+  async function seed() {
+    const src = (
+      await createSong(db, {
+        title: "Shine Jesus Shine",
+        type: "contemporary",
+        youtubeLink: "https://youtu.be/src",
+        songSelectLink: "https://songselect.example/src",
+      })
+    ).song;
+    const tgt = (
+      await createSong(db, {
+        title: "Shine, Jesus, Shine",
+        type: "hymn",
+        hymnal: "cranberry",
+        number: "671",
+        youtubeLink: "https://youtu.be/kept",
+      })
+    ).song;
+    const s = String(src._id);
+    const t = String(tgt._id);
+    await db.collection("song_usage").insertMany([
+      {
+        songId: src._id,
+        title: src.title,
+        type: "contemporary",
+        uses: [{ dateUsed: D1 }, { dateUsed: D2 }],
+      },
+      {
+        songId: tgt._id,
+        title: tgt.title,
+        type: "hymn",
+        uses: [{ dateUsed: D3 }],
+      },
+    ]);
+    const srcPick = {
+      songId: s,
+      title: src.title,
+      type: "contemporary",
+      number: "",
+      hymnal: "",
+      author: "",
+    };
+    await db.collection("service_songs").insertOne({
+      date: "1/5/26",
+      picks: {
+        ln_aaaaaaaaaaaa: { ...srcPick, notes: "verses 1-3" },
+        ln_bbbbbbbbbbbb: { songId: "other", title: "Other", notes: "x" },
+      },
+      unplaced: [
+        {
+          ...srcPick,
+          notes: "unplaced note",
+          lineId: "ln_gone",
+          reason: "removed",
+        },
+      ],
+    });
+    await db.collection("serviceDetails").insertOne({
+      date: "1/5/26",
+      elements: [
+        {
+          id: "ln_bbbbbbbbbbbb",
+          type: "song_hymn",
+          content: "Prelude: Other",
+          selection: { songId: "other", title: "Other", content: "Prelude" },
+        },
+        {
+          id: "ln_aaaaaaaaaaaa",
+          type: "song_hymn",
+          content: "Gathering Song: Shine Jesus Shine",
+          selection: {
+            ...srcPick,
+            notes: "verses 1-3",
+            content: "Gathering Song",
+          },
+        },
+      ],
+    });
+    return { src, tgt, s, t };
+  }
+
+  test("keeps every use and every pick's notes; no reference to the source remains", async () => {
+    const { src, tgt, s, t } = await seed();
+    const r = await mergeSongs(mongo.client, db, s, t);
+    expect(r.status).toBe("merged");
+
+    expect(await db.collection("songs").findOne({ _id: src._id })).toBeNull();
+    const usage = await db.collection("song_usage").find({}).toArray();
+    expect(usage).toHaveLength(1);
+    expect(String(usage[0].songId)).toBe(t);
+    expect(usage[0].uses.map((u) => u.dateUsed.getTime()).sort()).toEqual(
+      [D1, D2, D3].map((d) => d.getTime()),
+    );
+    const kept = await db.collection("songs").findOne({ _id: tgt._id });
+    expect(kept.usageCount).toBe(3);
+
+    const ss = await db.collection("service_songs").findOne({});
+    expect(ss.picks.ln_aaaaaaaaaaaa).toEqual({
+      songId: t,
+      title: "Shine, Jesus, Shine",
+      type: "hymn",
+      number: "671",
+      hymnal: "cranberry",
+      author: "",
+      notes: "verses 1-3",
+    });
+    expect(ss.picks.ln_bbbbbbbbbbbb.title).toBe("Other");
+    expect(ss.unplaced[0]).toMatchObject({
+      songId: t,
+      title: "Shine, Jesus, Shine",
+      notes: "unplaced note",
+      lineId: "ln_gone",
+    });
+
+    const sd = await db.collection("serviceDetails").findOne({});
+    expect(sd.elements[1].selection).toMatchObject({
+      songId: t,
+      title: "Shine, Jesus, Shine",
+      notes: "verses 1-3",
+      content: "Gathering Song",
+    });
+    expect(sd.elements[1].content).toBe(
+      "Gathering Song: Shine, Jesus, Shine #671 (Cranberry)",
+    );
+    expect(sd.elements[0].content).toBe("Prelude: Other");
+
+    for (const c of ["service_songs", "serviceDetails"]) {
+      const docs = await db.collection(c).find({}).toArray();
+      expect(JSON.stringify(docs)).not.toContain(s);
+    }
+  });
+
+  test("copies source links into empty target links only, never onto picks", async () => {
+    const { tgt, s, t } = await seed();
+    await mergeSongs(mongo.client, db, s, t);
+    const kept = await db.collection("songs").findOne({ _id: tgt._id });
+    expect(kept.youtubeLink).toBe("https://youtu.be/kept");
+    expect(kept.songSelectLink).toBe("https://songselect.example/src");
+    const ss = await db.collection("service_songs").findOne({});
+    expect(ss.picks.ln_aaaaaaaaaaaa.songSelectLink).toBeUndefined();
+  });
+
+  test("a source with no history renames nothing in song_usage", async () => {
+    const { src, tgt, s, t } = await seed();
+    await db.collection("song_usage").deleteOne({ songId: src._id });
+    await mergeSongs(mongo.client, db, s, t);
+    const usage = await db.collection("song_usage").find({}).toArray();
+    expect(usage).toHaveLength(1);
+    expect(usage[0].uses).toHaveLength(1);
+    expect(
+      (await db.collection("songs").findOne({ _id: tgt._id })).usageCount,
+    ).toBe(1);
+  });
+
+  test("a target with no history takes the source's uses", async () => {
+    const { tgt, s, t } = await seed();
+    await db.collection("song_usage").deleteOne({ songId: tgt._id });
+    await mergeSongs(mongo.client, db, s, t);
+    const usage = await db.collection("song_usage").find({}).toArray();
+    expect(usage).toHaveLength(1);
+    expect(usage[0]).toMatchObject({
+      title: "Shine, Jesus, Shine",
+      type: "hymn",
+    });
+    expect(String(usage[0].songId)).toBe(t);
+    expect(usage[0].uses).toHaveLength(2);
+  });
+
+  test("same id, bad id or missing song changes nothing", async () => {
+    const { s, t } = await seed();
+    expect((await mergeSongs(mongo.client, db, s, s)).status).toBe("same");
+    expect((await mergeSongs(mongo.client, db, "nope", t)).status).toBe(
+      "missing",
+    );
+    expect(
+      (await mergeSongs(mongo.client, db, s, String(new ObjectId()))).status,
+    ).toBe("missing");
+    expect(await db.collection("songs").countDocuments()).toBe(2);
+    expect(await db.collection("song_usage").countDocuments()).toBe(2);
   });
 });

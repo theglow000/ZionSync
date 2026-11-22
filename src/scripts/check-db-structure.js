@@ -39,28 +39,8 @@ async function checkDatabaseStructure() {
       collections.map((c) => c.name),
     );
 
-    // Check for services collections
-    if (collections.find((c) => c.name === "service_details")) {
-      const serviceCount = await db
-        .collection("service_details")
-        .countDocuments();
-      console.log(
-        "service_details collection contains",
-        serviceCount,
-        "documents",
-      );
-
-      // Get a sample service document to see its structure
-      if (serviceCount > 0) {
-        const sampleService = await db
-          .collection("service_details")
-          .findOne({});
-        console.log(
-          "Sample service_details document:",
-          JSON.stringify(sampleService, null, 2),
-        );
-      }
-    }
+    // service_details is a dead collection (the app uses serviceDetails)
+    const live = collections.filter((c) => c.name !== "service_details");
 
     // Check other potential service collections
     if (collections.find((c) => c.name === "service_songs")) {
@@ -83,10 +63,9 @@ async function checkDatabaseStructure() {
     }
 
     // Look for any other collections that might contain service data
-    for (const collection of collections) {
+    for (const collection of live) {
       if (
         collection.name.includes("service") &&
-        collection.name !== "service_details" &&
         collection.name !== "service_songs"
       ) {
         const count = await db.collection(collection.name).countDocuments();
@@ -111,7 +90,7 @@ async function checkDatabaseStructure() {
     console.log("Today's date (M/D/YY):", formattedToday);
 
     // Check each potential service collection for upcoming services
-    for (const collection of collections) {
+    for (const collection of live) {
       if (collection.name.includes("service")) {
         console.log(`\nChecking ${collection.name} for upcoming services...`);
         const docs = await db.collection(collection.name).find({}).toArray();

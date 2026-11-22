@@ -1,15 +1,16 @@
 import { NextResponse } from "next/server";
 import clientPromise from "@/lib/mongodb";
+import { ObjectId } from "mongodb";
 
 export async function GET(request) {
   try {
     const { searchParams } = new URL(request.url);
-    const title = searchParams.get("title");
+    const songId = searchParams.get("songId");
     const dateStr = searchParams.get("date");
 
-    if (!title || !dateStr) {
+    if (!songId || !ObjectId.isValid(songId) || !dateStr) {
       return NextResponse.json(
-        { error: "Title and date are required" },
+        { error: "songId and date are required" },
         { status: 400 },
       );
     }
@@ -35,7 +36,7 @@ export async function GET(request) {
 
     // Check if this song is already recorded for this date
     const existingRecord = await db.collection("song_usage").findOne({
-      title: title,
+      songId: new ObjectId(songId),
       "uses.dateUsed": {
         $gte: startOfDay,
         $lte: endOfDay,
@@ -44,7 +45,7 @@ export async function GET(request) {
 
     return NextResponse.json({
       exists: !!existingRecord,
-      title,
+      songId,
       date: dateStr,
     });
   } catch (e) {

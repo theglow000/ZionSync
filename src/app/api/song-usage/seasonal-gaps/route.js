@@ -7,7 +7,10 @@ export async function GET() {
     const db = client.db("church");
 
     // Get all liturgical seasons from the database
-    const songs = await db.collection("songs").find({}).toArray();
+    const songs = await db
+      .collection("songs")
+      .find({}, { projection: { title: 1, type: 1, seasonalTags: 1 } })
+      .toArray();
 
     // Count songs tagged for each season
     const seasonalDistribution = {};
@@ -50,6 +53,7 @@ export async function GET() {
 
           seasonalDistribution[season].count++;
           seasonalDistribution[season].songs.push({
+            _id: song._id,
             title: song.title,
             type: song.type,
           });
