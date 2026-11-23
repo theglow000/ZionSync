@@ -223,6 +223,18 @@ describe("updateSong", () => {
     expect(r.song).not.toHaveProperty("hymnal");
   });
 
+  test("a tags-only update saves the tags and changes nothing else", async () => {
+    const a = await createSong(db, grace);
+    const r = await updateSong(mongo.client, db, String(a.song._id), {
+      seasonalTags: ["advent", "lent"],
+    });
+    expect(r.status).toBe("updated");
+    const saved = await db.collection("songs").findOne({ _id: a.song._id });
+    expect(saved.seasonalTags).toEqual(["advent", "lent"]);
+    expect(saved.title).toBe(a.song.title);
+    expect(await db.collection("songs").countDocuments()).toBe(1);
+  });
+
   test("invalid merged record", async () => {
     const a = await createSong(db, grace);
     const r = await updateSong(mongo.client, db, String(a.song._id), {

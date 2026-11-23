@@ -122,6 +122,50 @@ const SeasonalTaggingTool = () => {
     });
   };
 
+  // Save each song's tags through its own record; returns the ones refused.
+  const saveTags = async (songList, tagsFor) => {
+    const results = await Promise.all(
+      songList.map(async (song) => {
+        try {
+          const res = await fetchWithTimeout(
+            `/api/songs/${encodeURIComponent(song._id)}`,
+            {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ seasonalTags: tagsFor(song) }),
+            },
+          );
+          if (res.ok) return null;
+          const body = await res.json().catch(() => ({}));
+          return { song, reason: body.error || `status ${res.status}` };
+        } catch (err) {
+          return { song, reason: err.message };
+        }
+      }),
+    );
+    return results.filter(Boolean);
+  };
+
+  const refreshSongs = async () => {
+    const response = await fetchWithTimeout("/api/songs");
+    if (response.ok) setSongs(await response.json());
+  };
+
+  // Keep the refused songs selected so the user can see and retry them.
+  const reportFailures = (failed, total) => {
+    const keep = {};
+    failed.forEach(({ song }) => {
+      keep[song._id] = song;
+    });
+    setSelectedSongs(keep);
+    setUpdateStatus({
+      type: "error",
+      message: `${failed.length} of ${total} songs were not updated: ${failed
+        .map(({ song, reason }) => `${song.title} (${reason})`)
+        .join(", ")}`,
+    });
+  };
+
   // Apply selected seasons to selected songs
   const handleApplySeasons = async () => {
     if (
@@ -141,28 +185,14 @@ const SeasonalTaggingTool = () => {
     try {
       // Process selected songs in batches
       const selectedSongArray = Object.values(selectedSongs);
-      const updatePromises = selectedSongArray.map((song) => {
-        // Create a new set of seasonal tags (existing + selected)
-        const existingTags = song.seasonalTags || [];
-        const newTags = [...new Set([...existingTags, ...selectedSeasons])];
-
-        // Update song with new tags
-        return fetchWithTimeout("/api/songs", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            ...song,
-            seasonalTags: newTags,
-          }),
-        });
-      });
-
-      await Promise.all(updatePromises);
-
-      // Refresh song list
-      const response = await fetchWithTimeout("/api/songs");
-      const updatedSongs = await response.json();
-      setSongs(updatedSongs);
+      const failed = await saveTags(selectedSongArray, (song) => [
+        ...new Set([...(song.seasonalTags || []), ...selectedSeasons]),
+      ]);
+      await refreshSongs();
+      if (failed.length) {
+        reportFailures(failed, selectedSongArray.length);
+        return;
+      }
 
       // Clear selections
       setSelectedSongs({});
@@ -199,30 +229,16 @@ const SeasonalTaggingTool = () => {
     try {
       // Process selected songs in batches
       const selectedSongArray = Object.values(selectedSongs);
-      const updatePromises = selectedSongArray.map((song) => {
-        // Filter out selected seasons from existing tags
-        const existingTags = song.seasonalTags || [];
-        const newTags = existingTags.filter(
+      const failed = await saveTags(selectedSongArray, (song) =>
+        (song.seasonalTags || []).filter(
           (tag) => !selectedSeasons.includes(tag),
-        );
-
-        // Update song with new tags
-        return fetchWithTimeout("/api/songs", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            ...song,
-            seasonalTags: newTags,
-          }),
-        });
-      });
-
-      await Promise.all(updatePromises);
-
-      // Refresh song list
-      const response = await fetchWithTimeout("/api/songs");
-      const updatedSongs = await response.json();
-      setSongs(updatedSongs);
+        ),
+      );
+      await refreshSongs();
+      if (failed.length) {
+        reportFailures(failed, selectedSongArray.length);
+        return;
+      }
 
       // Clear selections
       setSelectedSongs({});

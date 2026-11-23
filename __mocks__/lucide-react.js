@@ -26,6 +26,8 @@ export const Save = mockIcon;
 export const FileText = mockIcon;
 export const Trash2 = mockIcon;
 export const ChevronRight = mockIcon;
+export const Check = mockIcon;
+export const Tag = mockIcon;
 
 // Default export for any other icons
 export default mockIcon;
