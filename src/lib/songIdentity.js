@@ -21,6 +21,8 @@ export const titleKey = (title) =>
 const capitalize = (word) => {
   const i = word.search(/[A-Za-z]/);
   if (i < 0) return word;
+  // "10th", "(21st": letters right after digits stay lowercase.
+  if (i > 0 && /\d/.test(word[i - 1])) return word.toLowerCase();
   return (
     word.slice(0, i) + word[i].toUpperCase() + word.slice(i + 1).toLowerCase()
   );
@@ -43,6 +45,7 @@ export function cleanTitle(raw) {
         i === 0 ||
         i === tokens.length - 1 ||
         /[:—]$/.test(prev) ||
+        /[.!?]["')]*$/.test(prev) ||
         /^[(—]/.test(token);
       const core = token.toLowerCase().replace(/[^a-z']/g, "");
       if (hasInnerCapital(token)) return token;

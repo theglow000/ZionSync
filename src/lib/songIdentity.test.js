@@ -23,6 +23,17 @@ describe("cleanTitle", () => {
     ["god-given grace", "God-Given Grace"],
     ["how great: the love of", "How Great: The Love Of"],
     ["a mighty fortress — is our god", "A Mighty Fortress — Is Our God"],
+    [
+      "people, look east. the time is near",
+      "People, Look East. The Time Is Near",
+    ],
+    ["hark! the herald angels sing", "Hark! The Herald Angels Sing"],
+    ["jesus, come! for we invite you", "Jesus, Come! For We Invite You"],
+    ["who is he? a child", "Who Is He? A Child"],
+    ['he said, "go." and they went', 'He Said, "Go." And They Went'],
+    ["the 10th psalm of joy", "The 10th Psalm of Joy"],
+    ["21st century hymn", "21st Century Hymn"],
+    ["psalm (23rd)", "Psalm (23rd)"],
   ])("%s", (raw, want) => expect(cleanTitle(raw)).toBe(want));
 });
 
