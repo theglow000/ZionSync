@@ -119,6 +119,15 @@ class SongSuggestionEngine {
         };
       });
 
+      // A hymn pre-loaded from a hymnal (`source` set) stays out until it
+      // has been used once; then it is scored like any other song.
+      eligibleSongs = eligibleSongs.filter(
+        (song) =>
+          !song.source ||
+          (usageLookup[String(song._id)]?.count || 0) > 0 ||
+          (song.usageCount || 0) > 0,
+      );
+
       // Score and sort songs based on multiple factors
       const songScores = this.scoreSongs(eligibleSongs, {
         usageLookup,

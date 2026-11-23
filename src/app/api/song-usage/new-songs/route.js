@@ -20,6 +20,8 @@ export async function GET(request) {
       .collection("songs")
       .find({
         created: { $gte: startDate, $lte: currentDate },
+        // Hymns pre-loaded from a hymnal are not new songs
+        source: { $in: [null, ""] },
       })
       .sort({ created: -1 })
       .limit(limit)

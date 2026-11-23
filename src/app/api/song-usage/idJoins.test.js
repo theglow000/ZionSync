@@ -84,6 +84,39 @@ test("new-songs counts uses by song id", async () => {
   expect(songs[String(twin)].usageCount).toBe(0);
 });
 
+test("new-songs leaves out songs pre-loaded from a hymnal, used or not", async () => {
+  const preloaded = new ObjectId();
+  const preloadedUsed = new ObjectId();
+  const songs = mockMongo.db.collection("songs");
+  await songs.insertMany([
+    {
+      _id: preloaded,
+      title: "Preloaded Hymn",
+      type: "hymn",
+      source: "cranberry",
+      usageCount: 0,
+      created: new Date(),
+    },
+    {
+      _id: preloadedUsed,
+      title: "Preloaded Sung Hymn",
+      type: "hymn",
+      source: "green",
+      usageCount: 2,
+      created: new Date(),
+    },
+  ]);
+  try {
+    const body = await (await newSongs(req("song-usage/new-songs"))).json();
+    const ids = body.newSongs.map((s) => String(s._id));
+    expect(ids).toContain(String(used));
+    expect(ids).not.toContain(String(preloaded));
+    expect(ids).not.toContain(String(preloadedUsed));
+  } finally {
+    await songs.deleteMany({ _id: { $in: [preloaded, preloadedUsed] } });
+  }
+});
+
 test("check looks up history by songId", async () => {
   const d = new Date(Date.now() - 86400000);
   const date = `${d.getMonth() + 1}/${d.getDate()}/${String(d.getFullYear()).slice(2)}`;

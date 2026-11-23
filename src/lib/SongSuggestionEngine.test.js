@@ -86,6 +86,42 @@ describe("SongSuggestionEngine", () => {
       expect(unused.liturgicalContext.usageCount).toBe(0);
     });
 
+    test("a hymn pre-loaded from a hymnal is left out until it has been used once", async () => {
+      const preloaded = {
+        _id: "pre1",
+        title: "Preloaded Hymn",
+        type: "hymn",
+        source: "cranberry",
+        usageCount: 0,
+        seasonalTags: [],
+      };
+      const preloadedUsed = {
+        _id: "pre2",
+        title: "Preloaded Sung Hymn",
+        type: "hymn",
+        source: "green",
+        usageCount: 1,
+        seasonalTags: [],
+      };
+      const result = await engine.getSuggestions({
+        allSongs: [...mockSongs, preloaded, preloadedUsed],
+        usageData: {
+          frequency: [
+            ...mockUsageData.frequency,
+            { songId: "pre2", count: 1, lastUsed: new Date("2023-01-01") },
+          ],
+        },
+        type: "all",
+        limit: 20,
+        forceRefresh: true,
+      });
+      const ids = result.map((s) => s._id);
+      expect(ids).not.toContain("pre1");
+      expect(ids).toContain("pre2");
+      // A never-used song added by hand still gets suggested
+      expect(ids).toContain("song4");
+    });
+
     test("returns unused songs first", async () => {
       const result = await engine.getSuggestions({
         allSongs: mockSongs,
