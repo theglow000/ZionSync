@@ -36,3 +36,12 @@ it("shares added and replaced songs with other hook instances and remounts", asy
   expect(c.result.current.songs[1].title).toBe("C");
   expect(global.fetch).toHaveBeenCalledTimes(1);
 });
+
+it("removeSong reaches every hook instance", async () => {
+  const a = renderHook(() => useSongCatalog());
+  const b = renderHook(() => useSongCatalog());
+  await waitFor(() => expect(b.result.current.songs).toHaveLength(1));
+  act(() => a.result.current.removeSong("1"));
+  expect(a.result.current.songs).toHaveLength(0);
+  expect(b.result.current.songs).toHaveLength(0);
+});

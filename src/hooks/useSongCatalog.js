@@ -50,6 +50,10 @@ const replaceSong = (song) => {
   if (catalog) publish(catalog.map((s) => (s._id === song._id ? song : s)));
 };
 
+const removeSong = (id) => {
+  if (catalog) publish(catalog.filter((s) => s._id !== id));
+};
+
 export function useSongCatalog() {
   const [songs, setSongs] = useState(catalog);
   const [error, setError] = useState(null);
@@ -72,6 +76,7 @@ export function useSongCatalog() {
     error,
     addSong: useCallback(addSong, []),
     replaceSong: useCallback(replaceSong, []),
+    removeSong: useCallback(removeSong, []),
   };
 }
 

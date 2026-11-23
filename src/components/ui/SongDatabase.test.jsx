@@ -8,7 +8,11 @@ import {
 } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import SongDatabase from "./SongDatabase";
-import { resetSongCatalogForTests } from "../../hooks/useSongCatalog";
+import { renderHook, act } from "@testing-library/react";
+import {
+  resetSongCatalogForTests,
+  useSongCatalog,
+} from "../../hooks/useSongCatalog";
 
 // Any icon this screen (or its tabs) imports renders as nothing
 jest.mock(
@@ -49,7 +53,9 @@ const songs = [
 describe("SongDatabase merge", () => {
   beforeEach(() => {
     resetSongCatalogForTests();
-    global.fetch = jest.fn(async () => ok({ songs: [] }));
+    global.fetch = jest.fn(async () =>
+      ok({ songs: songs.map((x) => ({ ...x })) }),
+    );
     fetchWithTimeout.mockReset();
     fetchWithTimeout.mockImplementation(async (url) => {
       if (url === "/api/songs") return ok(songs.map((s) => ({ ...s })));
@@ -166,5 +172,34 @@ describe("SongDatabase merge", () => {
         String(u).startsWith("/api/song-usage?songId=b"),
       ),
     ).toBe(true);
+  });
+
+  test("Task 14: delete and merge drop the song from the shared catalog; delete checks full history", async () => {
+    const other = renderHook(() => useSongCatalog());
+    await waitFor(() => expect(other.result.current.songs).toHaveLength(2));
+
+    await openFirstSong();
+    fireEvent.click(await screen.findByText("Merge"));
+    fireEvent.change(screen.getByPlaceholderText("Type to search..."), {
+      target: { value: "Amazing" },
+    });
+    const modal = screen.getByText("Merge Song").closest("div");
+    fireEvent.click(await within(modal).findByText("Amazing Grace"));
+    fireEvent.click(within(modal).getByText("Merge Songs"));
+    await waitFor(() => expect(other.result.current.songs).toHaveLength(1));
+    expect(other.result.current.songs[0]._id).toBe("a");
+
+    fireEvent.click(await screen.findByText("Amazing Grace"));
+    fireEvent.click(await screen.findByText("Delete"));
+    await waitFor(() =>
+      expect(
+        fetchWithTimeout.mock.calls.some(
+          ([u]) => u === "/api/song-usage?songId=a&months=240",
+        ),
+      ).toBe(true),
+    );
+    fireEvent.click(await screen.findByRole("button", { name: "Delete Song" }));
+    await waitFor(() => expect(other.result.current.songs).toHaveLength(0));
+    act(() => {});
   });
 });

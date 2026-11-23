@@ -90,6 +90,7 @@ const SongDatabase = () => {
     songs: catalogSongs,
     addSong: addToCatalog,
     replaceSong: replaceInCatalog,
+    removeSong: removeFromCatalog,
   } = useSongCatalog();
 
   const sortSongs = (list) =>
@@ -237,7 +238,7 @@ const SongDatabase = () => {
     try {
       // First check if the song has usage history
       const usageResponse = await fetchWithTimeout(
-        `/api/song-usage?songId=${selectedSong._id}`,
+        `/api/song-usage?songId=${selectedSong._id}&months=240`,
       );
 
       if (usageResponse.ok) {
@@ -287,6 +288,7 @@ const SongDatabase = () => {
       const result = await response.json();
 
       // Update local state
+      removeFromCatalog(selectedSong._id);
       setSongs(songs.filter((song) => song._id !== selectedSong._id));
       setSelectedSong(null);
       setShowConfirmDelete(false);
@@ -338,6 +340,7 @@ const SongDatabase = () => {
       }
 
       // Update local state
+      removeFromCatalog(selectedSong._id);
       setSongs(songs.filter((song) => song._id !== selectedSong._id));
       setSelectedSong(null);
       setShowMergeModal(false);
