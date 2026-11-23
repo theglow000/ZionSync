@@ -389,3 +389,70 @@ describe("saveOrder", () => {
     ).toBe(0);
   });
 });
+
+describe("saveOrder and savePicks at the same moment", () => {
+  test("every round: right song on the right line, no lost line, no lost pick", async () => {
+    for (let round = 0; round < 15; round++) {
+      await db.collection("service_songs").deleteMany({});
+      await db.collection("serviceDetails").updateOne(
+        { date: DATE },
+        {
+          $set: {
+            elements: [
+              { id: LINE_A, type: "song_hymn", content: "Opening Hymn:" },
+              { id: "ln_gggggggggggg", type: "liturgy", content: "Greeting" },
+              { id: LINE_B, type: "song_hymn", content: "Sending Song:" },
+            ],
+          },
+        },
+      );
+      // An earlier pick exists, so both saves write the same two documents.
+      await save({ [LINE_A]: { songId: String(grace._id) } });
+
+      // The pastor inserts a song line at the top while the worship team
+      // picks for line B.
+      const pastor = saveOrder(mongo.client, db, {
+        date: DATE,
+        type: "communion",
+        content: "",
+        setting: "",
+        elements: [
+          { id: LINE_NEW, type: "song_hymn", content: "Prelude:" },
+          { id: LINE_A, type: "song_hymn", content: "Opening Hymn:" },
+          { id: "ln_gggggggggggg", type: "liturgy", content: "Greeting" },
+          { id: LINE_B, type: "song_hymn", content: "Sending Song:" },
+        ],
+      });
+      const team = save({
+        [LINE_A]: { songId: String(grace._id) },
+        [LINE_B]: { songId: String(shine._id), notes: "Verse 1" },
+      });
+      const [o, p] = await Promise.all([pastor, team]);
+      expect(o.status).toBe("saved");
+      expect(o.unplaced).toEqual([]);
+      expect(p.status).toBe("saved");
+
+      const sd = await details();
+      expect(sd.elements.map((e) => e.id)).toEqual([
+        LINE_NEW,
+        LINE_A,
+        "ln_gggggggggggg",
+        LINE_B,
+      ]);
+      const byId = Object.fromEntries(sd.elements.map((e) => [e.id, e]));
+      expect(byId[LINE_NEW].selection).toBeNull();
+      expect(byId[LINE_A].selection.songId).toBe(String(grace._id));
+      expect(byId[LINE_B].selection.songId).toBe(String(shine._id));
+      expect(byId[LINE_B].content).toBe(
+        "Sending Song: Shine, Jesus, Shine - Graham Kendrick",
+      );
+      const ss = await db.collection("service_songs").findOne({ date: DATE });
+      expect(Object.keys(ss.picks).sort()).toEqual([LINE_A, LINE_B].sort());
+      expect(ss.picks[LINE_B]).toMatchObject({
+        songId: String(shine._id),
+        notes: "Verse 1",
+      });
+      expect(ss.unplaced || []).toEqual([]);
+    }
+  });
+});
