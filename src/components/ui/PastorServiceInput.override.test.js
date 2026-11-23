@@ -1,11 +1,29 @@
-import { parseServiceContent } from "./PastorServiceInput.jsx";
+import React from "react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import "@testing-library/jest-dom";
+import PastorServiceInput, {
+  parseServiceContent,
+} from "./PastorServiceInput.jsx";
+
+jest.mock("../../lib/api-utils", () => ({ fetchWithTimeout: jest.fn() }));
+import { fetchWithTimeout } from "../../lib/api-utils";
+
+beforeAll(() => {
+  window.matchMedia = (query) => ({
+    matches: false,
+    media: query,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    addListener: () => {},
+    removeListener: () => {},
+  });
+});
 
 describe("parseServiceContent - pastor type overrides", () => {
-  const date = "1/5/25";
   const serviceContent = "Opening Hymn:\nSpecial Music:";
 
   test("REGRESSION: an override survives the worship team rewriting the line", () => {
-    let elements = parseServiceContent(serviceContent, date, []);
+    let elements = parseServiceContent(serviceContent, []);
 
     // Pastor corrects "Special Music:" from liturgy to song_hymn
     const i = elements.findIndex((e) => e.content === "Special Music:");
@@ -23,7 +41,7 @@ describe("parseServiceContent - pastor type overrides", () => {
     );
 
     // Pastor reopens the modal
-    const reloaded = parseServiceContent(serviceContent, date, elements);
+    const reloaded = parseServiceContent(serviceContent, elements);
 
     expect(reloaded.filter((e) => e.type === "song_hymn")).toHaveLength(2);
     expect(reloaded.find((e) => e.content === "Special Music:").type).toBe(
@@ -32,18 +50,18 @@ describe("parseServiceContent - pastor type overrides", () => {
   });
 
   test("an unmodified line still matches on its full text", () => {
-    const elements = parseServiceContent(serviceContent, date, []);
-    const reloaded = parseServiceContent(serviceContent, date, elements);
+    const elements = parseServiceContent(serviceContent, []);
+    const reloaded = parseServiceContent(serviceContent, elements);
     expect(reloaded.map((e) => e.id)).toEqual(elements.map((e) => e.id));
   });
 
   test("two filled lines with the same label keep separate elements", () => {
     const content = "Hymn:\nGreeting\nHymn:";
-    let elements = parseServiceContent(content, date, []);
+    let elements = parseServiceContent(content, []);
     elements = elements.map((e, n) =>
       e.type !== "song_hymn" ? e : { ...e, content: `Hymn: Song ${n}` },
     );
-    const reloaded = parseServiceContent(content, date, elements);
+    const reloaded = parseServiceContent(content, elements);
     const ids = reloaded.filter((e) => e.type === "song_hymn").map((e) => e.id);
     expect(ids).toHaveLength(2);
     expect(new Set(ids).size).toBe(2);
@@ -54,7 +72,7 @@ describe("parseServiceContent - pastor type overrides", () => {
       { id: "id1", type: "song_hymn", content: "Hymn: Y", selection: "y" },
       { id: "id2", type: "song_hymn", content: "Hymn: A", selection: "a" },
     ];
-    const reloaded = parseServiceContent("Hymn: X\nHymn: Y", date, stored);
+    const reloaded = parseServiceContent("Hymn: X\nHymn: Y", stored);
     expect(reloaded.map((e) => e.id)).toEqual(["id2", "id1"]);
     expect(reloaded[1].selection).toBe("y");
   });
@@ -64,11 +82,7 @@ describe("parseServiceContent - pastor type overrides", () => {
       { type: "song_hymn", content: "Special Music:" },
       { type: "song_hymn", content: "Postlude" },
     ];
-    const reloaded = parseServiceContent(
-      "Special Music:\nPostlude",
-      date,
-      stored,
-    );
+    const reloaded = parseServiceContent("Special Music:\nPostlude", stored);
     expect(reloaded.map((e) => e.type)).toEqual(["song_hymn", "song_hymn"]);
   });
 
@@ -77,9 +91,7 @@ describe("parseServiceContent - pastor type overrides", () => {
       { type: "song_hymn", content: "Hymn:" },
       { type: "song_hymn", content: "Hymn:" },
     ];
-    const ids = parseServiceContent("Hymn:\nHymn:", date, stored).map(
-      (e) => e.id,
-    );
+    const ids = parseServiceContent("Hymn:\nHymn:", stored).map((e) => e.id);
     expect(ids.every(Boolean)).toBe(true);
     expect(new Set(ids).size).toBe(2);
   });
@@ -88,7 +100,7 @@ describe("parseServiceContent - pastor type overrides", () => {
     const stored = [
       { id: "1525_song_hymn_Hymn_2", type: "liturgy", content: "Greeting" },
     ];
-    const ids = parseServiceContent("Greeting\nHymn:\nHymn:", date, stored).map(
+    const ids = parseServiceContent("Greeting\nHymn:\nHymn:", stored).map(
       (e) => e.id,
     );
     expect(new Set(ids).size).toBe(3);
@@ -115,7 +127,6 @@ describe("parseServiceContent - pastor type overrides", () => {
     ];
     const reloaded = parseServiceContent(
       "Opening Hymn:\nPrayer\nHymn of the Day:",
-      "10/18/26",
       stored,
     );
     const ids = reloaded.map((e) => e.id);
@@ -126,5 +137,136 @@ describe("parseServiceContent - pastor type overrides", () => {
       undefined,
       "B",
     ]);
+  });
+});
+
+describe("parseServiceContent - permanent line ids", () => {
+  test("reordering lines keeps every id", () => {
+    const elements = parseServiceContent("Opening Hymn:\nGreeting\nSermon:");
+    expect(elements.every((e) => /^ln_[a-z0-9]{12}$/.test(e.id))).toBe(true);
+    const reordered = parseServiceContent(
+      "Sermon:\nOpening Hymn:\nGreeting",
+      elements,
+    );
+    const idOf = (list, text) => list.find((e) => e.content === text).id;
+    for (const text of ["Opening Hymn:", "Greeting", "Sermon:"])
+      expect(idOf(reordered, text)).toBe(idOf(elements, text));
+  });
+});
+
+describe("PastorServiceInput - saving on line ids", () => {
+  const date = "1/5/25";
+  const saved = {
+    date,
+    type: "no_communion",
+    content: "Opening Hymn:\nGreeting\nSending Song:",
+    elements: [
+      {
+        id: "ln_aaaaaaaaaaaa",
+        type: "song_hymn",
+        content: "Opening Hymn: Test Hymn #1 (Cranberry)",
+        reference: "",
+        notes: "",
+        required: true,
+        selection: { title: "Test Hymn", type: "hymn", number: "1" },
+      },
+      { id: "ln_bbbbbbbbbbbb", type: "liturgy", content: "Greeting" },
+      {
+        id: "ln_cccccccccccc",
+        type: "song_hymn",
+        content: "Sending Song:",
+        selection: null,
+      },
+    ],
+  };
+  const picks = { ln_aaaaaaaaaaaa: { songId: "abc", title: "Test Hymn" } };
+  const json = (body) => ({ ok: true, json: async () => body });
+
+  beforeEach(() => {
+    fetchWithTimeout.mockReset();
+    fetchWithTimeout.mockImplementation(async (url) => {
+      if (url.startsWith("/api/custom-services")) return json([]);
+      if (url.startsWith("/api/service-details")) return json(saved);
+      if (url.startsWith("/api/service-songs"))
+        return json({ date, picks, unplaced: [] });
+      throw new Error(`unexpected ${url}`);
+    });
+  });
+
+  const renderLoaded = async (onSave = jest.fn()) => {
+    render(
+      <PastorServiceInput
+        date={date}
+        onClose={() => {}}
+        onSave={onSave}
+        serviceDetails={{ [date]: saved }}
+      />,
+    );
+    await screen.findByText(/Test Hymn/);
+    return onSave;
+  };
+
+  test("renaming a picked song line shows the drop-off list and can cancel", async () => {
+    const onSave = await renderLoaded();
+    fireEvent.click(screen.getByRole("button", { name: /Edit Order/ }));
+    fireEvent.change(screen.getByRole("textbox"), {
+      target: { value: "Gathering Hymn:\nGreeting\nSending Song:" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Save & Continue/ }));
+
+    expect(
+      await screen.findByText(
+        "These songs will come off the order of worship:",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Opening Hymn — Test Hymn")).toBeInTheDocument();
+
+    // The dialog renders after the editor, which has its own Cancel
+    fireEvent.click(screen.getAllByRole("button", { name: "Cancel" }).at(-1));
+    await waitFor(() =>
+      expect(
+        screen.queryByText("These songs will come off the order of worship:"),
+      ).not.toBeInTheDocument(),
+    );
+    expect(onSave).not.toHaveBeenCalled();
+  });
+
+  test("confirming the drop-off saves and names the dropped line", async () => {
+    const onSave = await renderLoaded();
+    fireEvent.click(screen.getByRole("button", { name: /Edit Order/ }));
+    fireEvent.change(screen.getByRole("textbox"), {
+      target: { value: "Gathering Hymn:\nGreeting\nSending Song:" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Save & Continue/ }));
+    fireEvent.click(await screen.findByRole("button", { name: "Save Anyway" }));
+
+    await waitFor(() => expect(onSave).toHaveBeenCalled());
+    const { elements, droppedLineIds } = onSave.mock.calls[0][0];
+    expect(droppedLineIds).toEqual(["ln_aaaaaaaaaaaa"]);
+    expect(elements[0].id).not.toBe("ln_aaaaaaaaaaaa");
+    expect(elements.slice(1).map((e) => e.id)).toEqual([
+      "ln_bbbbbbbbbbbb",
+      "ln_cccccccccccc",
+    ]);
+  });
+
+  test("changing a line's type keeps its id and the save sends no selection", async () => {
+    const onSave = await renderLoaded();
+    const selects = screen.getAllByRole("combobox");
+    // "Sending Song:" (third line) becomes a liturgy line
+    fireEvent.change(selects[2], { target: { value: "liturgy" } });
+    fireEvent.click(
+      screen.getByRole("button", { name: /Save Service Details/ }),
+    );
+
+    await waitFor(() => expect(onSave).toHaveBeenCalled());
+    const { elements } = onSave.mock.calls[0][0];
+    expect(elements.map((e) => e.id)).toEqual([
+      "ln_aaaaaaaaaaaa",
+      "ln_bbbbbbbbbbbb",
+      "ln_cccccccccccc",
+    ]);
+    expect(elements[2].type).toBe("liturgy");
+    expect(elements.some((e) => "selection" in e)).toBe(false);
   });
 });

@@ -345,7 +345,7 @@ const MobileServiceCard = ({
             <div className="space-y-0">
               {serviceDetails[date]?.elements?.map((element, index) => (
                 <div
-                  key={index}
+                  key={element.id || index}
                   className="flex items-start gap-1 text-sm border-b border-gray-50 last:border-b-0 py-0.5"
                 >
                   <div

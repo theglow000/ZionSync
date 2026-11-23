@@ -330,146 +330,18 @@ const SignupSheet = ({
                 const existingElements = prev[date]?.elements || [];
                 const newElements = dataObj[date]?.elements || [];
 
-                // Create a map of existing elements by ID and type-content key for quick lookup
-                const existingElementMap = new Map();
-                existingElements.forEach((element) => {
-                  // Store by ID if available
-                  if (element.id) {
-                    existingElementMap.set(element.id, element);
-                  }
-
-                  // Also store by type and content prefix
-                  const contentPrefix = element.content?.split(":")[0]?.trim();
-                  if (contentPrefix) {
-                    const key = `${element.type}-${contentPrefix}`;
-                    existingElementMap.set(key, element);
-                  }
-
-                  // For song elements, also store by position index
-                  if (
-                    element.type === "song_hymn" ||
-                    element.type === "song_contemporary"
-                  ) {
-                    const songIndex = existingElements
-                      .filter(
-                        (e) =>
-                          e.type === element.type ||
-                          (e.type === "song_hymn" &&
-                            element.type === "song_contemporary") ||
-                          (e.type === "song_contemporary" &&
-                            element.type === "song_hymn"),
-                      )
-                      .indexOf(element);
-
-                    if (songIndex >= 0) {
-                      existingElementMap.set(`song-${songIndex}`, element);
-                    }
-                  }
-                });
-
-                // Process each new element, preserving song selections and formatting
+                // Lines match by their permanent id. The server's line wins:
+                // song lines' selection and content are written there from
+                // the worship team's picks.
+                const existingById = new Map(
+                  existingElements
+                    .filter((element) => element?.id)
+                    .map((element) => [element.id, element]),
+                );
                 const mergedElements = newElements.map((newElement) => {
-                  // Try to find matching element in several ways
-                  let existingElement = null;
-
-                  // 1. Try matching by ID
-                  if (newElement.id && existingElementMap.has(newElement.id)) {
-                    existingElement = existingElementMap.get(newElement.id);
-                  }
-                  // 2. Try matching by content prefix
-                  else {
-                    const contentPrefix = newElement.content
-                      ?.split(":")[0]
-                      ?.trim();
-                    if (contentPrefix) {
-                      const key = `${newElement.type}-${contentPrefix}`;
-                      if (existingElementMap.has(key)) {
-                        existingElement = existingElementMap.get(key);
-                      }
-                    }
-                  }
-
-                  // 3. For songs, try matching by position if still not found
-                  if (
-                    !existingElement &&
-                    (newElement.type === "song_hymn" ||
-                      newElement.type === "song_contemporary")
-                  ) {
-                    const songIndex = newElements
-                      .filter(
-                        (e) =>
-                          e.type === "song_hymn" ||
-                          e.type === "song_contemporary",
-                      )
-                      .indexOf(newElement);
-
-                    if (
-                      songIndex >= 0 &&
-                      existingElementMap.has(`song-${songIndex}`)
-                    ) {
-                      existingElement = existingElementMap.get(
-                        `song-${songIndex}`,
-                      );
-                    }
-                  }
-
-                  // If matching element found, merge properly based on type
-                  if (existingElement) {
-                    // For song elements, preserve the selection data
-                    if (
-                      newElement.type === "song_hymn" ||
-                      newElement.type === "song_contemporary" ||
-                      newElement.type === "liturgical_song"
-                    ) {
-                      // Generate display content based on existing selection if available
-                      let content = newElement.content;
-
-                      if (existingElement.selection?.title) {
-                        // Extract the prefix from the new element content
-                        const prefix = newElement.content.split(":")[0].trim();
-
-                        // Format the song details based on type
-                        let songDetails;
-                        if (existingElement.selection.type === "hymn") {
-                          songDetails = `${existingElement.selection.title} #${existingElement.selection.number || ""} (${
-                            existingElement.selection.hymnal
-                              ? existingElement.selection.hymnal
-                                  .charAt(0)
-                                  .toUpperCase() +
-                                existingElement.selection.hymnal.slice(1)
-                              : "Hymnal"
-                          })`;
-                        } else {
-                          songDetails = existingElement.selection.author
-                            ? `${existingElement.selection.title} - ${existingElement.selection.author}`
-                            : existingElement.selection.title;
-                        }
-
-                        content = `${prefix}: ${songDetails}`;
-                      }
-
-                      return {
-                        ...newElement,
-                        selection: existingElement.selection,
-                        reference: existingElement.reference,
-                        content: content,
-                      };
-                    }
-
-                    // For readings and messages, update content but preserve formatting
-                    if (
-                      newElement.type === "reading" ||
-                      newElement.type === "message"
-                    ) {
-                      return {
-                        ...existingElement,
-                        ...newElement,
-                      };
-                    }
-                  }
-
-                  // For elements without a match or other element types, use the new data
-                  return newElement;
+                  const existing =
+                    newElement?.id && existingById.get(newElement.id);
+                  return existing ? { ...existing, ...newElement } : newElement;
                 });
 
                 merged[date] = {
@@ -1483,7 +1355,7 @@ const SignupSheet = ({
                                       {serviceDetails[item.date]?.elements?.map(
                                         (element, index) => (
                                           <div
-                                            key={index}
+                                            key={element.id || index}
                                             className="flex items-center gap-1 text-sm leading-tight"
                                           >
                                             <div
@@ -1719,126 +1591,6 @@ const SignupSheet = ({
           }}
           onSave={async (serviceData) => {
             try {
-              // Keep existing elements that have selections/references with improved matching
-              const existingElements =
-                serviceDetails[editingDate]?.elements || [];
-
-              // Create a map to track which existing elements have been used
-              const usedExistingElements = new Map();
-
-              // Helper function to extract song number from content
-              const extractSongNumber = (text) => {
-                if (!text) return "";
-                const numberMatch = text.match(/#(\d+)/);
-                return numberMatch ? numberMatch[1] : "";
-              };
-
-              const updatedElements = serviceData.elements.map((newElement) => {
-                // If this element already has selections/references, keep them as-is
-                if (newElement.selection?.title || newElement.reference) {
-                  return newElement;
-                }
-
-                // Find best matching existing element using multiple strategies
-                let bestMatch = null;
-                let bestScore = -1;
-
-                existingElements.forEach((existing) => {
-                  // Skip if already used or not the same type
-                  if (
-                    usedExistingElements.has(existing.id) ||
-                    existing.type !== newElement.type
-                  ) {
-                    return;
-                  }
-
-                  // Skip if no selection or reference to preserve
-                  if (!existing.selection?.title && !existing.reference) {
-                    return;
-                  }
-
-                  // Calculate match score between elements
-                  let score = 0;
-
-                  // STRATEGY 1: Exact content match (50 points)
-                  if (existing.content === newElement.content) {
-                    score += 50;
-                  }
-
-                  // STRATEGY 2: Prefix match (30 points)
-                  const existingPrefix = existing.content
-                    .split(":")[0]
-                    .trim()
-                    .toLowerCase();
-                  const newPrefix = newElement.content
-                    .split(":")[0]
-                    .trim()
-                    .toLowerCase();
-
-                  if (existingPrefix === newPrefix) {
-                    score += 30;
-                  } else if (
-                    existingPrefix.includes(newPrefix) ||
-                    newPrefix.includes(existingPrefix)
-                  ) {
-                    score += 20;
-                  }
-
-                  // STRATEGY 3: Position similarity (20 points max)
-                  const existingIndex = existingElements.findIndex(
-                    (el) => el.type === existing.type,
-                  );
-                  const newIndex = serviceData.elements.findIndex(
-                    (el) => el.type === newElement.type,
-                  );
-                  const positionDiff = Math.abs(existingIndex - newIndex);
-
-                  if (positionDiff === 0) score += 20;
-                  else if (positionDiff === 1) score += 15;
-                  else if (positionDiff <= 2) score += 10;
-
-                  // STRATEGY 4: Song number match for hymns (40 points)
-                  if (
-                    existing.type === "song_hymn" ||
-                    existing.type === "liturgical_song"
-                  ) {
-                    const existingSongNumber = extractSongNumber(
-                      existing.content,
-                    );
-                    const newSongNumber = extractSongNumber(newElement.content);
-
-                    if (
-                      existingSongNumber &&
-                      newSongNumber &&
-                      existingSongNumber === newSongNumber
-                    ) {
-                      score += 40;
-                    }
-                  }
-
-                  // Update best match if this is better
-                  if (score > bestScore) {
-                    bestScore = score;
-                    bestMatch = existing;
-                  }
-                });
-
-                // If we found a good match, preserve selections and references
-                if (bestMatch && bestScore >= 15) {
-                  // Mark this existing element as used
-                  usedExistingElements.set(bestMatch.id, true);
-
-                  // Keep the line's own id: song picks follow line ids,
-                  // and the server sets song selections from the picks.
-                  return {
-                    ...newElement,
-                    reference: bestMatch.reference,
-                  };
-                }
-
-                return newElement;
-              });
-
               const response = await fetchWithTimeout(
                 API_ENDPOINTS.SERVICE_DETAILS,
                 {
@@ -1849,13 +1601,21 @@ const SignupSheet = ({
                     content: serviceData.content,
                     type: serviceData.type,
                     setting: serviceData.setting,
-                    elements: updatedElements, // Use merged elements
+                    elements: serviceData.elements,
                   }),
                 },
               );
 
               if (!response.ok)
                 throw new Error("Failed to save service details");
+
+              // Backstop: a song the pastor wasn't asked about came off
+              // (e.g. a line changed between the check and the save).
+              const result = await response.json().catch(() => ({}));
+              const confirmed = new Set(serviceData.droppedLineIds || []);
+              const surprise = (result?.unplaced || []).filter(
+                (p) => !confirmed.has(p.lineId),
+              );
 
               // Song lines come back from the server with the worship
               // team's picks applied; reload the saved date when possible.
@@ -1875,7 +1635,7 @@ const SignupSheet = ({
                   ? { ...prev[editingDate], ...saved }
                   : {
                       ...prev[editingDate],
-                      elements: updatedElements,
+                      elements: serviceData.elements,
                       type: serviceData.type,
                       setting: serviceData.setting,
                       content: serviceData.content,
@@ -1884,6 +1644,17 @@ const SignupSheet = ({
 
               setShowPastorInput(false);
               handleSuccess("Service details saved successfully");
+              if (surprise.length)
+                await confirm({
+                  title: "Songs Came Off",
+                  message: "These songs came off the order of worship:",
+                  details: surprise.map(({ label, title }) =>
+                    label ? `${label} — ${title}` : title,
+                  ),
+                  variant: "warning",
+                  confirmText: "OK",
+                  cancelText: null,
+                });
             } catch (error) {
               console.error("Error saving service details:", error);
               handleError(error, "Error saving service details");

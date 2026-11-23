@@ -21,6 +21,11 @@ export const BookOpen = mockIcon;
 export const Edit2 = mockIcon;
 export const Youtube = mockIcon;
 export const Link = mockIcon;
+export const ArrowLeft = mockIcon;
+export const Save = mockIcon;
+export const FileText = mockIcon;
+export const Trash2 = mockIcon;
+export const ChevronRight = mockIcon;
 
 // Default export for any other icons
 export default mockIcon;

@@ -14,6 +14,8 @@ import useResponsive from "../../hooks/useResponsive";
 import { useConfirm } from "../../hooks/useConfirm";
 import { fetchWithTimeout } from "../../lib/api-utils";
 import { classifyLine } from "@/lib/elementClassifier";
+import { assignLineIds, picksWithoutLine } from "@/lib/lineIds";
+import { labelForElement } from "@/lib/serviceElements";
 
 // Helper functions
 const getSundayInfo = (dateStr) => {
@@ -60,115 +62,44 @@ const getSundayInfo = (dateStr) => {
   };
 };
 
-// Update the parseServiceContent function to be more specific with song detection
-export const parseServiceContent = (
-  content,
-  dateStr,
-  existingElements = [],
-) => {
-  // If no content provided, return empty array
+// Lines keep their permanent ids: an edited line is matched back to its
+// stored element by text, then by label, so a song pick stays on its line.
+export const parseServiceContent = (content, existingElements = []) => {
   if (!content) return [];
-
-  // Format date as MMDDYYYY for stable IDs
-  const formattedDate = dateStr ? dateStr.replace(/\//g, "") : "";
-
-  // Create a map of existing elements for type lookup and ID preservation
-  const existingContentMap = {};
-
-  // Elements are matched to lines by text. The worship team rewrites a song
-  // line's content ("Opening Hymn:" -> "Opening Hymn: Amazing Grace #123"),
-  // so a full-text key stops matching and the line gets reclassified --
-  // silently discarding any type the pastor had corrected by hand. Index the
-  // label too, so a filled line still resolves back to its stored element.
-  // Both indexes keep every match in order, and each stored element is used
-  // at most once, so repeated lines ("Hymn:" twice) keep separate elements.
-  const existingLabelMap = {};
-  const push = (map, key, el) => (map[key] = [...(map[key] || []), el]);
-
-  if (existingElements && existingElements.length) {
-    existingElements.forEach((el) => {
-      if (!el.content) return;
-      const key = el.content.toLowerCase().trim();
-      push(existingContentMap, key, el);
-
-      const label = el.content.split(":")[0].trim().toLowerCase();
-      if (label) push(existingLabelMap, label, el);
-    });
-  }
-
-  // Track used IDs to handle duplicates
-  const usedIds = new Set();
-
   const lines = content
     .split("\n")
     .map((line) => line.trim())
     .filter(Boolean);
+  return assignLineIds(existingElements, lines, classifyLine);
+};
 
-  // Two passes, so an exact text match always wins: a label match on an
-  // earlier line must not take the element a later line matches exactly.
-  // Used elements are tracked by object, not id -- elements saved without
-  // an id would otherwise all collide on `undefined`.
-  const usedElements = new Set();
-  const matched = new Array(lines.length).fill(null);
-  const claim = (i, candidates) => {
-    const el = (candidates || []).find((c) => !usedElements.has(c));
-    if (!el) return;
-    usedElements.add(el);
-    matched[i] = el;
-  };
-  lines.forEach((line, i) => claim(i, existingContentMap[line.toLowerCase()]));
-  lines.forEach((line, i) => {
-    if (!matched[i])
-      claim(i, existingLabelMap[line.split(":")[0].trim().toLowerCase()]);
-  });
-  matched.forEach((el) => el?.id && usedIds.add(el.id));
-
-  // Stable ID from date, type and content, suffixed until unused
-  const newId = (type, line, index) => {
-    const cleanContent = line.replace(/[^a-zA-Z0-9]/g, "");
-    const baseId = formattedDate
-      ? `${formattedDate}_${type}_${cleanContent}`
-      : `temp_${type}_${cleanContent}`;
-    let id = baseId;
-    for (let n = index; usedIds.has(id); n++) id = `${baseId}_${n}`;
-    usedIds.add(id);
-    return id;
-  };
-
-  // Some saved services have two lines sharing one id. Song picks and notes
-  // are keyed by id, so both lines would show the same song: only the first
-  // line keeps a shared id.
-  const keptIds = new Set();
-  const elements = lines.map((line, index) => {
-    const existingElement = matched[index];
-    if (existingElement) {
-      // Legacy elements were saved without ids
-      const keepId = existingElement.id && !keptIds.has(existingElement.id);
-      const id = keepId
-        ? existingElement.id
-        : newId(existingElement.type, line, index);
-      keptIds.add(id);
-      return {
-        ...existingElement,
-        id,
-        content: line, // Use original case from current content
-      };
-    }
-
-    // If no stored element matches, classify the line
-    const type = classifyLine(line);
-    const stableId = newId(type, line, index);
-
+// What the save sends. Song selections are written only by the server, from
+// the worship team's picks, so none is sent.
+export const buildSaveElements = (elements, details = {}) =>
+  elements.map((element) => {
+    const d = details[element.id] || {};
     return {
-      id: stableId,
-      type,
-      content: line,
-      selection: null,
-      required: type !== "liturgy",
+      id: element.id,
+      type: element.type,
+      content: element.content,
+      reference: d.reference ?? element.reference ?? "",
+      notes: d.notes ?? element.notes ?? "",
+      required: element.required,
     };
   });
 
-  return elements;
+// Picks whose line would be gone after this save, labelled from the lines
+// they were on.
+export const songsComingOff = (elements, picks, previousElements = []) => {
+  const labels = new Map(
+    previousElements
+      .filter((el) => el?.id)
+      .map((el) => [el.id, labelForElement(el)]),
+  );
+  return picksWithoutLine(elements, picks).map((p) => ({
+    ...p,
+    label: p.label || labels.get(p.lineId) || "",
+  }));
 };
 
 const getDefaultServiceType = (dateStr) => {
@@ -461,7 +392,6 @@ Postlude`,
           const isCustom = customServices.some((s) => s.id === data.type);
           const parsedElements = parseServiceContent(
             data.content,
-            date,
             data.elements,
           );
 
@@ -472,7 +402,6 @@ Postlude`,
               details[element.id] = {
                 reference: element.reference || "",
                 notes: element.notes || "",
-                selection: element.selection || null,
               };
             });
           }
@@ -488,7 +417,7 @@ Postlude`,
           // No existing content - set defaults with batched updates
           const defaultType = getDefaultServiceType(date);
           const defaultContent = getServiceTemplates()[defaultType];
-          const parsedElements = parseServiceContent(defaultContent, date);
+          const parsedElements = parseServiceContent(defaultContent);
 
           setSelectedType(defaultType);
           setOrderOfWorship(defaultContent);
@@ -530,9 +459,7 @@ Postlude`,
         setOrderOfWorship(content);
         setHasExistingContent(false);
 
-        // Parse elements with date for stable IDs
-        const parsedElements = parseServiceContent(content, date);
-        setServiceElementLines(parsedElements);
+        setServiceElementLines((prev) => parseServiceContent(content, prev));
       }
     }
   }, [isCustomService, selectedType, customServices, date]);
@@ -542,7 +469,7 @@ Postlude`,
     if (!hasExistingContent) {
       const elements = standardServiceElements[typeId];
       const content = elements.map((el) => el.content).join("\n");
-      const parsedElements = parseServiceContent(content, date);
+      const parsedElements = parseServiceContent(content, serviceElementLines);
 
       // Batch state updates to prevent race conditions
       setSelectedType(typeId);
@@ -565,7 +492,7 @@ Postlude`,
     if (confirmed) {
       const elements = standardServiceElements[typeId];
       const content = elements.map((el) => el.content).join("\n");
-      const parsedElements = parseServiceContent(content, date);
+      const parsedElements = parseServiceContent(content, serviceElementLines);
 
       // Batch state updates to prevent race conditions
       setSelectedType(typeId);
@@ -580,7 +507,7 @@ Postlude`,
   const handleCustomServiceSelection = async (service) => {
     if (!hasExistingContent) {
       const content = service.order || service.template;
-      const parsedElements = parseServiceContent(content, date);
+      const parsedElements = parseServiceContent(content, serviceElementLines);
 
       // Batch state updates
       setSelectedType(service.id);
@@ -602,7 +529,7 @@ Postlude`,
 
     if (confirmed) {
       const content = service.order || service.template;
-      const parsedElements = parseServiceContent(content, date);
+      const parsedElements = parseServiceContent(content, serviceElementLines);
 
       // Batch state updates
       setSelectedType(service.id);
@@ -617,115 +544,64 @@ Postlude`,
   const openOrderEditor = () => {
     setCurrentStep("editor");
   }; // Add a function to handle saving the order of worship and returning to main view
+  // Lists the worship team's picks that this save would take off the order
+  // of worship (e.g. a renamed song line gets a new id) and asks the pastor.
+  // Returns the line ids the pastor agreed to drop, or null to cancel.
+  const confirmSongsComingOff = async (elements) => {
+    let picks = {};
+    try {
+      const response = await fetchWithTimeout(
+        `/api/service-songs?date=${date}`,
+      );
+      if (response.ok) picks = (await response.json())?.picks || {};
+    } catch (error) {
+      // The server still reports any song it takes off after the save.
+      console.error("Error loading song picks:", error);
+    }
+
+    const previous = [
+      ...(serviceDetails?.[date]?.elements || []),
+      ...serviceElementLines,
+    ];
+    const comingOff = songsComingOff(elements, picks, previous);
+    if (comingOff.length === 0) return [];
+
+    const confirmed = await confirm({
+      title: "Songs Coming Off",
+      message: "These songs will come off the order of worship:",
+      details: comingOff.map(({ label, title }) =>
+        label ? `${label} — ${title}` : title,
+      ),
+      variant: "warning",
+      confirmText: "Save Anyway",
+      cancelText: "Cancel",
+    });
+    return confirmed ? comingOff.map((p) => p.lineId) : null;
+  };
+
   const saveOrderAndReturnToMain = async () => {
     try {
-      // Get existing elements to preserve song selections
-      const existingElements = serviceDetails?.[date]?.elements || [];
-
-      // Re-parse content with current date to ensure stable IDs
       const parsedElements = parseServiceContent(
         orderOfWorship,
-        date,
         serviceElementLines,
       );
+      const finalElements = buildSaveElements(parsedElements, elementDetails);
 
-      // Preserve existing selections for matching elements
-      const elementsWithSelections = parsedElements.map((element) => {
-        // Try to find matching existing element to preserve selection
-        const matchingExisting = existingElements.find(
-          (existing) =>
-            existing.type === element.type &&
-            (existing.id === element.id ||
-              existing.content.toLowerCase() === element.content.toLowerCase()),
-        );
+      const droppedLineIds = await confirmSongsComingOff(finalElements);
+      if (!droppedLineIds) return;
 
-        if (matchingExisting?.selection) {
-          // Update content to include song details if we have a selection
-          if (element.type === "song_hymn" && matchingExisting.selection) {
-            const songDetails =
-              matchingExisting.selection.type === "hymn"
-                ? `${matchingExisting.selection.title} #${matchingExisting.selection.number} (${matchingExisting.selection.hymnal?.charAt(0).toUpperCase() + matchingExisting.selection.hymnal?.slice(1) || ""})`
-                : matchingExisting.selection.author
-                  ? `${matchingExisting.selection.title} - ${matchingExisting.selection.author}`
-                  : matchingExisting.selection.title;
-
-            if (!element.content.includes(":")) {
-              element.content = `${element.content}: ${songDetails}`;
-            } else if (!element.content.includes(songDetails)) {
-              element.content = `${element.content}: ${songDetails}`;
-            }
-          }
-
-          return {
-            ...element,
-            selection: matchingExisting.selection,
-          };
-        }
-
-        return element;
-      });
-
-      // Batch state updates to prevent race conditions
-      setServiceElementLines(elementsWithSelections);
-
-      // Create element details object from parsed elements
       const updatedDetails = {};
-      elementsWithSelections.forEach((element) => {
-        const existingDetail = elementDetails[element.id];
-        updatedDetails[element.id] = {
-          reference: existingDetail?.reference || element.reference || "",
-          notes: existingDetail?.notes || element.notes || "",
-          selection: existingDetail?.selection || element.selection || null,
-        };
+      finalElements.forEach(({ id, reference, notes }) => {
+        updatedDetails[id] = { reference, notes };
       });
-
+      setServiceElementLines(parsedElements);
       setElementDetails(updatedDetails);
 
-      // Check if song count is being reduced
-      const existingSongCount = existingElements.filter(
-        (el) => el.type === "song_hymn" && el.selection?.title,
-      ).length;
-      const newSongCount = elementsWithSelections.filter(
-        (el) => el.type === "song_hymn",
-      ).length;
-
-      // Show warning if songs are being removed
-      if (existingSongCount > 0 && newSongCount < existingSongCount) {
-        const confirmRemove = await confirm({
-          title: "Reducing Song Count",
-          message: `Song count will decrease from ${existingSongCount} to ${newSongCount}.`,
-          details: [
-            "This may remove song selections already made by the worship team",
-          ],
-          variant: "warning",
-          confirmText: "Continue",
-          cancelText: "Cancel",
-        });
-
-        if (!confirmRemove) {
-          return; // Cancel if user doesn't confirm
-        }
-      }
-
-      // Prepare final elements with all details for saving
-      const finalElements = elementsWithSelections.map((element) => {
-        const details = updatedDetails[element.id] || {};
-        return {
-          id: element.id,
-          type: element.type,
-          content: element.content,
-          reference: details.reference || element.reference || "",
-          notes: details.notes || element.notes || "",
-          selection: details.selection || element.selection,
-          required: element.required,
-        };
-      });
-
-      // Save to database immediately
       await onSave({
         type: selectedType,
         content: orderOfWorship,
         elements: finalElements,
+        droppedLineIds,
       });
 
       // Return to main view only after successful save
@@ -742,47 +618,15 @@ Postlude`,
         cancelText: null,
       });
     }
-  }; // Add a function to handle element type changes
+  };
+
+  // A type change keeps the line's id, so its notes and pick stay with it
   const handleElementTypeChange = (elementIndex, newType) => {
-    const updatedElements = [...serviceElementLines];
-    const element = updatedElements[elementIndex];
-
-    // If the type is changing, we need to regenerate the ID
-    if (element.type !== newType) {
-      // Update the element type
-      element.type = newType;
-
-      // Create a new stable ID based on the date and content
-      const formattedDate = date.replace(/\//g, "");
-      const cleanContent = element.content.replace(/[^a-zA-Z0-9]/g, "");
-      const baseId = `${formattedDate}_${newType}_${cleanContent}`;
-      const taken = new Set(updatedElements.map((el) => el.id));
-      let newId = baseId;
-      for (let n = elementIndex; taken.has(newId); n++)
-        newId = `${baseId}_${n}`;
-
-      // We need to preserve any details that might exist for this element
-      const oldDetails = elementDetails[element.id] || {};
-
-      // Update element with new ID
-      const oldId = element.id;
-      element.id = newId;
-
-      // Update element details with the new ID
-      setElementDetails((prevDetails) => {
-        const newDetails = { ...prevDetails };
-        // Remove old id entry
-        delete newDetails[oldId];
-        // Add new id entry with preserved details
-        newDetails[newId] = oldDetails;
-        return newDetails;
-      });
-    } else {
-      // Just update the type if it's not changing (shouldn't happen but just in case)
-      element.type = newType;
-    }
-
-    setServiceElementLines(updatedElements);
+    setServiceElementLines((prev) =>
+      prev.map((element, i) =>
+        i === elementIndex ? { ...element, type: newType } : element,
+      ),
+    );
   };
 
   // Add a function to update element details
@@ -830,58 +674,17 @@ Postlude`,
         return;
       }
 
-      // Get existing elements and their song selections
-      const existingElements = serviceDetails?.[date]?.elements || [];
+      const elements = buildSaveElements(serviceElementLines, elementDetails);
 
-      // Use the serviceElementLines as they contain pastor-specified types
-      const elements = serviceElementLines.map((element) => {
-        // Get any additional details that have been entered
-        const details = elementDetails[element.id] || {};
-
-        return {
-          id: element.id,
-          type: element.type,
-          content: element.content,
-          reference: details.reference || element.reference || "",
-          notes: details.notes || element.notes || "",
-          selection: details.selection || element.selection,
-          required: element.required,
-        };
-      });
-
-      // Count existing songs with selections
-      const existingSongCount = existingElements.filter(
-        (el) => el.type === "song_hymn" && el.selection?.title,
-      ).length;
-
-      // Count new song slots in edited worship order
-      const newSongCount = elements.filter(
-        (el) => el.type === "song_hymn",
-      ).length;
-
-      // Show warning if songs are being removed
-      if (existingSongCount > 0 && newSongCount < existingSongCount) {
-        const confirmRemove = await confirm({
-          title: "Reducing Song Count",
-          message: `Song count will decrease from ${existingSongCount} to ${newSongCount}.`,
-          details: [
-            "This may remove song selections already made by the worship team",
-          ],
-          variant: "warning",
-          confirmText: "Continue",
-          cancelText: "Cancel",
-        });
-
-        if (!confirmRemove) {
-          return; // Cancel save if user doesn't confirm
-        }
-      }
+      const droppedLineIds = await confirmSongsComingOff(elements);
+      if (!droppedLineIds) return;
 
       // Call onSave with validated data
       await onSave({
         type: selectedType,
         content: orderOfWorship,
-        elements: elements,
+        elements,
+        droppedLineIds,
       });
     } catch (error) {
       console.error("Error in handleSave:", error);
