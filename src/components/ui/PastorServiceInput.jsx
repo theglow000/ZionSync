@@ -544,6 +544,17 @@ Postlude`,
   const openOrderEditor = () => {
     setCurrentStep("editor");
   }; // Add a function to handle saving the order of worship and returning to main view
+  // The stored line ids this editor loaded. The server refuses a save that
+  // shares no id with the stored order unless it names one here (a tab
+  // opened before the line-id conversion can't, and would wipe the picks).
+  const loadedLineIds = () => [
+    ...new Set(
+      [...(serviceDetails?.[date]?.elements || []), ...serviceElementLines]
+        .map((el) => el?.id)
+        .filter(Boolean),
+    ),
+  ];
+
   // Lists the worship team's picks that this save would take off the order
   // of worship (e.g. a renamed song line gets a new id) and asks the pastor.
   // Returns the line ids the pastor agreed to drop, or null to cancel.
@@ -602,6 +613,7 @@ Postlude`,
         content: orderOfWorship,
         elements: finalElements,
         droppedLineIds,
+        loadedLineIds: loadedLineIds(),
       });
 
       // Return to main view only after successful save
@@ -685,6 +697,7 @@ Postlude`,
         content: orderOfWorship,
         elements,
         droppedLineIds,
+        loadedLineIds: loadedLineIds(),
       });
     } catch (error) {
       console.error("Error in handleSave:", error);

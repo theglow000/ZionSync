@@ -71,6 +71,20 @@ describe("POST /api/service-details", () => {
     expect(typeof body.error).toBe("string");
   });
 
+  test("passes loadedLineIds through and answers a stale-tab refusal with 409 reload", async () => {
+    mockSaveOrder.mockResolvedValue({ status: "reload" });
+    const res = await post({
+      date: "1/4/26",
+      elements,
+      loadedLineIds: [LINE],
+    });
+    expect(res.status).toBe(409);
+    const body = await res.json();
+    expect(body.reload).toBe(true);
+    expect(body.error).toMatch(/reload/i);
+    expect(mockSaveOrder.mock.calls[0][2].loadedLineIds).toEqual([LINE]);
+  });
+
   test("a missing date answers 400 without saving", async () => {
     const res = await post({ elements });
     expect(res.status).toBe(400);

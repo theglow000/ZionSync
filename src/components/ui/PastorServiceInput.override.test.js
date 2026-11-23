@@ -241,8 +241,16 @@ describe("PastorServiceInput - saving on line ids", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Save Anyway" }));
 
     await waitFor(() => expect(onSave).toHaveBeenCalled());
-    const { elements, droppedLineIds } = onSave.mock.calls[0][0];
+    const { elements, droppedLineIds, loadedLineIds } = onSave.mock.calls[0][0];
     expect(droppedLineIds).toEqual(["ln_aaaaaaaaaaaa"]);
+    // Tells the server which stored lines it loaded (stale-tab guard)
+    expect(loadedLineIds).toEqual(
+      expect.arrayContaining([
+        "ln_aaaaaaaaaaaa",
+        "ln_bbbbbbbbbbbb",
+        "ln_cccccccccccc",
+      ]),
+    );
     expect(elements[0].id).not.toBe("ln_aaaaaaaaaaaa");
     expect(elements.slice(1).map((e) => e.id)).toEqual([
       "ln_bbbbbbbbbbbb",
@@ -260,7 +268,14 @@ describe("PastorServiceInput - saving on line ids", () => {
     );
 
     await waitFor(() => expect(onSave).toHaveBeenCalled());
-    const { elements } = onSave.mock.calls[0][0];
+    const { elements, loadedLineIds } = onSave.mock.calls[0][0];
+    expect(loadedLineIds).toEqual(
+      expect.arrayContaining([
+        "ln_aaaaaaaaaaaa",
+        "ln_bbbbbbbbbbbb",
+        "ln_cccccccccccc",
+      ]),
+    );
     expect(elements.map((e) => e.id)).toEqual([
       "ln_aaaaaaaaaaaa",
       "ln_bbbbbbbbbbbb",

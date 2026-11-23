@@ -43,6 +43,7 @@ import {
 import { API_ENDPOINTS } from "../../lib/constants";
 import { serviceDetailsUrl, pollWhileVisible } from "../../lib/servicePolling";
 import { fetchWithTimeout, apiPost, apiDelete } from "../../lib/api-utils";
+import { postOrderOfWorship } from "@/lib/orderSave";
 import "./table.css";
 import PastorServiceInput from "./PastorServiceInput"; // Add this import
 import {
@@ -1591,29 +1592,33 @@ const SignupSheet = ({
           }}
           onSave={async (serviceData) => {
             try {
-              const response = await fetchWithTimeout(
+              const result = await postOrderOfWorship(
+                fetchWithTimeout,
                 API_ENDPOINTS.SERVICE_DETAILS,
-                {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({
-                    date: editingDate,
-                    content: serviceData.content,
-                    type: serviceData.type,
-                    setting: serviceData.setting,
-                    elements: serviceData.elements,
-                  }),
-                },
+                editingDate,
+                serviceData,
               );
 
-              if (!response.ok)
-                throw new Error("Failed to save service details");
+              // The stored order changed since this editor loaded it
+              // (e.g. a tab opened before an update). Nothing was saved.
+              if (result.status === "reload") {
+                await confirm({
+                  title: "Page Out of Date",
+                  message:
+                    result.message ||
+                    "This order of worship changed since the page was loaded. Reload the page and make your change again.",
+                  variant: "warning",
+                  confirmText: "Reload",
+                  cancelText: null,
+                });
+                window.location.reload();
+                return;
+              }
 
               // Backstop: a song the pastor wasn't asked about came off
               // (e.g. a line changed between the check and the save).
-              const result = await response.json().catch(() => ({}));
               const confirmed = new Set(serviceData.droppedLineIds || []);
-              const surprise = (result?.unplaced || []).filter(
+              const surprise = result.unplaced.filter(
                 (p) => !confirmed.has(p.lineId),
               );
 

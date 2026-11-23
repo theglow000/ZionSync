@@ -178,7 +178,18 @@ export async function POST(request) {
       setting: body.setting,
       elements: body.elements,
       liturgical,
+      loadedLineIds: body.loadedLineIds,
     });
+
+    if (result.status === "reload")
+      return NextResponse.json(
+        {
+          error:
+            "This order of worship changed since the page was loaded. Reload the page and make your change again.",
+          reload: true,
+        },
+        { status: 409 },
+      );
 
     if (result.status === "invalid")
       return NextResponse.json(

@@ -296,6 +296,62 @@ describe("saveOrder", () => {
     expect(shineUse.uses).toEqual([]);
   });
 
+  describe("a tab loaded before the line-id conversion", () => {
+    // Its ids come from the old scheme, so none match the stored lines.
+    const staleOrder = [
+      {
+        id: "song_hymn-opening-hymn-0",
+        type: "song_hymn",
+        content: "Opening Hymn:",
+      },
+      { id: "liturgy-greeting-1", type: "liturgy", content: "Greeting" },
+      {
+        id: "song_hymn-sending-song-2",
+        type: "song_hymn",
+        content: "Sending Song:",
+      },
+    ];
+
+    test("is refused with reload when the date has picks, and nothing is written", async () => {
+      await save({ [LINE_A]: { songId: String(grace._id) } });
+      const before = await details();
+      const r = await order(staleOrder);
+      expect(r.status).toBe("reload");
+      expect(await details()).toEqual(before);
+      const ss = await db.collection("service_songs").findOne({ date: DATE });
+      expect(Object.keys(ss.picks)).toEqual([LINE_A]);
+      expect(ss.unplaced || []).toEqual([]);
+    });
+
+    test("saves normally when the date has no picks", async () => {
+      const r = await order(staleOrder);
+      expect(r).toEqual({ status: "saved", unplaced: [] });
+    });
+  });
+
+  test("a current client replacing every line still saves: it says which lines it loaded", async () => {
+    await save({ [LINE_A]: { songId: String(grace._id) } });
+    const r = await order(
+      [
+        { id: LINE_NEW, type: "song_hymn", content: "Prelude:" },
+        { id: "ln_hhhhhhhhhhhh", type: "liturgy", content: "Blessing" },
+      ],
+      { loadedLineIds: [LINE_A, "ln_gggggggggggg", LINE_B] },
+    );
+    expect(r.status).toBe("saved");
+    expect(r.unplaced.map((p) => p.lineId)).toEqual([LINE_A]);
+  });
+
+  test("a current client keeping any stored line saves without saying what it loaded", async () => {
+    await save({ [LINE_A]: { songId: String(grace._id) } });
+    const r = await order([
+      { id: "ln_gggggggggggg", type: "liturgy", content: "Greeting" },
+      { id: LINE_NEW, type: "song_hymn", content: "Prelude:" },
+    ]);
+    expect(r.status).toBe("saved");
+    expect(r.unplaced.map((p) => p.lineId)).toEqual([LINE_A]);
+  });
+
   test("two elements sharing an id are refused and nothing is written", async () => {
     const r = await order([
       { id: LINE_A, type: "song_hymn", content: "Opening Hymn:" },

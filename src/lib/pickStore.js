@@ -136,9 +136,17 @@ export async function savePicks(client, db, { date, picks, updatedBy }) {
 }
 
 /** The reasons an order of worship cannot be saved, or [] if it can. */
-function orderErrors({ date, elements }) {
+function orderErrors({ date, elements, loadedLineIds }) {
   if (typeof date !== "string" || !date) return ["Date is required"];
   if (!Array.isArray(elements)) return ["Elements must be a list"];
+  if (
+    loadedLineIds !== undefined &&
+    !(
+      Array.isArray(loadedLineIds) &&
+      loadedLineIds.every((id) => typeof id === "string")
+    )
+  )
+    return ["loadedLineIds must be a list of line ids"];
   const errors = [];
   const seen = new Set();
   elements.forEach((el, i) => {
@@ -159,16 +167,25 @@ function orderErrors({ date, elements }) {
  * ignored. A pick whose line is gone moves to `service_songs.unplaced`
  * (kept, never shown) and is returned so the pastor can be told.
  *
- * @param {{ date, type, content, setting, elements, liturgical? }} input
+ * Stale-tab guard: when the date has picks, a save that shares no line id
+ * with the stored order AND does not list (in `loadedLineIds`) any stored id
+ * as one it loaded is refused with "reload" and nothing is written. A tab
+ * opened before the line-id conversion holds only old ids and never sends
+ * `loadedLineIds`, so its save would otherwise move every pick off the date.
+ * A current client keeps the stored id of every line it doesn't retype, and
+ * sends the ids it loaded, so even a full rewrite passes.
+ *
+ * @param {{ date, type, content, setting, elements, liturgical?,
+ *   loadedLineIds? }} input
  * @returns {{ status: "saved", unplaced: Array<{ lineId, label, title }> }
- *   | { status: "invalid", errors: string[] }}
+ *   | { status: "invalid", errors: string[] } | { status: "reload" }}
  */
 export async function saveOrder(
   client,
   db,
-  { date, type, content, setting, elements, liturgical },
+  { date, type, content, setting, elements, liturgical, loadedLineIds },
 ) {
-  const errors = orderErrors({ date, elements });
+  const errors = orderErrors({ date, elements, loadedLineIds });
   if (errors.length) return { status: "invalid", errors };
 
   const incoming = elements.map((el) => ({ ...el, selection: null }));
@@ -183,6 +200,15 @@ export async function saveOrder(
       .findOne({ date }, { session, projection: { elements: 1 } });
 
     const allPicks = songsDoc?.picks || {};
+    const storedIds = new Set(
+      (previous?.elements || []).map((el) => el?.id).filter(Boolean),
+    );
+    const knowsStored =
+      incoming.some((el) => storedIds.has(el.id)) ||
+      (loadedLineIds || []).some((id) => storedIds.has(id));
+    if (Object.keys(allPicks).length && storedIds.size && !knowsStored)
+      return { reload: true };
+
     const live = new Set(songLineIds(incoming));
     const kept = {};
     const moved = [];
@@ -231,6 +257,8 @@ export async function saveOrder(
       })),
     };
   });
+
+  if (result.reload) return { status: "reload" };
 
   // A removed line's song is no longer that date's use. History is advisory
   // and runs after the commit; a failure never fails the save.
