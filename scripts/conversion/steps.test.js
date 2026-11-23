@@ -263,6 +263,14 @@ beforeEach(async () => {
 });
 
 const GRACE_ITEM = "pick|8/3/25|song_0";
+// "Blessed Assurance" (Blue #699) only resembles the book's printed title,
+// so it is a keeper item proposing that song, never applied silently.
+const BLUE_ITEM = "pick|1/19/25|song_0";
+const BLUE = { choice: "song", hymnal: "blue", number: "699" };
+const DECIDED = {
+  [GRACE_ITEM]: { choice: "song", hymnal: "green", number: "448" },
+  [BLUE_ITEM]: BLUE,
+};
 const run = (decisions = {}) =>
   runConversion(db, { client: mongo.client, hymnals: HYMNALS, decisions });
 
@@ -271,9 +279,7 @@ const songByNumber = (hymnal, number) =>
 
 describe("runConversion", () => {
   it("splits My Hope #596/#597 into two tune-suffixed songs counted 1 and 2", async () => {
-    await run({
-      [GRACE_ITEM]: { choice: "song", hymnal: "green", number: "448" },
-    });
+    await run(DECIDED);
     const a = await songByNumber("cranberry", "596");
     const b = await songByNumber("cranberry", "597");
     expect(a._id).toEqual(ids.hope596);
@@ -287,9 +293,7 @@ describe("runConversion", () => {
   });
 
   it("puts Blessed Assurance's spellings and numbers in one history doc per hymnal song", async () => {
-    const result = await run({
-      [GRACE_ITEM]: { choice: "song", hymnal: "green", number: "448" },
-    });
+    const result = await run(DECIDED);
     const cran = await songByNumber("cranberry", "638");
     const blue = await songByNumber("blue", "699");
     expect(cran._id).toEqual(ids.blessed);
@@ -327,18 +331,15 @@ describe("runConversion", () => {
     expect(items[0].id).toBe(GRACE_ITEM);
     expect(items[0].options).toEqual(expect.arrayContaining(["song"]));
     expect(items[0].proposal.candidates).toHaveLength(2);
-    expect(undecidedItems(result.keeperList, {})).toHaveLength(1);
-    expect(
-      undecidedItems(result.keeperList, {
-        [GRACE_ITEM]: { choice: "song", hymnal: "green", number: "448" },
-      }),
-    ).toHaveLength(0);
+    expect(undecidedItems(result.keeperList, {})).toHaveLength(2);
+    const blue = result.keeperList.find((i) => i.id === BLUE_ITEM);
+    expect(blue.proposal.reason).toBe("only a similar title");
+    expect(blue.proposal.song).toMatchObject({ hymnal: "blue", number: "699" });
+    expect(undecidedItems(result.keeperList, DECIDED)).toHaveLength(0);
   });
 
   it("gives two lines that shared a legacy id two ids, each keeping its own pick", async () => {
-    await run({
-      [GRACE_ITEM]: { choice: "song", hymnal: "green", number: "448" },
-    });
+    await run(DECIDED);
     const sd = await db
       .collection("serviceDetails")
       .findOne({ date: SHARED_ID_DATE });
@@ -366,9 +367,7 @@ describe("runConversion", () => {
   });
 
   it("verify passes on converted data and fails when a pick loses its songId", async () => {
-    const result = await run({
-      [GRACE_ITEM]: { choice: "song", hymnal: "green", number: "448" },
-    });
+    const result = await run(DECIDED);
     expect(result.failures).toEqual([]);
     expect(await verifyConversion(db, result.baseline)).toEqual([]);
     const ss = await db.collection("service_songs").findOne({ date: "2/2/25" });
@@ -421,10 +420,213 @@ describe("runConversion", () => {
   });
 
   it("copies a pick's link onto a song that has none", async () => {
-    await run({
-      [GRACE_ITEM]: { choice: "song", hymnal: "green", number: "448" },
-    });
+    await run(DECIDED);
     const s = await db.collection("songs").findOne({ _id: ids.shine });
     expect(s.songSelectLink).toBe("https://songselect.example/shine");
+  });
+
+  it("lists a pick linked to a differently titled song", async () => {
+    const result = await run(DECIDED);
+    expect(result.resolvedTitles).toEqual(
+      expect.arrayContaining([
+        {
+          where: "1/19/25 song_0",
+          from: "Blessed Assurance",
+          to: "Blessed Assurance, Jesus Is Mine!",
+        },
+      ]),
+    );
+  });
+
+  it("reads song_1..song_3 by order when they match the shown lines", async () => {
+    const picks = [shine(), hymn("Amazing Grace", "cranberry", "779")];
+    await db
+      .collection("serviceDetails")
+      .insertOne(orderOfWorship("3/8/26", picks));
+    await db.collection("service_songs").insertOne({
+      date: "3/8/26",
+      selections: { song_1: picks[0], song_2: picks[1] },
+      liturgical: {},
+      updatedBy: "tester",
+    });
+    const result = await run(DECIDED);
+    expect(result.failures).toEqual([]);
+    expect(result.counts.servicesReadByOrder).toBe(1);
+    const ss = await db.collection("service_songs").findOne({ date: "3/8/26" });
+    expect(ss.unplaced).toEqual([]);
+    const sd = await db
+      .collection("serviceDetails")
+      .findOne({ date: "3/8/26" });
+    const lines = sd.elements.filter((e) => e.type === "song_hymn");
+    expect(ss.picks[lines[0].id].songId).toBe(String(ids.shine));
+    expect(ss.picks[lines[1].id].songId).toBe(String(ids.grace));
+  });
+});
+
+// One test per decision kind: what the keeper decides is what happens.
+describe("keeper decisions", () => {
+  const addService = async (date, picks) => {
+    await db
+      .collection("serviceDetails")
+      .insertOne(orderOfWorship(date, picks));
+    await db.collection("service_songs").insertOne({
+      date,
+      selections: selections(picks),
+      liturgical: {},
+      updatedBy: "tester",
+    });
+  };
+  const contemporary = (title, notes = "") => ({
+    ...shine(notes),
+    title,
+    author: "Matt Redman",
+    sheetMusic: "",
+  });
+
+  it("merge: one song left, both songs' notes and history kept", async () => {
+    const a = new ObjectId();
+    const b = new ObjectId();
+    const seedPair = async () => {
+      await db.collection("songs").insertMany([
+        song(a, {
+          title: "10,000 Reasons",
+          type: "contemporary",
+          author: "Matt Redman",
+          notes: "start soft",
+        }),
+        song(b, {
+          title: "10,000 reasons",
+          type: "contemporary",
+          author: "Matt Redman",
+          notes: "key of G",
+        }),
+      ]);
+      await addService("2/1/26", [contemporary("10,000 Reasons", "pick note")]);
+      await addService("2/8/26", [contemporary("10,000 reasons")]);
+      const use = (d) => [{ dateUsed: day(d), service: "", addedBy: "" }];
+      await db.collection("song_usage").insertMany([
+        { title: "10,000 Reasons", type: "contemporary", uses: use("2/1/26") },
+        { title: "10,000 reasons", type: "contemporary", uses: use("2/8/26") },
+      ]);
+    };
+    await seedPair();
+    const id = `merge|${[String(a), String(b)].sort().join(",")}`;
+    const first = await run(DECIDED);
+    expect(first.keeperList.find((i) => i.id === id)).toBeTruthy();
+
+    await db.dropDatabase();
+    await seed(db);
+    await seedPair();
+    const result = await run({ ...DECIDED, [id]: { choice: "merge" } });
+    expect(result.failures).toEqual([]);
+    const left = await db
+      .collection("songs")
+      .find({ _id: { $in: [a, b] } })
+      .toArray();
+    expect(left).toHaveLength(1);
+    expect(left[0].notes).toContain("start soft");
+    expect(left[0].notes).toContain("key of G");
+    expect(left[0].usageCount).toBe(2);
+    const usage = await db
+      .collection("song_usage")
+      .findOne({ songId: left[0]._id });
+    expect(usage.uses.map((u) => u.dateUsed)).toEqual([
+      day("2/1/26"),
+      day("2/8/26"),
+    ]);
+    const ss = await db.collection("service_songs").findOne({ date: "2/1/26" });
+    expect(Object.values(ss.picks)[0]).toMatchObject({
+      songId: String(left[0]._id),
+      notes: "pick note",
+    });
+  });
+
+  it("tune-suffix: the keeper's titles are used when a tune is missing", async () => {
+    const rows = [
+      ...HYMNALS,
+      { number: "10", title: "Test Hymn Alpha", tune: "", book: "green" },
+      { number: "11", title: "Test Hymn Alpha", tune: "", book: "green" },
+    ];
+    const titles = {
+      10: "Test Hymn Alpha (First)",
+      11: "Test Hymn Alpha (Second)",
+    };
+    const result = await runConversion(db, {
+      client: mongo.client,
+      hymnals: rows,
+      decisions: {
+        ...DECIDED,
+        "tune|green|testhymnalpha": { choice: "titles", titles },
+      },
+    });
+    expect(result.failures).toEqual([]);
+    expect((await songByNumber("green", "10")).title).toBe(titles[10]);
+    expect((await songByNumber("green", "11")).title).toBe(titles[11]);
+  });
+
+  it("create: a pick with no candidate becomes a new song", async () => {
+    await addService("3/1/26", [contemporary("A Brand New Test Song")]);
+    const id = "pick|3/1/26|song_0";
+    const result = await run({ ...DECIDED, [id]: { choice: "create" } });
+    expect(result.keeperList.find((i) => i.id === id).proposal.reason).toBe(
+      "no candidate song",
+    );
+    expect(result.failures).toEqual([]);
+    const created = await db
+      .collection("songs")
+      .findOne({ title: "A Brand New Test Song" });
+    expect(created.identity).toEqual(["c|t|abrandnewtestsong"]);
+    const ss = await db.collection("service_songs").findOne({ date: "3/1/26" });
+    expect(Object.values(ss.picks)[0].songId).toBe(String(created._id));
+  });
+
+  it("link: a differing pick link replaces the song's only when decided", async () => {
+    await db
+      .collection("songs")
+      .updateOne(
+        { _id: ids.shine },
+        { $set: { songSelectLink: "https://songselect.example/old" } },
+      );
+    const id = `link|${ids.shine}|songSelectLink`;
+    const undecided = await run(DECIDED);
+    expect(undecided.keeperList.find((i) => i.id === id)).toBeTruthy();
+    expect(
+      (await db.collection("songs").findOne({ _id: ids.shine })).songSelectLink,
+    ).toBe("https://songselect.example/old");
+
+    await db.dropDatabase();
+    await seed(db);
+    await db
+      .collection("songs")
+      .updateOne(
+        { _id: ids.shine },
+        { $set: { songSelectLink: "https://songselect.example/old" } },
+      );
+    await run({
+      ...DECIDED,
+      [id]: { choice: "link", link: "https://songselect.example/shine" },
+    });
+    expect(
+      (await db.collection("songs").findOne({ _id: ids.shine })).songSelectLink,
+    ).toBe("https://songselect.example/shine");
+  });
+
+  it("hymn-not-in-books: the keeper's hymnal is recorded", async () => {
+    const _id = new ObjectId();
+    await db
+      .collection("songs")
+      .insertOne(
+        song(_id, { title: "Test Old Hymn", type: "hymn", hymnal: "" }),
+      );
+    const result = await run({
+      ...DECIDED,
+      [`hymn|${_id}`]: { choice: "hymnal", hymnal: "hymns of glory" },
+    });
+    expect(result.keeperList.find((i) => i.id === `hymn|${_id}`).kind).toBe(
+      "hymn-not-in-books",
+    );
+    const s = await db.collection("songs").findOne({ _id });
+    expect(s.hymnal).toBe("Hymns of Glory");
+    expect(s.identity).toEqual(["h|hymnsofglory|t|testoldhymn"]);
   });
 });

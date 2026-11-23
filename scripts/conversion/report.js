@@ -62,6 +62,14 @@ export function renderReport(result, { backupDir, decisionsPath, undecided }) {
   out.push("");
 
   out.push(
+    `## Picks and history linked to a song with a different title (${result.resolvedTitles.length})`,
+    "",
+  );
+  for (const c of result.resolvedTitles)
+    out.push(line(`${c.where}: ${c.from} → ${c.to}`));
+  out.push("");
+
+  out.push(
     `## Lines whose shown song changes (${result.lineChanges.length})`,
     "",
   );

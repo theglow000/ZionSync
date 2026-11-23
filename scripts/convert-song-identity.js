@@ -2,20 +2,23 @@
 //
 //   Dry run (default; reads live, writes only files outside the repo):
 //     node --env-file=.env.local node_modules/.bin/jiti scripts/convert-song-identity.js
-//   Apply (refuses while any keeper-list item lacks a decision):
+//   Apply:
 //     ... scripts/convert-song-identity.js --apply
 //
-// Both back up songs, service_songs, serviceDetails and song_usage to
-// ~/zionsync-backups/song-identity-<time>/ (canonical EJSON, round-trip
-// checked), then run runConversion on an in-memory copy and write report.md
-// there. --apply then runs the same steps against live and verifies live.
+// Both back up songs, service_songs, serviceDetails and song_usage (and their
+// indexes) to ~/zionsync-backups/song-identity-<time>/ (canonical EJSON,
+// round-trip checked on disk), run runConversion on an in-memory copy with
+// live's indexes, and write report.md there. --apply refuses unless that dry
+// run is clean (every keeper item decided, no failures, nothing pending) and
+// live is unchanged since the backup; then it runs the same steps on live
+// and verifies live. If anything fails it prints the restore command.
 // Decisions: ~/zionsync-backups/song-identity-decisions.json (or --decisions <path>).
 /* global __filename */ // jiti runs this file as CommonJS
 import fs from "fs";
 import os from "os";
 import path from "path";
 import createJITI from "jiti";
-import { MongoClient, BSON } from "mongodb";
+import { MongoClient } from "mongodb";
 
 // The conversion code imports "@/lib/...", which the jiti CLI cannot resolve.
 const load = createJITI(__filename, {
@@ -23,9 +26,14 @@ const load = createJITI(__filename, {
 });
 const { runConversion, undecidedItems } = load("./conversion/steps.js");
 const { renderReport } = load("./conversion/report.js");
+const { snapshot, writeBackup, fingerprint, loadInto } = load(
+  "./conversion/backup.js",
+);
+const { problems, driftReasons, restoreCommand } = load(
+  "./conversion/gates.js",
+);
 const { startMemoryMongo } = load("../src/tests/helpers/memoryMongo.js");
 
-const COLLECTIONS = ["songs", "service_songs", "serviceDetails", "song_usage"];
 const APPLY = process.argv.includes("--apply");
 const argAt = process.argv.indexOf("--decisions");
 const DECISIONS =
@@ -36,7 +44,6 @@ const DECISIONS =
         "zionsync-backups",
         "song-identity-decisions.json",
       );
-const ejson = (x) => BSON.EJSON.stringify(x, { relaxed: false }, 1);
 
 export function loadHymnals() {
   return ["ELW2006", "LBoW1978", "WOV"].flatMap((code) =>
@@ -53,32 +60,10 @@ export function loadDecisions(file) {
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
 }
 
-async function backup(db) {
-  const dir = path.join(
-    os.homedir(),
-    "zionsync-backups",
-    `song-identity-${new Date().toISOString().replace(/[:.]/g, "-")}`,
-  );
-  fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
-  const data = {};
-  for (const name of COLLECTIONS) {
-    const docs = await db.collection(name).find({}).toArray();
-    const text = ejson(docs);
-    const back = BSON.EJSON.parse(text, { relaxed: false });
-    if (ejson(back) !== text) throw new Error(`round-trip mismatch: ${name}`);
-    fs.writeFileSync(path.join(dir, `${name}.json`), text, { mode: 0o600 });
-    data[name] = back;
-    console.log(`backed up ${name}: ${docs.length}`);
-  }
-  return { dir, data };
-}
-
-async function dryRun(data, hymnals, decisions) {
+async function dryRun(snap, hymnals, decisions) {
   const mem = await startMemoryMongo();
   try {
-    for (const name of COLLECTIONS)
-      if (data[name].length)
-        await mem.db.collection(name).insertMany(data[name]);
+    await loadInto(mem.db, snap); // documents and live's indexes
     return await runConversion(mem.db, {
       client: mem.client,
       hymnals,
@@ -96,8 +81,19 @@ async function main() {
   try {
     await client.connect();
     const db = client.db("church");
-    const { dir, data } = await backup(db);
-    const result = await dryRun(data, hymnals, decisions);
+    const snap = await snapshot(db);
+    const dir = writeBackup(
+      path.join(
+        os.homedir(),
+        "zionsync-backups",
+        `song-identity-${new Date().toISOString().replace(/[:.]/g, "-")}`,
+      ),
+      snap,
+    );
+    for (const [n, f] of Object.entries(fingerprint(snap)))
+      console.log(`backed up ${n}: ${f.count}`);
+
+    const result = await dryRun(snap, hymnals, decisions);
     const undecided = undecidedItems(result.keeperList, decisions);
     const report = renderReport(result, {
       backupDir: dir,
@@ -106,29 +102,38 @@ async function main() {
     });
     fs.writeFileSync(path.join(dir, "report.md"), report, { mode: 0o600 });
     console.log(JSON.stringify(result.counts, null, 1));
-    console.log(
-      `keeper list: ${result.keeperList.length} (${undecided.length} undecided); ` +
-        `verify failures: ${result.failures.length}`,
-    );
     console.log(`report: ${path.join(dir, "report.md")}`);
+    const dryProblems = problems(result, decisions);
+    console.log(
+      dryProblems.length ? `not ready: ${dryProblems.join("; ")}` : "ready",
+    );
     if (!APPLY) return;
 
-    if (undecided.length || result.failures.length) {
-      console.error(
-        `REFUSED: ${undecided.length} keeper items lack a decision, ` +
-          `${result.failures.length} dry-run verify failures. Nothing written.`,
-      );
+    const now = fingerprint(await snapshot(db));
+    const refuse = [...dryProblems, ...driftReasons(fingerprint(snap), now)];
+    if (refuse.length) {
+      console.error(`REFUSED (nothing written): ${refuse.join("; ")}`);
       process.exitCode = 1;
       return;
     }
     console.log("applying to live...");
-    const live = await runConversion(db, { client, hymnals, decisions });
+    let live;
+    try {
+      live = await runConversion(db, { client, hymnals, decisions });
+    } catch (e) {
+      console.error(`LIVE RUN STOPPED: ${e.message}`);
+      console.error(`restore with: ${restoreCommand(dir)}`);
+      process.exitCode = 1;
+      return;
+    }
     console.log(JSON.stringify(live.counts, null, 1));
-    if (live.failures.length) {
-      console.error(
-        `LIVE VERIFY FAILED (${live.failures.length}); restore from ${dir}:`,
+    const liveProblems = problems(live, decisions);
+    if (liveProblems.length) {
+      console.error(`LIVE VERIFY FAILED: ${liveProblems.join("; ")}`);
+      [...live.failures, ...live.pendingFailures].forEach((f) =>
+        console.error(`- ${f}`),
       );
-      live.failures.forEach((f) => console.error(`- ${f}`));
+      console.error(`restore with: ${restoreCommand(dir)}`);
       process.exitCode = 1;
     } else console.log("live verify: pass");
   } finally {

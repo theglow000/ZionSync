@@ -28,6 +28,7 @@ import {
 import { usageDateKey, refreshSongStats } from "@/lib/songUsageSync";
 import { mergeSongs } from "@/lib/songStore";
 import { ensureIndexes } from "@/lib/dbIndexes";
+import { withTransaction } from "@/lib/dbTransaction";
 
 const BOOK = Object.fromEntries(MAIN_HYMNALS.map((h) => [h.id, h.book]));
 
@@ -148,6 +149,7 @@ function makeContext(db, { client, hymnals, decisions }) {
     titleChanges: [],
     lineChanges: [],
     duplicateUses: [],
+    resolvedTitles: [],
     failures: [],
     invalidDecisions: [],
     counts: {},
@@ -252,17 +254,35 @@ function stepLines(ctx, details, services) {
           .map((el, i) => ({ el, old: sd.legacyElements[i] }))
           .filter(({ el }) => el.type === SELECTABLE_SONG_TYPE)
       : [];
-    const recs = legacyEntries(ss).map(([key, sel, n]) => {
-      const line = lines[n];
-      const rec = { date: ss.date, key, sel, lineId: line?.el.id || null };
+    const entries = legacyEntries(ss);
+    // A record keyed song_1..song_3 (an early blank slot dropped) whose
+    // titles match the lines' shown songs in order is read by order.
+    const byOrder =
+      entries.some(([, , n], i) => n !== i) &&
+      entries.length <= lines.length &&
+      entries.every(
+        ([, sel], i) =>
+          titleKey(sel.title) === titleKey(lines[i].old?.selection?.title),
+      );
+    if (byOrder) ctx.count("servicesReadByOrder");
+    const recs = entries.map(([key, sel, n], i) => {
+      const index = byOrder ? i : n;
+      const line = lines[index];
+      const rec = {
+        date: ss.date,
+        key,
+        sel,
+        index,
+        lineId: line?.el.id || null,
+      };
       if (!sd) rec.reason = "no order of worship";
       else if (!line)
-        rec.reason = `no song line ${n + 1} in the order of worship`;
+        rec.reason = `no song line ${index + 1} in the order of worship`;
       ctx.count(line ? "picksPlaced" : "picksUnplaced");
       return rec;
     });
     lines.forEach(({ old }, i) => {
-      const rec = recs.find((r) => Number(r.key.slice(5)) === i);
+      const rec = recs.find((r) => r.index === i);
       const before = titleKey(old?.selection?.title);
       const after = titleKey(rec?.sel.title);
       if (before !== after)
@@ -638,6 +658,11 @@ async function stepClashes(ctx) {
 
 // --------------------------------------------- step 5: songIds everywhere
 
+/**
+ * A record's song. Applied only on an exact title key (or a song's former
+ * key), narrowed by hymnal/number, when no similar-titled song is left
+ * beside it. A similar title alone is a keeper item proposing that song.
+ */
 function resolveRecord(ctx, rec) {
   const type = rec.type;
   const key = titleKey(rec.title);
@@ -648,14 +673,18 @@ function resolveRecord(ctx, rec) {
   const similar = ofType.filter(
     (s) => !exact.includes(s) && sameTitle(rec.title, s.title),
   );
-  let cands = type === "hymn" || !exact.length ? [...exact, ...similar] : exact;
-  if (hymnal) cands = cands.filter((s) => s.hymnal === hymnal);
-  if (number && cands.length > 1) {
-    const n = cands.filter((s) => s.number === number);
-    if (n.length) cands = n;
-  }
-  if (cands.length === 1) {
-    const s = cands[0];
+  const narrow = (list) => {
+    let out = hymnal ? list.filter((s) => s.hymnal === hymnal) : list;
+    if (number && out.length > 1) {
+      const n = out.filter((s) => s.number === number);
+      if (n.length) out = n;
+    }
+    return out;
+  };
+  const exactN = narrow(exact);
+  const allN = narrow([...exact, ...similar]);
+  if (exactN.length === 1 && allN.length === 1) {
+    const s = exactN[0];
     if (number && s.number && s.number !== number) {
       const byNumber = ofType.filter(
         (x) => x.hymnal === s.hymnal && x.number === number,
@@ -667,14 +696,11 @@ function resolveRecord(ctx, rec) {
     }
     return { song: s };
   }
-  if (!cands.length && hymnal && number) {
-    const s = ofType.find((x) => x.hymnal === hymnal && x.number === number);
-    if (s && sameTitle(rec.title, s.title, [...keysOf(ctx, s)]))
-      return { song: s };
-  }
+  if (!exactN.length && allN.length)
+    return { reason: "only a similar title", cands: allN };
   return {
-    reason: cands.length ? "several candidate songs" : "no candidate song",
-    cands,
+    reason: allN.length ? "several candidate songs" : "no candidate song",
+    cands: allN,
   };
 }
 
@@ -720,6 +746,7 @@ async function settle(ctx, id, kind, label, rec) {
     summary: `${label}: "${rec.title}" (${rec.type}${rec.hymnal ? `, ${hymnalLabel(normalizeHymnal(rec.hymnal))}` : ""}${rec.number ? ` #${rec.number}` : ""}) — ${r.reason}`,
     proposal: {
       reason: r.reason,
+      ...(r.cands.length === 1 && { song: songFacts(ctx, r.cands[0]) }),
       candidates: r.cands.map((s) => songFacts(ctx, s)),
     },
     options: ["song", "create"],
@@ -732,6 +759,12 @@ async function settle(ctx, id, kind, label, rec) {
       : resolveSongRef(ctx, d, rec.type);
   if (!song) ctx.failures.push(`${id}: the decision names no song`);
   return song;
+}
+
+// Every pick/history record whose song now has a different title is listed.
+function noteTitle(ctx, where, from, song) {
+  if (song && titleKey(from) !== titleKey(song.title))
+    ctx.resolvedTitles.push({ where, from, to: song.title });
 }
 
 async function stepSongIds(ctx) {
@@ -749,6 +782,7 @@ async function stepSongIds(ctx) {
       if (song) {
         rec.songId = hex(song._id);
         ctx.count("picksMatched");
+        noteTitle(ctx, `${rec.date} ${rec.key}`, rec.sel.title, song);
       } else {
         ctx.pending.picks.add(`${rec.date}|${titleKey(rec.sel.title)}`);
       }
@@ -828,6 +862,8 @@ async function stepSongIds(ctx) {
       continue;
     }
     converted.push(doc._id);
+    for (const t of new Set(targets))
+      noteTitle(ctx, `history record ${hex(doc._id)}`, doc.title, byId.get(t));
     uses.forEach((use, i) => {
       const t = targets[i];
       if (!bySong.has(t)) bySong.set(t, { _id: reuseId(doc._id), uses: [] });
@@ -863,8 +899,12 @@ async function stepSongIds(ctx) {
       uses: kept,
     });
   }
-  if (converted.length) await usage.deleteMany({ _id: { $in: converted } });
-  if (newDocs.length) await usage.insertMany(newDocs);
+  // one transaction: a failure can never leave history deleted but not rebuilt
+  await withTransaction(ctx.client, async (session) => {
+    if (converted.length)
+      await usage.deleteMany({ _id: { $in: converted } }, { session });
+    if (newDocs.length) await usage.insertMany(newDocs, { session });
+  });
   ctx.count("usageDocsBefore", docs.length);
   ctx.count("usageDocsAfter", newDocs.length + ctx.pending.usage.size);
   ctx.count("duplicateUsesDropped", ctx.duplicateUses.length);
@@ -1128,13 +1168,33 @@ export async function verifyConversion(
 
 // ------------------------------------------------------------- the runner
 
+/**
+ * Why this data looks (partly) converted already, or null. Any trace of a
+ * run counts, so a run that stopped midway is never run over again.
+ */
+export async function convertedBefore(db) {
+  const checks = [
+    ["service_songs", { picks: { $exists: true } }, "a service has picks"],
+    [
+      "songs",
+      { $or: [{ source: { $exists: true } }, { identity: { $exists: true } }] },
+      "a song has a hymnal source or identity",
+    ],
+    [
+      "song_usage",
+      { songId: { $exists: true } },
+      "a history record has a songId",
+    ],
+  ];
+  for (const [name, filter, why] of checks)
+    if (await db.collection(name).findOne(filter)) return why;
+  return null;
+}
+
 export async function runConversion(db, options = {}) {
   const ctx = makeContext(db, options);
-  const already = await db
-    .collection("service_songs")
-    .findOne({ picks: { $exists: true } });
-  if (already)
-    throw new Error("service_songs already has picks: converted before");
+  const before = await convertedBefore(db);
+  if (before) throw new Error(`converted before: ${before}`);
 
   const original = await db.collection("songs").find({}).toArray();
   const cleanupExamples = original
@@ -1180,6 +1240,7 @@ export async function runConversion(db, options = {}) {
     lineChanges: ctx.lineChanges,
     cleanupExamples,
     duplicateUses: ctx.duplicateUses,
+    resolvedTitles: ctx.resolvedTitles,
     invalidDecisions: ctx.invalidDecisions,
     failures,
     pendingFailures: skipped,
