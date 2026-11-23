@@ -158,7 +158,13 @@ const ServiceSongSelector = ({
   Logger.setContext("ServiceSongSelector");
 
   const { confirm, ConfirmDialog } = useConfirm();
-  const { songs: catalog, addSong, replaceSong } = useSongCatalog();
+  const {
+    songs: catalog,
+    error: catalogError,
+    retry: retryCatalog,
+    addSong,
+    replaceSong,
+  } = useSongCatalog();
   // This card's unsaved picks. Only loaded on open/date change and after a
   // save, so a background refresh never replaces someone's edits.
   const [cardPicks, setCardPicks] = useState({});
@@ -747,6 +753,21 @@ const ServiceSongSelector = ({
                 </div>
               ) : (
                 <>
+                  {catalogError && (
+                    <div
+                      role="alert"
+                      className="flex items-center gap-2 rounded border border-red-200 bg-red-50 p-2 text-sm text-red-800"
+                    >
+                      <span>The song list didn&apos;t load —</span>
+                      <button
+                        type="button"
+                        onClick={retryCatalog}
+                        className="font-medium underline"
+                      >
+                        Retry
+                      </button>
+                    </div>
+                  )}
                   {songLines.map((line) => {
                     const pick = cardPicks[line.id];
                     const catalogSong =

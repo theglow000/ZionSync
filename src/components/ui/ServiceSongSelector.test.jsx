@@ -262,3 +262,22 @@ describe("ServiceSongSelector on picks", () => {
     expect(await screen.findByText("Pentecost 21")).toBeInTheDocument();
   });
 });
+
+describe("song list load failure", () => {
+  test("says the song list didn't load and Retry loads it", async () => {
+    let calls = 0;
+    global.fetch = jest.fn(async (url) => {
+      if (url !== "/api/songs/catalog") throw new Error(`unexpected ${url}`);
+      calls += 1;
+      return calls === 1 ? ok({}, 503) : ok({ songs: catalog });
+    });
+    renderCard();
+    const retry = await screen.findByRole("button", { name: "Retry" });
+    expect(screen.getByText(/The song list didn.t load/)).toBeInTheDocument();
+    fireEvent.click(retry);
+    await waitFor(() =>
+      expect(screen.queryByText(/The song list didn.t load/)).toBeNull(),
+    );
+    expect(calls).toBe(2);
+  });
+});

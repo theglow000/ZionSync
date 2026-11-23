@@ -45,3 +45,26 @@ it("removeSong reaches every hook instance", async () => {
   expect(a.result.current.songs).toHaveLength(0);
   expect(b.result.current.songs).toHaveLength(0);
 });
+
+it("a failed load is shared, and retry from any instance reloads every instance", async () => {
+  global.fetch = jest
+    .fn()
+    .mockResolvedValueOnce({ ok: false, status: 503, json: async () => ({}) })
+    .mockResolvedValue({
+      ok: true,
+      json: async () => ({ songs: [{ _id: "1", title: "A" }] }),
+    });
+  const a = renderHook(() => useSongCatalog());
+  const b = renderHook(() => useSongCatalog());
+  await waitFor(() => expect(a.result.current.error).toBeTruthy());
+  await waitFor(() => expect(b.result.current.error).toBeTruthy());
+  expect(global.fetch).toHaveBeenCalledTimes(1);
+
+  await act(async () => {
+    await a.result.current.retry();
+  });
+  expect(a.result.current.error).toBeNull();
+  expect(b.result.current.error).toBeNull();
+  expect(b.result.current.songs).toHaveLength(1);
+  expect(global.fetch).toHaveBeenCalledTimes(2);
+});
