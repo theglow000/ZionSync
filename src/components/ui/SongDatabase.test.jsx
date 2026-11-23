@@ -8,6 +8,7 @@ import {
 } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import SongDatabase from "./SongDatabase";
+import { resetSongCatalogForTests } from "../../hooks/useSongCatalog";
 
 // Any icon this screen (or its tabs) imports renders as nothing
 jest.mock(
@@ -47,6 +48,8 @@ const songs = [
 
 describe("SongDatabase merge", () => {
   beforeEach(() => {
+    resetSongCatalogForTests();
+    global.fetch = jest.fn(async () => ok({ songs: [] }));
     fetchWithTimeout.mockReset();
     fetchWithTimeout.mockImplementation(async (url) => {
       if (url === "/api/songs") return ok(songs.map((s) => ({ ...s })));
@@ -76,5 +79,92 @@ describe("SongDatabase merge", () => {
     );
     expect(screen.getByText("Songs merged successfully")).toBeInTheDocument();
     expect(screen.queryByText(/is not defined/)).not.toBeInTheDocument();
+  });
+
+  const openFirstSong = async () => {
+    render(<SongDatabase />);
+    fireEvent.mouseDown(await screen.findByRole("tab", { name: /library/i }));
+    fireEvent.click(await screen.findByText("Amazing Grace (dup)"));
+  };
+
+  test("Task 14: a clashing edit shows the clash message and keeps the form open", async () => {
+    const clashing = {
+      _id: "c",
+      title: "Amazing Grace",
+      type: "hymn",
+      number: "2",
+      hymnal: "cranberry",
+    };
+    fetchWithTimeout.mockImplementation(async (url, opts) => {
+      if (url === "/api/songs") return ok(songs.map((s) => ({ ...s })));
+      if (opts?.method === "PATCH")
+        return {
+          ok: false,
+          status: 409,
+          json: async () => ({ song: clashing }),
+        };
+      return ok([]);
+    });
+    await openFirstSong();
+    fireEvent.click(await screen.findByText("Edit"));
+    fireEvent.click(screen.getByText("Save"));
+
+    expect(
+      await screen.findByText(
+        /Another song already has this title in Cranberry/,
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Edit Song")).toBeInTheDocument();
+    const patch = fetchWithTimeout.mock.calls.find(
+      ([, o]) => o?.method === "PATCH",
+    );
+    expect(patch[0]).toBe("/api/songs/b");
+    expect(JSON.parse(patch[1].body).number).toBe("1");
+  });
+
+  test("Task 14: a server validation error is shown verbatim", async () => {
+    fetchWithTimeout.mockImplementation(async (url, opts) => {
+      if (url === "/api/songs") return ok(songs.map((s) => ({ ...s })));
+      if (opts?.method === "PATCH")
+        return {
+          ok: false,
+          status: 400,
+          json: async () => ({ error: "Hymn number is required" }),
+        };
+      return ok([]);
+    });
+    await openFirstSong();
+    fireEvent.click(await screen.findByText("Edit"));
+    fireEvent.click(screen.getByText("Save"));
+    expect(
+      await screen.findByText("Hymn number is required"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Edit Song")).toBeInTheDocument();
+  });
+
+  test("Task 14: no Rotation Status renders; history loads by song id", async () => {
+    fetchWithTimeout.mockImplementation(async (url) => {
+      if (url === "/api/songs")
+        return ok(
+          songs.map((s) => ({ ...s, rotationStatus: { isInRotation: true } })),
+        );
+      if (String(url).startsWith("/api/song-usage"))
+        return ok([
+          {
+            songId: "b",
+            dateUsed: "2026-10-04T12:00:00.000Z",
+            service: "10/4/26",
+          },
+        ]);
+      return ok([]);
+    });
+    await openFirstSong();
+    expect(await screen.findByText(/10\/4\/26/)).toBeInTheDocument();
+    expect(screen.queryByText(/Rotation Status/i)).not.toBeInTheDocument();
+    expect(
+      fetchWithTimeout.mock.calls.some(([u]) =>
+        String(u).startsWith("/api/song-usage?songId=b"),
+      ),
+    ).toBe(true);
   });
 });

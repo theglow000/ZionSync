@@ -14,7 +14,6 @@ import {
   Check,
   X as XIcon,
   Repeat,
-  ArrowUpRight,
   TagIcon,
   BookOpen,
   Calendar,
@@ -30,13 +29,10 @@ import SeasonalPlanningGuide from "./SeasonalPlanningGuide";
 import { useConfirm } from "../../hooks/useConfirm";
 import { LoadingSpinner, EmptyState } from "../shared";
 import { fetchWithTimeout } from "../../lib/api-utils";
-
-// Hymnal options
-const hymnalVersions = [
-  { id: "cranberry", name: "Cranberry" },
-  { id: "green", name: "Green" },
-  { id: "blue", name: "Blue" },
-];
+import { hymnalLabel, MAIN_HYMNALS } from "../../lib/songIdentity";
+import useSongCatalog from "../../hooks/useSongCatalog";
+import AddSongForm from "./AddSongForm";
+import { pickLabel } from "./SongPicker";
 
 // Liturgical seasons
 const liturgicalSeasons = [
@@ -86,6 +82,18 @@ const SongDatabase = () => {
   const [selectedPosition, setSelectedPosition] = useState("general");
   const [selectedService, setSelectedService] = useState(null);
   const [isAddingSong, setIsAddingSong] = useState(false);
+  const [showAddForm, setShowAddForm] = useState(false);
+  const [editError, setEditError] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
+  const [history, setHistory] = useState(null);
+  const {
+    songs: catalogSongs,
+    addSong: addToCatalog,
+    replaceSong: replaceInCatalog,
+  } = useSongCatalog();
+
+  const sortSongs = (list) =>
+    [...list].sort((a, b) => a.title.localeCompare(b.title));
 
   // Load the song list; also used to refresh after a merge
   const fetchSongs = async () => {
@@ -111,6 +119,20 @@ const SongDatabase = () => {
     fetchSongs();
   }, []);
 
+  // Usage history of the selected song, by song id
+  useEffect(() => {
+    setHistory(null);
+    if (!selectedSong) return undefined;
+    let live = true;
+    fetchWithTimeout(`/api/song-usage?songId=${selectedSong._id}&months=240`)
+      .then((res) => (res.ok ? res.json() : []))
+      .then((uses) => live && setHistory(Array.isArray(uses) ? uses : []))
+      .catch(() => live && setHistory([]));
+    return () => {
+      live = false;
+    };
+  }, [selectedSong?._id]);
+
   // Filter songs based on search term and filter type
   const filteredSongs = songs.filter((song) => {
     const matchesSearch =
@@ -128,38 +150,86 @@ const SongDatabase = () => {
   const handleSelectSong = (song) => {
     setSelectedSong(song);
     setShowSongEditor(false);
+    setShowAddForm(false);
   };
 
   // Handle song edit
   const handleEditSong = () => {
     setEditingSong({ ...selectedSong });
+    setEditError("");
     setShowSongEditor(true);
   };
 
-  // Handle song update
+  // Handle song update: the server checks, cleans and saves by song id
   const handleUpdateSong = async () => {
+    const e = editingSong;
+    const body = {
+      title: e.title || "",
+      type: e.type || "hymn",
+      author: e.author || "",
+      notes: e.notes || "",
+      songOrder: e.songOrder || "",
+      seasonalTags: e.seasonalTags || [],
+      hymnaryLink: e.hymnaryLink || "",
+      songSelectLink: e.songSelectLink || "",
+      youtubeLink: e.youtubeLink || "",
+    };
+    if (body.type === "hymn") {
+      body.hymnal = e.hymnal || "";
+      body.number = String(e.number ?? ""); // the server rejects JSON numbers
+      body.tune = e.tune || "";
+    }
+    setIsSaving(true);
+    setEditError("");
     try {
-      const response = await fetchWithTimeout("/api/songs", {
-        method: "POST",
+      const response = await fetchWithTimeout(`/api/songs/${e._id}`, {
+        method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(editingSong),
+        body: JSON.stringify(body),
       });
+      const data = await response.json().catch(() => ({}));
 
-      if (!response.ok) throw new Error("Failed to update song");
+      if (response.status === 409 && data.song) {
+        const where =
+          data.song.type === "hymn"
+            ? ` in ${hymnalLabel(data.song.hymnal)}`
+            : "";
+        setEditError(
+          `Another song already has this title${where}: ${pickLabel(data.song)}`,
+        );
+        return;
+      }
+      if (!response.ok) {
+        setEditError(
+          data.errors?.join("; ") || data.error || "Failed to update song",
+        );
+        return;
+      }
 
-      // Update local state
-      setSongs(
-        songs.map((song) =>
-          song._id === editingSong._id ? editingSong : song,
-        ),
+      setSongs((prev) =>
+        sortSongs(prev.map((s) => (s._id === data.song._id ? data.song : s))),
       );
-
-      setSelectedSong(editingSong);
+      replaceInCatalog(data.song);
+      setSelectedSong(data.song);
       setShowSongEditor(false);
       showAlertMessage("Song updated successfully");
     } catch (err) {
-      showAlertMessage(err.message, "error");
+      setEditError(err.message);
+    } finally {
+      setIsSaving(false);
     }
+  };
+
+  // A song made (or chosen as a duplicate) in the Add form
+  const handleSongCreated = (song) => {
+    addToCatalog(song);
+    setSongs((prev) =>
+      prev.some((s) => s._id === song._id) ? prev : sortSongs([...prev, song]),
+    );
+    setSelectedSong(song);
+    setShowSongEditor(false);
+    setShowAddForm(false);
+    showAlertMessage(`"${song.title}" is in the database`);
   };
 
   // Handle song delete confirmation
@@ -209,7 +279,10 @@ const SongDatabase = () => {
         },
       );
 
-      if (!response.ok) throw new Error("Failed to delete song");
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.error || "Failed to delete song");
+      }
 
       const result = await response.json();
 
@@ -259,7 +332,10 @@ const SongDatabase = () => {
         }),
       });
 
-      if (!response.ok) throw new Error("Failed to merge songs");
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.error || "Failed to merge songs");
+      }
 
       // Update local state
       setSongs(songs.filter((song) => song._id !== selectedSong._id));
@@ -309,45 +385,6 @@ const SongDatabase = () => {
       ...prev,
       seasonalTags: updatedTags,
     }));
-  };
-
-  // Add this function to the SongDatabase component to get rotation status display
-  const getRotationStatusDisplay = (song) => {
-    if (!song.rotationStatus) return null;
-
-    const status = [];
-
-    if (song.rotationStatus.isLearning) {
-      status.push({
-        label: "Learning Song",
-        icon: <Repeat className="w-4 h-4 mr-1" />,
-        tooltip: `Used in ${song.rotationStatus.consecutiveUses} consecutive services`,
-        color: "bg-yellow-100 text-yellow-800 border-yellow-300",
-      });
-    }
-
-    if (song.rotationStatus.isInRotation) {
-      status.push({
-        label: "In Rotation",
-        icon: <Music className="w-4 h-4 mr-1" />,
-        tooltip: `Used ${song.rotationStatus.recentUses} times in recent services`,
-        color: "bg-green-100 text-green-800 border-green-300",
-      });
-    }
-
-    if (status.length === 0 && song.rotationStatus.lastUsed) {
-      const lastUsedDate = new Date(song.rotationStatus.lastUsed);
-      const formattedDate = lastUsedDate.toLocaleDateString();
-
-      status.push({
-        label: "Last Used",
-        icon: <ArrowUpRight className="w-4 h-4 mr-1" />,
-        tooltip: `Last used on ${formattedDate}`,
-        color: "bg-gray-100 text-gray-800 border-gray-300",
-      });
-    }
-
-    return status;
   };
 
   // Fix fetchUpcomingServices function based on the actual API response structure
@@ -564,6 +601,14 @@ const SongDatabase = () => {
               />
             </div>
             <div className="flex gap-2">
+              <Button
+                variant="outline"
+                onClick={() => setShowAddForm(true)}
+                className="flex items-center gap-1"
+              >
+                <PlusCircle className="w-4 h-4" />
+                <span className="hidden sm:inline">Add song</span>
+              </Button>
               {/* Add this button */}
               <Button
                 variant="outline"
@@ -634,7 +679,7 @@ const SongDatabase = () => {
                               {song.type === "hymn" ? "Hymn" : "Contemporary"}
                             </span>
                             {song.type === "hymn" ? (
-                              <span className="ml-2">{`#${song.number} (${song.hymnal || "Unknown"})`}</span>
+                              <span className="ml-2">{`#${song.number || "?"} (${hymnalLabel(song.hymnal) || "Unknown"})`}</span>
                             ) : (
                               <span className="ml-2">{song.author}</span>
                             )}
@@ -655,7 +700,16 @@ const SongDatabase = () => {
 
               {/* Song Details/Editor */}
               <div className="md:col-span-2 border rounded-lg overflow-hidden bg-white">
-                {selectedSong ? (
+                {showAddForm ? (
+                  <div className="p-4">
+                    <h3 className="font-medium text-gray-700 mb-3">Add song</h3>
+                    <AddSongForm
+                      songs={catalogSongs || songs}
+                      onCreated={handleSongCreated}
+                      onCancel={() => setShowAddForm(false)}
+                    />
+                  </div>
+                ) : selectedSong ? (
                   showSongEditor ? (
                     <div>
                       <div className="bg-gray-50 p-3 border-b flex justify-between items-center">
@@ -672,12 +726,21 @@ const SongDatabase = () => {
                             className="bg-purple-700"
                             size="sm"
                             onClick={handleUpdateSong}
+                            disabled={isSaving}
                           >
                             <Save className="w-4 h-4 mr-1" /> Save
                           </Button>
                         </div>
                       </div>
                       <div className="p-4">
+                        {editError && (
+                          <p
+                            role="alert"
+                            className="mb-4 rounded-md border border-red-300 bg-red-50 p-2 text-sm text-red-700"
+                          >
+                            {editError}
+                          </p>
+                        )}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                           <div>
                             <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -737,12 +800,34 @@ const SongDatabase = () => {
                                 className="w-full p-2 border rounded-md"
                               >
                                 <option value="">Select Hymnal</option>
-                                {hymnalVersions.map((version) => (
+                                {editingSong.hymnal &&
+                                  !MAIN_HYMNALS.some(
+                                    (v) => v.id === editingSong.hymnal,
+                                  ) && (
+                                    <option value={editingSong.hymnal}>
+                                      {editingSong.hymnal}
+                                    </option>
+                                  )}
+                                {MAIN_HYMNALS.map((version) => (
                                   <option key={version.id} value={version.id}>
                                     {version.name}
                                   </option>
                                 ))}
                               </select>
+                            </div>
+                            <div className="md:col-span-2">
+                              <label className="block text-sm font-medium text-gray-700 mb-1">
+                                Tune
+                              </label>
+                              <Input
+                                value={editingSong.tune || ""}
+                                onChange={(e) =>
+                                  handleEditorInputChange(
+                                    "tune",
+                                    e.target.value,
+                                  )
+                                }
+                              />
                             </div>
                             <div className="md:col-span-2">
                               <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -791,6 +876,37 @@ const SongDatabase = () => {
                             </div>
                           </div>
                         )}
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">
+                              YouTube Link
+                            </label>
+                            <Input
+                              value={editingSong.youtubeLink || ""}
+                              onChange={(e) =>
+                                handleEditorInputChange(
+                                  "youtubeLink",
+                                  e.target.value,
+                                )
+                              }
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">
+                              Song Order
+                            </label>
+                            <Input
+                              value={editingSong.songOrder || ""}
+                              onChange={(e) =>
+                                handleEditorInputChange(
+                                  "songOrder",
+                                  e.target.value,
+                                )
+                              }
+                            />
+                          </div>
+                        </div>
 
                         <div className="mb-4">
                           <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -895,12 +1011,20 @@ const SongDatabase = () => {
                                 </label>
                                 <p className="text-black">
                                   {selectedSong.hymnal
-                                    ? hymnalVersions.find(
-                                        (v) => v.id === selectedSong.hymnal,
-                                      )?.name || selectedSong.hymnal
+                                    ? hymnalLabel(selectedSong.hymnal)
                                     : "Not specified"}
                                 </p>
                               </div>
+                              {selectedSong.tune && (
+                                <div className="md:col-span-2">
+                                  <label className="block text-xs font-medium text-gray-500">
+                                    Tune
+                                  </label>
+                                  <p className="text-black">
+                                    {selectedSong.tune}
+                                  </p>
+                                </div>
+                              )}
                               {selectedSong.hymnaryLink && (
                                 <div className="md:col-span-2">
                                   <label className="block text-xs font-medium text-gray-500">
@@ -960,6 +1084,16 @@ const SongDatabase = () => {
                             </div>
                           )}
                         </div>
+                        {selectedSong.songOrder && (
+                          <div className="mt-4">
+                            <label className="block text-xs font-medium text-gray-500 mb-1">
+                              Song Order
+                            </label>
+                            <p className="text-black">
+                              {selectedSong.songOrder}
+                            </p>
+                          </div>
+                        )}
                         {selectedSong.notes && (
                           <div className="mt-4">
                             <label className="block text-xs font-medium text-gray-500 mb-1">
@@ -974,13 +1108,21 @@ const SongDatabase = () => {
                         {/* Song Usage History */}
                         <div className="mt-6 pt-4 border-t border-gray-200">
                           <h3 className="text-sm font-medium text-gray-700 mb-2">
-                            Recent Usage
+                            History
                           </h3>
                           <div className="text-sm text-gray-500">
-                            {selectedSong.usageCount ? (
-                              <span>Used {selectedSong.usageCount} times</span>
+                            {history === null ? (
+                              <span>Loading history...</span>
+                            ) : history.length === 0 ? (
+                              <span>No usage recorded</span>
                             ) : (
-                              <span>No recent usage recorded</span>
+                              <ul className="space-y-0.5">
+                                {history.map((use) => (
+                                  <li key={`${use.dateUsed}-${use.service}`}>
+                                    {use.service}
+                                  </li>
+                                ))}
+                              </ul>
                             )}
                           </div>
                         </div>
@@ -1023,37 +1165,7 @@ const SongDatabase = () => {
                           </div>
                         )}
 
-                        {/* Song Details - Add rotation status display */}
-                        {selectedSong && !showSongEditor && (
-                          <div className="mt-4">
-                            <label className="block text-xs font-medium text-gray-500">
-                              Rotation Status
-                            </label>
-                            <div className="flex flex-wrap gap-2 mt-1">
-                              {getRotationStatusDisplay(selectedSong)?.map(
-                                (status, index) => (
-                                  <div
-                                    key={index}
-                                    className={`flex items-center px-2 py-1 rounded-md text-xs border ${status.color}`}
-                                    title={status.tooltip}
-                                  >
-                                    {status.icon}
-                                    <span>{status.label}</span>
-                                  </div>
-                                ),
-                              )}
-                              {(!selectedSong.rotationStatus ||
-                                getRotationStatusDisplay(selectedSong)
-                                  ?.length === 0) && (
-                                <p className="text-gray-500 text-sm">
-                                  No rotation data available
-                                </p>
-                              )}
-                            </div>
-                          </div>
-                        )}
-
-                        {/* Add this after the Rotation Status section */}
+                        {/* Add to a service */}
                         {selectedSong && !showSongEditor && (
                           <div className="mt-6 pt-4 border-t border-gray-200">
                             <Button
@@ -1143,7 +1255,7 @@ const SongDatabase = () => {
                           </span>
                           <span className="text-xs text-gray-500">
                             {song.type === "hymn"
-                              ? `Hymn #${song.number} (${song.hymnal || "Unknown"})`
+                              ? `Hymn #${song.number} (${hymnalLabel(song.hymnal) || "Unknown"})`
                               : `${song.author || "Unknown artist"}`}
                           </span>
                         </li>
@@ -1160,7 +1272,7 @@ const SongDatabase = () => {
                     <div className="text-black">{mergeTargetSong.title}</div>
                     <div className="text-xs text-gray-600">
                       {mergeTargetSong.type === "hymn"
-                        ? `Hymn #${mergeTargetSong.number} (${mergeTargetSong.hymnal || "Unknown"})`
+                        ? `Hymn #${mergeTargetSong.number} (${hymnalLabel(mergeTargetSong.hymnal) || "Unknown"})`
                         : `${mergeTargetSong.author || "Unknown artist"}`}
                     </div>
                   </div>
@@ -1223,7 +1335,8 @@ const SongDatabase = () => {
                       {selectedSong.type === "hymn" && selectedSong.number && (
                         <span className="text-xs text-gray-500">
                           #{selectedSong.number}
-                          {selectedSong.hymnal && ` (${selectedSong.hymnal})`}
+                          {selectedSong.hymnal &&
+                            ` (${hymnalLabel(selectedSong.hymnal)})`}
                         </span>
                       )}
 
