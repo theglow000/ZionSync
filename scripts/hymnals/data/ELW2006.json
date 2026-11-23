@@ -1,0 +1,3932 @@
+[
+  {
+    "number": "239",
+    "title": "Hark the Glad Sound! the Savior Comes",
+    "tune": "CHESTERFIELD",
+    "book": "cranberry"
+  },
+  {
+    "number": "240",
+    "title": "Light One Candle to Watch for Messiah",
+    "tune": "TIF IN VELDELE",
+    "book": "cranberry"
+  },
+  {
+    "number": "241",
+    "title": "O Lord, How Shall I Meet You",
+    "tune": "WIE SOLL ICH DICH EMPFANGEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "242",
+    "title": "Awake! Awake, and Greet the New Morn",
+    "tune": "REJOICE, REJOICE",
+    "book": "cranberry"
+  },
+  {
+    "number": "243",
+    "title": "Lost in the Night Do the People yet Languish",
+    "tune": "LOST IN THE NIGHT",
+    "book": "cranberry"
+  },
+  {
+    "number": "244",
+    "title": "Rejoice, Rejoice, Believers",
+    "tune": "HAF TRONES LAMPA FÄRDIG",
+    "book": "cranberry"
+  },
+  {
+    "number": "245",
+    "title": "Creator of the Stars of Night",
+    "tune": "CONDITOR ALME SIDERUM",
+    "book": "cranberry"
+  },
+  {
+    "number": "246",
+    "title": "Hark! a Thrilling Voice Is Sounding!",
+    "tune": "MERTON",
+    "book": "cranberry"
+  },
+  {
+    "number": "247",
+    "title": "Ososŏ, Ososŏ (Come Now, O Prince of Peace)",
+    "tune": "OSOSŎ",
+    "book": "cranberry"
+  },
+  {
+    "number": "248",
+    "title": "People, Look East the Time Is Near",
+    "tune": "BESANÇON",
+    "book": "cranberry"
+  },
+  {
+    "number": "249",
+    "title": "On Jordan's Bank the Baptist's Cry",
+    "tune": "PUER NOBIS",
+    "book": "cranberry"
+  },
+  {
+    "number": "250",
+    "title": "Blessed Be the God of Israel",
+    "tune": "FOREST GREEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "251",
+    "title": "My Soul Proclaims Your Greatness, Lord",
+    "tune": "KINGSFOLD",
+    "book": "cranberry"
+  },
+  {
+    "number": "252",
+    "title": "Each Winter as the Year Grows Older",
+    "tune": "CAROL OF HOPE",
+    "book": "cranberry"
+  },
+  {
+    "number": "253",
+    "title": "He Came Down That We May Have Love",
+    "tune": "HE CAME DOWN",
+    "book": "cranberry"
+  },
+  {
+    "number": "254",
+    "title": "Come, Thou Long-Expected Jesus",
+    "tune": "JEFFERSON",
+    "book": "cranberry"
+  },
+  {
+    "number": "255",
+    "title": "There's a Voice in the Wilderness Crying",
+    "tune": "ASCENSION",
+    "book": "cranberry"
+  },
+  {
+    "number": "256",
+    "title": "Comfort, Comfort Now My People",
+    "tune": "FREU DICH SEHR",
+    "book": "cranberry"
+  },
+  {
+    "number": "257",
+    "title": "O Come, O Come, Emmanuel",
+    "tune": "VENI, EMMANUEL",
+    "book": "cranberry"
+  },
+  {
+    "number": "258",
+    "title": "Unexpected and Mysterious",
+    "tune": "ST. HELENA",
+    "book": "cranberry"
+  },
+  {
+    "number": "259",
+    "title": "Fling Wide the Door, Unbar the Gate",
+    "tune": "MACHT HOCH DIE TÜR",
+    "book": "cranberry"
+  },
+  {
+    "number": "260",
+    "title": "The King Shall Come When Morning Dawns",
+    "tune": "CONSOLATION",
+    "book": "cranberry"
+  },
+  {
+    "number": "261",
+    "title": "As the Dark Awaits the Dawn",
+    "tune": "LUCENT",
+    "book": "cranberry"
+  },
+  {
+    "number": "262",
+    "title": "Wait for the Lord, Whose Day Is Near",
+    "tune": "WAIT FOR THE LORD",
+    "book": "cranberry"
+  },
+  {
+    "number": "263",
+    "title": "Savior of the Nations, Come",
+    "tune": "NUN KOMM, DER HEIDEN HEILAND",
+    "book": "cranberry"
+  },
+  {
+    "number": "264",
+    "title": "Prepare the Royal Highway",
+    "tune": "BEREDEN VÄG FÖR HERRAN",
+    "book": "cranberry"
+  },
+  {
+    "number": "265",
+    "title": "The Angel Gabriel from Heaven Came",
+    "tune": "GABRIEL'S MESSAGE",
+    "book": "cranberry"
+  },
+  {
+    "number": "266",
+    "title": "Toda La Tierra Espera Al Salvador (All Earth Is Hopeful, the Savior Comes at Last!)",
+    "tune": "TODA LA TIERRA",
+    "book": "cranberry"
+  },
+  {
+    "number": "267",
+    "title": "Joy to the World, the Lord Is Come!",
+    "tune": "ANTIOCH",
+    "book": "cranberry"
+  },
+  {
+    "number": "268",
+    "title": "From Heav'n Above to Earth I Come",
+    "tune": "VOM HIMMEL HOCH",
+    "book": "cranberry"
+  },
+  {
+    "number": "269",
+    "title": "Once in Royal David's City",
+    "tune": "IRBY",
+    "book": "cranberry"
+  },
+  {
+    "number": "270",
+    "title": "Hark! the Herald Angels Sing",
+    "tune": "MENDELSSOHN",
+    "book": "cranberry"
+  },
+  {
+    "number": "271",
+    "title": "Jeg Er Så Glad Hver Julekveld (I Am so Glad Each Christmas Eve)",
+    "tune": "JEG ER SÅ GLAD",
+    "book": "cranberry"
+  },
+  {
+    "number": "272",
+    "title": "Lo, How a Rose E'er Blooming",
+    "tune": "ES IST EIN ROS",
+    "book": "cranberry"
+  },
+  {
+    "number": "273",
+    "title": "All My Heart Again Rejoices",
+    "tune": "WARUM SOLLT ICH",
+    "book": "cranberry"
+  },
+  {
+    "number": "274",
+    "title": "On Christmas Night All Christians Sing",
+    "tune": "SUSSEX CAROL",
+    "book": "cranberry"
+  },
+  {
+    "number": "275",
+    "title": "Angels, from the Realms of Glory",
+    "tune": "REGENT SQUARE",
+    "book": "cranberry"
+  },
+  {
+    "number": "276",
+    "title": "Infant Holy, Infant Lowly",
+    "tune": "W ŻŁOBIE LEŻY",
+    "book": "cranberry"
+  },
+  {
+    "number": "277",
+    "title": "Away in a Manger, No Crib for a Bed",
+    "tune": "AWAY IN A MANGER",
+    "book": "cranberry"
+  },
+  {
+    "number": "278",
+    "title": "Away in a Manger, No Crib for a Bed",
+    "tune": "CRADLE SONG",
+    "book": "cranberry"
+  },
+  {
+    "number": "279",
+    "title": "O Little Town of Bethlehem",
+    "tune": "ST. LOUIS",
+    "book": "cranberry"
+  },
+  {
+    "number": "280",
+    "title": "Mingxing Canlan Ye Wei Yang (Midnight Stars Make Bright the Skies)",
+    "tune": "HUAN-SHA-XI",
+    "book": "cranberry"
+  },
+  {
+    "number": "281",
+    "title": "Stille Nacht, Heilige Nacht! (Silent Night, Holy Night)",
+    "tune": "STILLE NACHT",
+    "book": "cranberry"
+  },
+  {
+    "number": "282",
+    "title": "It Came Upon the Midnight Clear",
+    "tune": "CAROL",
+    "book": "cranberry"
+  },
+  {
+    "number": "283",
+    "title": "O Come, All Ye Faithful, Joyful and Triumphant!",
+    "tune": "ADESTE FIDELES",
+    "book": "cranberry"
+  },
+  {
+    "number": "284",
+    "title": "'Twas in the Moon of Wintertime",
+    "tune": "UNE JEUNE PUCELLE",
+    "book": "cranberry"
+  },
+  {
+    "number": "285",
+    "title": "Peace Came to Earth at Last That Chosen Night",
+    "tune": "SCHNEIDER",
+    "book": "cranberry"
+  },
+  {
+    "number": "286",
+    "title": "Your Little Ones, Dear Lord, Are We",
+    "tune": "HER KOMMER DINE ARME SMÅ",
+    "book": "cranberry"
+  },
+  {
+    "number": "287",
+    "title": "Let All Together Praise Our God",
+    "tune": "LOBT GOTT, IHR CHRISTEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "288",
+    "title": "Good Christian Friends, Rejoice",
+    "tune": "IN DULCI JUBILO",
+    "book": "cranberry"
+  },
+  {
+    "number": "289",
+    "title": "Angels We Have Heard on High",
+    "tune": "GLORIA",
+    "book": "cranberry"
+  },
+  {
+    "number": "290",
+    "title": "While Shepherds Kept Their Watching",
+    "tune": "GO TELL IT",
+    "book": "cranberry"
+  },
+  {
+    "number": "291",
+    "title": "Let Our Gladness Have No End",
+    "tune": "NARODIL SE KRISTUS PÁN",
+    "book": "cranberry"
+  },
+  {
+    "number": "292",
+    "title": "Love Has Come - a Light in the Darkness!",
+    "tune": "UN FLAMBEAU",
+    "book": "cranberry"
+  },
+  {
+    "number": "293",
+    "title": "What Shall We Call Him",
+    "tune": "BLANTYRE",
+    "book": "cranberry"
+  },
+  {
+    "number": "294",
+    "title": "In the Bleak Midwinter",
+    "tune": "CRANHAM",
+    "book": "cranberry"
+  },
+  {
+    "number": "295",
+    "title": "Of the Father's Love Begotten",
+    "tune": "DIVINUM MYSTERIUM",
+    "book": "cranberry"
+  },
+  {
+    "number": "296",
+    "title": "What Child Is This, Who, Laid to Rest",
+    "tune": "GREENSLEEVES",
+    "book": "cranberry"
+  },
+  {
+    "number": "297",
+    "title": "Jesus, Jesus, Oh, What a Wonderful Child",
+    "tune": "WONDERFUL CHILD",
+    "book": "cranberry"
+  },
+  {
+    "number": "298",
+    "title": "Det Kimer Nu Til Julefest (The Bells of Christmas Chime Once More)",
+    "tune": "DET KIMER NU TIL JULEFEST",
+    "book": "cranberry"
+  },
+  {
+    "number": "299",
+    "title": "Cold December Flies Away",
+    "tune": "EL DESEMBRE CONGELAT",
+    "book": "cranberry"
+  },
+  {
+    "number": "300",
+    "title": "The First Noel the Angel Did Say",
+    "tune": "THE FIRST NOWELL",
+    "book": "cranberry"
+  },
+  {
+    "number": "301",
+    "title": "Bright and Glorious Is the Sky",
+    "tune": "DEJLIG ER DEN HIMME BLÅ",
+    "book": "cranberry"
+  },
+  {
+    "number": "302",
+    "title": "As with Gladness Men of Old",
+    "tune": "DIX",
+    "book": "cranberry"
+  },
+  {
+    "number": "303",
+    "title": "Brightest and Best of the Stars of the Morning",
+    "tune": "MORNING STAR",
+    "book": "cranberry"
+  },
+  {
+    "number": "304",
+    "title": "Christ, When for Us You Were Baptized",
+    "tune": "LOBT GOTT, IHR CHRISTEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "305",
+    "title": "When Jesus Came to Jordan",
+    "tune": "KING'S LYNN",
+    "book": "cranberry"
+  },
+  {
+    "number": "306",
+    "title": "Come, Beloved of the Maker",
+    "tune": "JILL",
+    "book": "cranberry"
+  },
+  {
+    "number": "307",
+    "title": "Light Shone in Darkness at the World's Creation",
+    "tune": "LUX IN TENEBRIS",
+    "book": "cranberry"
+  },
+  {
+    "number": "308",
+    "title": "O Morning Star, How Fair and Bright!",
+    "tune": "WIE SCHÖN LEUCHTET",
+    "book": "cranberry"
+  },
+  {
+    "number": "309",
+    "title": "The Only Son from Heaven",
+    "tune": "HERR CHRIST, DER EINIG GOTTS SOHN",
+    "book": "cranberry"
+  },
+  {
+    "number": "310",
+    "title": "Songs of Thankfulness and Praise",
+    "tune": "SALZBURG",
+    "book": "cranberry"
+  },
+  {
+    "number": "311",
+    "title": "Hail to the Lord's Anointed",
+    "tune": "FREUT EUCH, IHR LIEBEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "312",
+    "title": "Jesus, Come! for We Invite You",
+    "tune": "UNION SEMINARY",
+    "book": "cranberry"
+  },
+  {
+    "number": "313",
+    "title": "O Lord, Now Let Your Servant",
+    "tune": "KUORTANE",
+    "book": "cranberry"
+  },
+  {
+    "number": "314",
+    "title": "Arise, Your Light Has Come!",
+    "tune": "FESTAL SONG",
+    "book": "cranberry"
+  },
+  {
+    "number": "315",
+    "title": "How Good, Lord, to Be Here!",
+    "tune": "POTSDAM",
+    "book": "cranberry"
+  },
+  {
+    "number": "316",
+    "title": "Oh, Wondrous Image, Vision Fair",
+    "tune": "DEO GRACIAS",
+    "book": "cranberry"
+  },
+  {
+    "number": "317",
+    "title": "Jesus on the Mountain Peak",
+    "tune": "BETHOLD",
+    "book": "cranberry"
+  },
+  {
+    "number": "318",
+    "title": "Alleluia, Song of Gladness",
+    "tune": "PRAISE, MY SOUL",
+    "book": "cranberry"
+  },
+  {
+    "number": "319",
+    "title": "O Lord, Throughout These Forty Days",
+    "tune": "CONSOLATION",
+    "book": "cranberry"
+  },
+  {
+    "number": "320",
+    "title": "The Glory of These Forty Days",
+    "tune": "ERHALT UNS, HERR",
+    "book": "cranberry"
+  },
+  {
+    "number": "321",
+    "title": "Eternal Lord of Love, Behold Your Church",
+    "tune": "OLD 124TH",
+    "book": "cranberry"
+  },
+  {
+    "number": "322",
+    "title": "Oh, Love, How Deep, How Broad, How High",
+    "tune": "DEO GRACIAS",
+    "book": "cranberry"
+  },
+  {
+    "number": "323",
+    "title": "God Loved the World so That He Gave",
+    "tune": "ROCKINGHAM OLD",
+    "book": "cranberry"
+  },
+  {
+    "number": "324",
+    "title": "In the Cross of Christ I Glory",
+    "tune": "RATHBUN",
+    "book": "cranberry"
+  },
+  {
+    "number": "325",
+    "title": "I Want Jesus to Walk with Me",
+    "tune": "SOJOURNER",
+    "book": "cranberry"
+  },
+  {
+    "number": "326",
+    "title": "Bless Now, O God, the Journey",
+    "tune": "LLANGLOFFAN",
+    "book": "cranberry"
+  },
+  {
+    "number": "327",
+    "title": "Through the Night of Doubt and Sorrow",
+    "tune": "EBENEZER",
+    "book": "cranberry"
+  },
+  {
+    "number": "328",
+    "title": "Restore in Us, O God",
+    "tune": "BAYLOR",
+    "book": "cranberry"
+  },
+  {
+    "number": "329",
+    "title": "As the Sun with Longer Journey",
+    "tune": "NAGEL",
+    "book": "cranberry"
+  },
+  {
+    "number": "330",
+    "title": "Seed That in Earth Is Dying",
+    "tune": "SÅKORN SOM DØR I JORDEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "331",
+    "title": "As the Deer Runs to the River",
+    "tune": "JULION",
+    "book": "cranberry"
+  },
+  {
+    "number": "332",
+    "title": "I Heard the Voice of Jesus Say",
+    "tune": "THIRD MODE MELODY",
+    "book": "cranberry"
+  },
+  {
+    "number": "333",
+    "title": "No One Can Do Like Jesus",
+    "tune": "WEARY LAND",
+    "book": "cranberry"
+  },
+  {
+    "number": "334",
+    "title": "Tree of Life and Awesome Myst'ry",
+    "tune": "THOMAS",
+    "book": "cranberry"
+  },
+  {
+    "number": "335",
+    "title": "Jesus, Keep Me Near the Cross",
+    "tune": "NEAR THE CROSS",
+    "book": "cranberry"
+  },
+  {
+    "number": "336",
+    "title": "Your Only Son, No Sin to Hide",
+    "tune": "YOUR ONLY SON",
+    "book": "cranberry"
+  },
+  {
+    "number": "337",
+    "title": "Alas! and Did My Savior Bleed",
+    "tune": "MARTYRDOM",
+    "book": "cranberry"
+  },
+  {
+    "number": "338",
+    "title": "Beneath the Cross of Jesus",
+    "tune": "ST. CHRISTOPHER",
+    "book": "cranberry"
+  },
+  {
+    "number": "339",
+    "title": "Christ, the Life of All the Living",
+    "tune": "JESU, MEINES LEBENS LEBEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "340",
+    "title": "A Lamb Goes Uncomplaining Forth",
+    "tune": "AN WASSERFLÜSSEN BABYLON",
+    "book": "cranberry"
+  },
+  {
+    "number": "341",
+    "title": "Now Behold the Lamb",
+    "tune": "NOW BEHOLD THE LAMB",
+    "book": "cranberry"
+  },
+  {
+    "number": "342",
+    "title": "There in God's Garden Stands the Tree of Wisdom",
+    "tune": "SHADES MOUNTAIN",
+    "book": "cranberry"
+  },
+  {
+    "number": "343",
+    "title": "My Song Is Love Unknown",
+    "tune": "LOVE UNKNOWN",
+    "book": "cranberry"
+  },
+  {
+    "number": "344",
+    "title": "You Are the King of Israel",
+    "tune": "VALET WILL ICH DIR GEBEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "345",
+    "title": "Jesus, I Will Ponder Now",
+    "tune": "JESU KREUZ, LEIDEN UND PEIN",
+    "book": "cranberry"
+  },
+  {
+    "number": "346",
+    "title": "Ride on, Ride on in Majesty!",
+    "tune": "THE KING'S MAJESTY",
+    "book": "cranberry"
+  },
+  {
+    "number": "347",
+    "title": "Go to Dark Gethsemane",
+    "tune": "GETHSEMANE",
+    "book": "cranberry"
+  },
+  {
+    "number": "348",
+    "title": "Stay with Me, Remain Here with Me",
+    "tune": "STAY WITH ME",
+    "book": "cranberry"
+  },
+  {
+    "number": "349",
+    "title": "Ah, Holy Jesus, How Hast Thou Offended",
+    "tune": "HERZLIEBSTER JESU",
+    "book": "cranberry"
+  },
+  {
+    "number": "350",
+    "title": "They Crucified My Lord",
+    "tune": "SUFFERER",
+    "book": "cranberry"
+  },
+  {
+    "number": "351",
+    "title": "O Sacred Head, Now Wounded",
+    "tune": "HERZLICH TUT MICH VERLANGEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "352",
+    "title": "O Sacred Head, Now Wounded",
+    "tune": "HERZLICH TUT MICH VERLANGEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "353",
+    "title": "Were You There When They Crucified My Lord?",
+    "tune": "WERE YOU THERE",
+    "book": "cranberry"
+  },
+  {
+    "number": "354",
+    "title": "Ev'ry Time I Think About Jesus",
+    "tune": "CALVARY",
+    "book": "cranberry"
+  },
+  {
+    "number": "355",
+    "title": "Sing, My Tongue, the Glorious Battle",
+    "tune": "PANGE LINGUA",
+    "book": "cranberry"
+  },
+  {
+    "number": "356",
+    "title": "Sing, My Tongue, the Glorious Battle",
+    "tune": "FORTUNATUS NEW",
+    "book": "cranberry"
+  },
+  {
+    "number": "357",
+    "title": "Lamb of God, Pure and Sinless",
+    "tune": "O LAMM GOTTES, UNSCHULDIG",
+    "book": "cranberry"
+  },
+  {
+    "number": "358",
+    "title": "Great God, Your Love Has Called Us Here",
+    "tune": "RYBURN",
+    "book": "cranberry"
+  },
+  {
+    "number": "359",
+    "title": "Where Charity and Love Prevail",
+    "tune": "TWENTY-FOURTH",
+    "book": "cranberry"
+  },
+  {
+    "number": "360",
+    "title": "Love Consecrates the Humblest Act",
+    "tune": "TWENTY-FOURTH",
+    "book": "cranberry"
+  },
+  {
+    "number": "361",
+    "title": "The Day of Resurrection!",
+    "tune": "ELLACOMBE",
+    "book": "cranberry"
+  },
+  {
+    "number": "362",
+    "title": "At the Lamb's High Feast We Sing",
+    "tune": "SONNE DER GERECHTIGKEIT",
+    "book": "cranberry"
+  },
+  {
+    "number": "363",
+    "title": "Come, You Faithful, Raise the Strain",
+    "tune": "GAUDEAMUS PARITER",
+    "book": "cranberry"
+  },
+  {
+    "number": "364",
+    "title": "Mfurahini, Haleluya (Christ Has Arisen, Alleluia)",
+    "tune": "MFURANINI, HALELUYA",
+    "book": "cranberry"
+  },
+  {
+    "number": "365",
+    "title": "Jesus Christ Is Ris'n Today",
+    "tune": "EASTER HYMN",
+    "book": "cranberry"
+  },
+  {
+    "number": "366",
+    "title": "The Strife Is O'er, the Battle Done",
+    "tune": "VICTORY",
+    "book": "cranberry"
+  },
+  {
+    "number": "367",
+    "title": "Now All the Vault of Heav'n Resounds",
+    "tune": "LASST UNS ERFREUEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "368",
+    "title": "With High Delight Let Us Unite",
+    "tune": "MIT FREUDEN ZART",
+    "book": "cranberry"
+  },
+  {
+    "number": "369",
+    "title": "Christ the Lord Is Ris'n Today",
+    "tune": "LLANFAIR",
+    "book": "cranberry"
+  },
+  {
+    "number": "370",
+    "title": "Christ Jesus Lay in Death's Strong Bands",
+    "tune": "CHRIST LAG IN TODESBANDEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "371",
+    "title": "Christians, to the Paschal Victim",
+    "tune": "VICTIMAE PASCHALI",
+    "book": "cranberry"
+  },
+  {
+    "number": "372",
+    "title": "Christ Is Arisen from Grave's Dark Prison",
+    "tune": "CHRIST IST ERSTANDEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "373",
+    "title": "\"Christ the Lord Is Ris'n Today!\"",
+    "tune": "ORIENTIS PARTIBUS",
+    "book": "cranberry"
+  },
+  {
+    "number": "374",
+    "title": "Day of Arising",
+    "tune": "RAABE",
+    "book": "cranberry"
+  },
+  {
+    "number": "375",
+    "title": "Fueron Mujeres Al Sepulcro (Run, Faithful Women to the Graveside)",
+    "tune": "SANTO DOMINGO",
+    "book": "cranberry"
+  },
+  {
+    "number": "376",
+    "title": "Thine Is the Glory",
+    "tune": "JUDAS MACCABAEUS",
+    "book": "cranberry"
+  },
+  {
+    "number": "377",
+    "title": "Alleluia! Jesus Is Risen!",
+    "tune": "EARTH AND ALL STARS",
+    "book": "cranberry"
+  },
+  {
+    "number": "378",
+    "title": "Awake, My Heart with Gladness",
+    "tune": "AUF, AUF, MEIN HERZ",
+    "book": "cranberry"
+  },
+  {
+    "number": "379",
+    "title": "Now the Green Blade Rises from the Buried Grain",
+    "tune": "NOËL NOUVELET",
+    "book": "cranberry"
+  },
+  {
+    "number": "380",
+    "title": "Hallelujah! Jesus Lives!",
+    "tune": "FRED TIL BOD",
+    "book": "cranberry"
+  },
+  {
+    "number": "381",
+    "title": "Peace, to Soothe Our Bitter Woes",
+    "tune": "FRED TIL BOD",
+    "book": "cranberry"
+  },
+  {
+    "number": "382",
+    "title": "Christ Is Risen! Alleluia!",
+    "tune": "MORGENLIED",
+    "book": "cranberry"
+  },
+  {
+    "number": "383",
+    "title": "Christ Is Risen! Shout Hosanna!",
+    "tune": "TURNBULL",
+    "book": "cranberry"
+  },
+  {
+    "number": "384",
+    "title": "That Easter Day with Joy Was Bright",
+    "tune": "PUER NOBIS",
+    "book": "cranberry"
+  },
+  {
+    "number": "385",
+    "title": "Good Christian Friends, Rejoice and Sing!",
+    "tune": "GELOBT SEI GOTT",
+    "book": "cranberry"
+  },
+  {
+    "number": "386",
+    "title": "O Sons and Daughters, Let Us Sing",
+    "tune": "O FILII ET FILIAE",
+    "book": "cranberry"
+  },
+  {
+    "number": "387",
+    "title": "O Sons and Daughters, Let Us Sing",
+    "tune": "O FILII ET FILIAE",
+    "book": "cranberry"
+  },
+  {
+    "number": "388",
+    "title": "Be Not Afraid",
+    "tune": "BE NOT AFRAID",
+    "book": "cranberry"
+  },
+  {
+    "number": "389",
+    "title": "Christ Is Alive! Let Christians Sing",
+    "tune": "TRURO",
+    "book": "cranberry"
+  },
+  {
+    "number": "390",
+    "title": "The Risen Christ, Who Walks on Wounded Feet",
+    "tune": "WOODLANDS",
+    "book": "cranberry"
+  },
+  {
+    "number": "391",
+    "title": "This Joyful Eastertide",
+    "tune": "VRUECHTEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "392",
+    "title": "Alleluia! Sing to Jesus",
+    "tune": "HYFRYDOL",
+    "book": "cranberry"
+  },
+  {
+    "number": "393",
+    "title": "A Hymn of Glory Let Us Sing!",
+    "tune": "LASST UNS ERFREUEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "394",
+    "title": "All the Fair Beauty of Earth",
+    "tune": "SALVE FESTA DIES",
+    "book": "cranberry"
+  },
+  {
+    "number": "395",
+    "title": "Come, Holy Ghost, God and Lord",
+    "tune": "KOMM, HEILIGER GEIST, HERRE GOTT",
+    "book": "cranberry"
+  },
+  {
+    "number": "396",
+    "title": "You Moved on the Waters",
+    "tune": "SPIRIT",
+    "book": "cranberry"
+  },
+  {
+    "number": "397",
+    "title": "Loving Spirit, Loving Spirit",
+    "tune": "RESTORATION",
+    "book": "cranberry"
+  },
+  {
+    "number": "398",
+    "title": "Holy Spirit, Truth Divine",
+    "tune": "SONG 13",
+    "book": "cranberry"
+  },
+  {
+    "number": "399",
+    "title": "O Holy Spirit, Root of Life",
+    "tune": "PUER NOBIS",
+    "book": "cranberry"
+  },
+  {
+    "number": "400",
+    "title": "God of Tempest, God of Whirlwind",
+    "tune": "CWM RHONDDA",
+    "book": "cranberry"
+  },
+  {
+    "number": "401",
+    "title": "Njoo Kwetu, Roho Mwema (Gracious Spirit, Heed Our Pleading)",
+    "tune": "NJOO KWETU, ROHO MWEMA",
+    "book": "cranberry"
+  },
+  {
+    "number": "402",
+    "title": "Eternal Spirit of the Living Christ",
+    "tune": "ADORO TE DEVOTE",
+    "book": "cranberry"
+  },
+  {
+    "number": "403",
+    "title": "Like the Murmur of the Dove's Song",
+    "tune": "BRIDEGROOM",
+    "book": "cranberry"
+  },
+  {
+    "number": "404",
+    "title": "Come, Gracious Spirit, Heav'nly Dove",
+    "tune": "HERR JESU CHRIST, MEINS",
+    "book": "cranberry"
+  },
+  {
+    "number": "405",
+    "title": "O Spirit of Life, O Spirit of God",
+    "tune": "O HEILIGER GEIST",
+    "book": "cranberry"
+  },
+  {
+    "number": "406",
+    "title": "Veni Sancte Spiritus (Holy Spirit, Come to Us)",
+    "tune": "TAIZÉ VENI SANCTE",
+    "book": "cranberry"
+  },
+  {
+    "number": "407",
+    "title": "Soplo De Dios Viviente (O Living Breath of God)",
+    "tune": "VÅRVINDAR FRISKA",
+    "book": "cranberry"
+  },
+  {
+    "number": "408",
+    "title": "Come, Thou Almighty King",
+    "tune": "ITALIAN HYMN",
+    "book": "cranberry"
+  },
+  {
+    "number": "409",
+    "title": "Kyrie! God, Father in Heav'n Above",
+    "tune": "KYRIE, GOTT VATER",
+    "book": "cranberry"
+  },
+  {
+    "number": "410",
+    "title": "All Glory Be to God on High",
+    "tune": "ALLEIN GOTT IN DER HÖH",
+    "book": "cranberry"
+  },
+  {
+    "number": "411",
+    "title": "We All Believe in One True God",
+    "tune": "WIR GLAUBEN ALL",
+    "book": "cranberry"
+  },
+  {
+    "number": "412",
+    "title": "Come, Join the Dance of Trinity",
+    "tune": "KINGSFOLD",
+    "book": "cranberry"
+  },
+  {
+    "number": "413",
+    "title": "Holy, Holy, Holy, Lord God Almighty!",
+    "tune": "NICAEA",
+    "book": "cranberry"
+  },
+  {
+    "number": "414",
+    "title": "Holy God, We Praise Your Name",
+    "tune": "GROSSER GOTT",
+    "book": "cranberry"
+  },
+  {
+    "number": "415",
+    "title": "Father Most Holy, Merciful, and Tender",
+    "tune": "CHRISTE SANCTORUM",
+    "book": "cranberry"
+  },
+  {
+    "number": "416",
+    "title": "At the Name of Jesus",
+    "tune": "KING'S WESTON",
+    "book": "cranberry"
+  },
+  {
+    "number": "417",
+    "title": "In His Temple Now Behold Him",
+    "tune": "REGENT SQUARE",
+    "book": "cranberry"
+  },
+  {
+    "number": "418",
+    "title": "Rejoice in God's Saints Today and All Days!",
+    "tune": "LAUDATE DOMINUM",
+    "book": "cranberry"
+  },
+  {
+    "number": "419",
+    "title": "For All the Faithful Women",
+    "tune": "KUORTANE",
+    "book": "cranberry"
+  },
+  {
+    "number": "420",
+    "title": "By All Your Saints Still Striving",
+    "tune": "KING'S LYNN",
+    "book": "cranberry"
+  },
+  {
+    "number": "421",
+    "title": "By All Your Saints Still Striving",
+    "tune": "KUORTANE",
+    "book": "cranberry"
+  },
+  {
+    "number": "422",
+    "title": "For All the Saints Who from Their Labors Rest",
+    "tune": "SINE NOMINE",
+    "book": "cranberry"
+  },
+  {
+    "number": "423",
+    "title": "Shall We Gather at the River",
+    "tune": "HANSON PLACE",
+    "book": "cranberry"
+  },
+  {
+    "number": "424",
+    "title": "Ye Watchers and Ye Holy Ones",
+    "tune": "LASST UNS ERFREUEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "425",
+    "title": "Behold the Host Arrayed in White",
+    "tune": "DEN STORE HVIDE FLOK",
+    "book": "cranberry"
+  },
+  {
+    "number": "426",
+    "title": "Sing with All the Saints in Glory",
+    "tune": "MISSISSIPPI",
+    "book": "cranberry"
+  },
+  {
+    "number": "427",
+    "title": "For All Your Saints, O Lord",
+    "tune": "FESTAL SONG",
+    "book": "cranberry"
+  },
+  {
+    "number": "428",
+    "title": "Give Thanks for Those Whose Faith Is Firm",
+    "tune": "REPTON",
+    "book": "cranberry"
+  },
+  {
+    "number": "429",
+    "title": "In Our Day of Thanksgiving One Psalm Let Us Offer",
+    "tune": "ST. CATHERINE'S COURT",
+    "book": "cranberry"
+  },
+  {
+    "number": "430",
+    "title": "Rejoice, for Christ Is King!",
+    "tune": "LAUS REGIS",
+    "book": "cranberry"
+  },
+  {
+    "number": "431",
+    "title": "O Christ, What Can It Mean for Us",
+    "tune": "ALL SAINT'S NEW",
+    "book": "cranberry"
+  },
+  {
+    "number": "432",
+    "title": "The Head That Once Was Crowned with Thorns",
+    "tune": "ST. MAGNUS",
+    "book": "cranberry"
+  },
+  {
+    "number": "433",
+    "title": "Blessing, Honor, Glory to the Lamb",
+    "tune": "BLESSING, HONOR, AND GLORY",
+    "book": "cranberry"
+  },
+  {
+    "number": "434",
+    "title": "Jesus Shall Reign Where'er the Sun",
+    "tune": "DUKE STREET",
+    "book": "cranberry"
+  },
+  {
+    "number": "435",
+    "title": "Lo! He Comes with Clouds Descending",
+    "tune": "HELMSLEY",
+    "book": "cranberry"
+  },
+  {
+    "number": "436",
+    "title": "Wake, Awake, for Night Is Flying",
+    "tune": "WACHET AUF",
+    "book": "cranberry"
+  },
+  {
+    "number": "437",
+    "title": "On Jordan's Stormy Bank I Stand",
+    "tune": "PROMISED LAND",
+    "book": "cranberry"
+  },
+  {
+    "number": "438",
+    "title": "You Will Hear the Trumpet Sound",
+    "tune": "BURLEIGH",
+    "book": "cranberry"
+  },
+  {
+    "number": "439",
+    "title": "Soon and Very Soon We Are Goin' to See the King",
+    "tune": "VERY SOON",
+    "book": "cranberry"
+  },
+  {
+    "number": "440",
+    "title": "In Peace and Joy I Now Depart",
+    "tune": "MIT FRIED UND FREUD",
+    "book": "cranberry"
+  },
+  {
+    "number": "441",
+    "title": "Oh, Happy Day When We Shall Stand",
+    "tune": "LOBT GOTT, IHR CHRISTEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "442",
+    "title": "All Who Believe and Are Baptized",
+    "tune": "ES IST DAS HEIL",
+    "book": "cranberry"
+  },
+  {
+    "number": "443",
+    "title": "Dearest Jesus, We Are Here",
+    "tune": "LIEBSTER JESU, WIR SIND HIER",
+    "book": "cranberry"
+  },
+  {
+    "number": "444",
+    "title": "Cradling Children in His Arm",
+    "tune": "GAUDEAMUS PARITER",
+    "book": "cranberry"
+  },
+  {
+    "number": "445",
+    "title": "Wash, O God, Our Sons and Daughters",
+    "tune": "BEACH SPRING",
+    "book": "cranberry"
+  },
+  {
+    "number": "446",
+    "title": "I'm Going on a Journey",
+    "tune": "WET SAINTS",
+    "book": "cranberry"
+  },
+  {
+    "number": "447",
+    "title": "O Blessed Spring, Where Word and Sign",
+    "tune": "BERGLUND",
+    "book": "cranberry"
+  },
+  {
+    "number": "448",
+    "title": "This Is the Spirit's Entry Now",
+    "tune": "LAND OF REST",
+    "book": "cranberry"
+  },
+  {
+    "number": "449",
+    "title": "We Know That Christ Is Raised and Dies No More",
+    "tune": "ENGELBERG",
+    "book": "cranberry"
+  },
+  {
+    "number": "450",
+    "title": "I Bind Unto My Self Today",
+    "tune": "ST. PATRICK'S BREASTPLATE",
+    "book": "cranberry"
+  },
+  {
+    "number": "451",
+    "title": "We Are Baptized in Christ Jesus",
+    "tune": "OUIMETTE",
+    "book": "cranberry"
+  },
+  {
+    "number": "452",
+    "title": "Awake, O Sleeper, Rise from Death",
+    "tune": "AZMON",
+    "book": "cranberry"
+  },
+  {
+    "number": "453",
+    "title": "We Are People Created",
+    "tune": "BAPTIZED AND SET FREE",
+    "book": "cranberry"
+  },
+  {
+    "number": "454",
+    "title": "Remember and Rejoice",
+    "tune": "ST. THOMAS",
+    "book": "cranberry"
+  },
+  {
+    "number": "455",
+    "title": "Crashing Waters at Creation",
+    "tune": "STUTTGART",
+    "book": "cranberry"
+  },
+  {
+    "number": "456",
+    "title": "Baptized in Water",
+    "tune": "BUNESSAN",
+    "book": "cranberry"
+  },
+  {
+    "number": "457",
+    "title": "Before I Can Remember",
+    "tune": "SPIRIT LIFE",
+    "book": "cranberry"
+  },
+  {
+    "number": "458",
+    "title": "Praise and Thanksgiving Be to God Our Maker",
+    "tune": "CHRISTE SANCTORUM",
+    "book": "cranberry"
+  },
+  {
+    "number": "459",
+    "title": "See That Host All Dressed in White",
+    "tune": "WADE IN THE WATER",
+    "book": "cranberry"
+  },
+  {
+    "number": "460",
+    "title": "Now the Silence",
+    "tune": "NOW",
+    "book": "cranberry"
+  },
+  {
+    "number": "461",
+    "title": "All Who Hunger, Gather Gladly",
+    "tune": "HOLY MANNA",
+    "book": "cranberry"
+  },
+  {
+    "number": "462",
+    "title": "Now We Join in Celebration",
+    "tune": "SCHMÜCKE DICH",
+    "book": "cranberry"
+  },
+  {
+    "number": "463",
+    "title": "Lord, Who the Night You Were Betrayed Did Pray",
+    "tune": "SONG 1",
+    "book": "cranberry"
+  },
+  {
+    "number": "464",
+    "title": "Bread of Life, Our Host and Meal",
+    "tune": "JESUS, FEED US",
+    "book": "cranberry"
+  },
+  {
+    "number": "465",
+    "title": "As This Cup of Blessing",
+    "tune": "AS THE GRAINS",
+    "book": "cranberry"
+  },
+  {
+    "number": "466",
+    "title": "In the Singing, in the Silence",
+    "tune": "BREAD OF PEACE",
+    "book": "cranberry"
+  },
+  {
+    "number": "467",
+    "title": "We Place Upon Your Table, Lord",
+    "tune": "DISTRESS",
+    "book": "cranberry"
+  },
+  {
+    "number": "468",
+    "title": "Around You, O Lord Jesus",
+    "tune": "O JESU, AN DE DINA",
+    "book": "cranberry"
+  },
+  {
+    "number": "469",
+    "title": "By Your Hand You Feed Your People",
+    "tune": "CAMROSE",
+    "book": "cranberry"
+  },
+  {
+    "number": "470",
+    "title": "Draw Us in the Spirit's Tether",
+    "tune": "UNION SEMINARY",
+    "book": "cranberry"
+  },
+  {
+    "number": "471",
+    "title": "Let Us Break Bread Together on Our Knees",
+    "tune": "BREAK BREAD TOGETHER",
+    "book": "cranberry"
+  },
+  {
+    "number": "472",
+    "title": "Eat This Bread, Drink This Cup",
+    "tune": "BERTHIER",
+    "book": "cranberry"
+  },
+  {
+    "number": "473",
+    "title": "Santo, Santo, Santo, Mi Corazón Te Adora (Holy, Holy, Holy, My Heart, My Heart Adores You)",
+    "tune": "ARGENTINE SANTO",
+    "book": "cranberry"
+  },
+  {
+    "number": "474",
+    "title": "Break Now the Bread of Christ's Sacrifice",
+    "tune": "ARGENTINE SANTO (BREAK NOW THE BREAD)",
+    "book": "cranberry"
+  },
+  {
+    "number": "475",
+    "title": "Lord, Enthroned in Heav'nly Splendor",
+    "tune": "BRYN CALFARIA",
+    "book": "cranberry"
+  },
+  {
+    "number": "476",
+    "title": "Thee, We Adore, O Savior, God Most True",
+    "tune": "ADORO TE DEVOTE",
+    "book": "cranberry"
+  },
+  {
+    "number": "477",
+    "title": "Jesus Said, I Am the Bread",
+    "tune": "LIVING GOD",
+    "book": "cranberry"
+  },
+  {
+    "number": "478",
+    "title": "Father, We Thank You That You Planted",
+    "tune": "RENDEZ À DIEU",
+    "book": "cranberry"
+  },
+  {
+    "number": "479",
+    "title": "We Come to the Hungry Feast",
+    "tune": "HUNGRY FEAST",
+    "book": "cranberry"
+  },
+  {
+    "number": "480",
+    "title": "O Bread of Life from Heaven",
+    "tune": "O WELT, ICH MUSS DICH LASSEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "481",
+    "title": "Come to the Table of Mercy",
+    "tune": "COME TO THE TABLE",
+    "book": "cranberry"
+  },
+  {
+    "number": "482",
+    "title": "I Come with Joy, a Child of God",
+    "tune": "DOVE OF PEACE",
+    "book": "cranberry"
+  },
+  {
+    "number": "483",
+    "title": "Here Is Bread",
+    "tune": "HERE IS BREAD",
+    "book": "cranberry"
+  },
+  {
+    "number": "484",
+    "title": "As When a Shepherd Calls His Sheep",
+    "tune": "BICENTENNIAL",
+    "book": "cranberry"
+  },
+  {
+    "number": "485",
+    "title": "I Am the Bread of Life",
+    "tune": "I AM THE BREAD",
+    "book": "cranberry"
+  },
+  {
+    "number": "486",
+    "title": "Nuestro Padre Nos Invita (God Extends an Invitation)",
+    "tune": "NUESTRO PADRE",
+    "book": "cranberry"
+  },
+  {
+    "number": "487",
+    "title": "What Feast of Love Is Offered Here",
+    "tune": "GREENSLEEVES",
+    "book": "cranberry"
+  },
+  {
+    "number": "488",
+    "title": "Soul, Adorn Yourself with Gladness",
+    "tune": "SCHMÜCKE DICH",
+    "book": "cranberry"
+  },
+  {
+    "number": "489",
+    "title": "Vengo a Ti, Jesús Amado (Soul, Adorn Yourself with Gladness)",
+    "tune": "CANTO AL BORINQUEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "490",
+    "title": "Let All Mortal Flesh Keep Silence",
+    "tune": "PICARDY",
+    "book": "cranberry"
+  },
+  {
+    "number": "491",
+    "title": "Come, Let Us Eat, for Now the Feast Is Spread",
+    "tune": "A VA DE",
+    "book": "cranberry"
+  },
+  {
+    "number": "492",
+    "title": "I Will Bless the Lord at All Times",
+    "tune": "STONERIDGE",
+    "book": "cranberry"
+  },
+  {
+    "number": "493",
+    "title": "I Will Bless the Lord at All Times",
+    "tune": "TASTE AND SEE",
+    "book": "cranberry"
+  },
+  {
+    "number": "494",
+    "title": "For the Bread Which You Have Broken",
+    "tune": "OMNI DIE",
+    "book": "cranberry"
+  },
+  {
+    "number": "495",
+    "title": "We Who Once Were Dead",
+    "tune": "MIDDEN IN DE DOOD",
+    "book": "cranberry"
+  },
+  {
+    "number": "496",
+    "title": "Gentile or Jew",
+    "tune": "ONE BREAD, ONE BODY",
+    "book": "cranberry"
+  },
+  {
+    "number": "497",
+    "title": "Strengthen for Service, Lord, the Hands",
+    "tune": "BUCKHURST RUN",
+    "book": "cranberry"
+  },
+  {
+    "number": "498",
+    "title": "Cantaremos Al Señor (We Will Praise God, We Will Sing)",
+    "tune": "UNIDOS EN LA FIESTA",
+    "book": "cranberry"
+  },
+  {
+    "number": "499",
+    "title": "O Lord, We Praise You, Bless You, and Adore You",
+    "tune": "GOTT SEI GELOBET UND GEBENEDEIET",
+    "book": "cranberry"
+  },
+  {
+    "number": "500",
+    "title": "Once We Were a People Afraid",
+    "tune": "NOW WE REMAIN",
+    "book": "cranberry"
+  },
+  {
+    "number": "501",
+    "title": "Come with Us, O Blessed Jesus",
+    "tune": "WERDE MUNTER",
+    "book": "cranberry"
+  },
+  {
+    "number": "502",
+    "title": "The King of Love My Shepherd Is",
+    "tune": "ST. COLUMBA",
+    "book": "cranberry"
+  },
+  {
+    "number": "503",
+    "title": "A Mighty Fortress Is Our God",
+    "tune": "EIN FESTE BURG",
+    "book": "cranberry"
+  },
+  {
+    "number": "504",
+    "title": "A Mighty Fortress Is Our God",
+    "tune": "EIN FESTE BURG",
+    "book": "cranberry"
+  },
+  {
+    "number": "505",
+    "title": "A Mighty Fortress Is Our God",
+    "tune": "EIN FESTE BURG",
+    "book": "cranberry"
+  },
+  {
+    "number": "506",
+    "title": "The Word of God Is Source and Seed",
+    "tune": "GAUDEAMUS DOMINO",
+    "book": "cranberry"
+  },
+  {
+    "number": "507",
+    "title": "O God of Light, Your Word, a Lamp Unfailing",
+    "tune": "ATKINSON",
+    "book": "cranberry"
+  },
+  {
+    "number": "508",
+    "title": "As Rain from the Clouds Will You Word Come to Earth",
+    "tune": "AFTON WATER",
+    "book": "cranberry"
+  },
+  {
+    "number": "509",
+    "title": "God's Word Is Our Great Heritage",
+    "tune": "EIN FESTE BURG",
+    "book": "cranberry"
+  },
+  {
+    "number": "510",
+    "title": "Word of God, Come Down on Earth",
+    "tune": "LIEBSTER JESU, WIR SIND HIER",
+    "book": "cranberry"
+  },
+  {
+    "number": "511",
+    "title": "Thy Strong Word Did Cleave the Darkness",
+    "tune": "EBENEZER",
+    "book": "cranberry"
+  },
+  {
+    "number": "512",
+    "title": "Lord, Let My Heart Be Good Soil",
+    "tune": "GOOD SOIL",
+    "book": "cranberry"
+  },
+  {
+    "number": "513",
+    "title": "Yesu Alisema (Jesus Gave His Mandate)",
+    "tune": "NENO LAKE MUNGU",
+    "book": "cranberry"
+  },
+  {
+    "number": "514",
+    "title": "O Word of God Incarnate",
+    "tune": "MUNICH",
+    "book": "cranberry"
+  },
+  {
+    "number": "515",
+    "title": "Break Now the Bread of Life",
+    "tune": "BREAD OF LIFE",
+    "book": "cranberry"
+  },
+  {
+    "number": "516",
+    "title": "Almighty God, Your Word Is Cast",
+    "tune": "ST. FLAVIAN",
+    "book": "cranberry"
+  },
+  {
+    "number": "517",
+    "title": "Lord, Keep Us Steadfast in Your Word",
+    "tune": "ERHALT UNS, HERR",
+    "book": "cranberry"
+  },
+  {
+    "number": "518",
+    "title": "Wisdom Calls Throught the City",
+    "tune": "WISDOM'S FEAST",
+    "book": "cranberry"
+  },
+  {
+    "number": "519",
+    "title": "Open Your Ears, O Faithful People",
+    "tune": "YSIRAEL V'ORAITA",
+    "book": "cranberry"
+  },
+  {
+    "number": "520",
+    "title": "Dearest Jesus, at Your Word",
+    "tune": "LIEBSTER JESU, WIR SIND HIER",
+    "book": "cranberry"
+  },
+  {
+    "number": "521",
+    "title": "O Day of Rest and Gladness",
+    "tune": "ELLACOMBE",
+    "book": "cranberry"
+  },
+  {
+    "number": "522",
+    "title": "As We Gather at Your Table",
+    "tune": "IN BABILONE",
+    "book": "cranberry"
+  },
+  {
+    "number": "523",
+    "title": "Hoy Me Levanto Muy Temprano (I Will Rise in the Early Morning)",
+    "tune": "VAMOS TODOS AL BANQUETE",
+    "book": "cranberry"
+  },
+  {
+    "number": "524",
+    "title": "What Is This Place Where We Are Meeting?",
+    "tune": "KOMT NU MET ZANG",
+    "book": "cranberry"
+  },
+  {
+    "number": "525",
+    "title": "Du äR Helig, Du äR Hel (You Are Holy, You Are Whole)",
+    "tune": "DU ÄR HELIG",
+    "book": "cranberry"
+  },
+  {
+    "number": "526",
+    "title": "God Is Here! as We Your People",
+    "tune": "ABBOT'S LEIGH",
+    "book": "cranberry"
+  },
+  {
+    "number": "527",
+    "title": "Lord, Jesus Christ, Be Present Now",
+    "tune": "HERR JESU CHRIST, DICH ZU UNS WEND",
+    "book": "cranberry"
+  },
+  {
+    "number": "528",
+    "title": "Confitemini Domino (Come and Fill Our Hearts with You Peace)",
+    "tune": "CONFITEMINI DOMINO",
+    "book": "cranberry"
+  },
+  {
+    "number": "529",
+    "title": "Jesu, Tawa Pano (Jesus, We Are Gathered)",
+    "tune": "JESU, TAWA PANO",
+    "book": "cranberry"
+  },
+  {
+    "number": "530",
+    "title": "Sekai No Tomo to Te O Tsunagi (Here, O Lord, Your Servants Gather)",
+    "tune": "TŌKYŌ",
+    "book": "cranberry"
+  },
+  {
+    "number": "531",
+    "title": "The Trumpets Sound the Angels Sing",
+    "tune": "THE FEAST IS READY",
+    "book": "cranberry"
+  },
+  {
+    "number": "532",
+    "title": "Here in This Place the New Light Is Streaming",
+    "tune": "GATHER US IN",
+    "book": "cranberry"
+  },
+  {
+    "number": "533",
+    "title": "Open Now Thy Gates of Beauty",
+    "tune": "UNSER HERRSCHER",
+    "book": "cranberry"
+  },
+  {
+    "number": "534",
+    "title": "Savior, Again to Your Dear Name We Rasie",
+    "tune": "ELLERS",
+    "book": "cranberry"
+  },
+  {
+    "number": "535",
+    "title": "Christ the Lord to Us Said",
+    "tune": "HALELUYA! PELO TSA RONA",
+    "book": "cranberry"
+  },
+  {
+    "number": "536",
+    "title": "God Be with You Till We Meet Again",
+    "tune": "GOD BE WITH YOU",
+    "book": "cranberry"
+  },
+  {
+    "number": "537",
+    "title": "On Our Way Rejoicing",
+    "tune": "HERMAS",
+    "book": "cranberry"
+  },
+  {
+    "number": "538",
+    "title": "Enviado Soy De Dios, Mi Mano Lista Está (The Lord Now Sends Us Forth with Hands to Serve and Give)",
+    "tune": "ENVIADO",
+    "book": "cranberry"
+  },
+  {
+    "number": "539",
+    "title": "Abide, O Dearest Jesus",
+    "tune": "CHRISTUS, DER IS MEIN LEBEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "540",
+    "title": "Go, Make Disciples",
+    "tune": "GO, MAKE DISCIPLES",
+    "book": "cranberry"
+  },
+  {
+    "number": "541",
+    "title": "O Jesus, Blessed Lord",
+    "tune": "UD GÅR DU NU PÅ LIVETS VEJ",
+    "book": "cranberry"
+  },
+  {
+    "number": "542",
+    "title": "O Living Bread from Heaven",
+    "tune": "AURELIA",
+    "book": "cranberry"
+  },
+  {
+    "number": "543",
+    "title": "Go, My Children, with My Blessing",
+    "tune": "AR HYD Y NOS",
+    "book": "cranberry"
+  },
+  {
+    "number": "544",
+    "title": "Praise the Lord, Rise up Rejoicing",
+    "tune": "ALLES IST AN GOTTES SEGEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "545",
+    "title": "Lord, Dismiss Us with Your Blessing",
+    "tune": "SICILIAN MARINERS",
+    "book": "cranberry"
+  },
+  {
+    "number": "546",
+    "title": "To Be Your Presence Is Our Mission Here",
+    "tune": "ENGELBERG",
+    "book": "cranberry"
+  },
+  {
+    "number": "547",
+    "title": "Sent Forth by God's Blessing",
+    "tune": "THE ASH GROVE",
+    "book": "cranberry"
+  },
+  {
+    "number": "548",
+    "title": "Rise, O Church, Like Christ Arisen",
+    "tune": "SURGE ECCLESIA",
+    "book": "cranberry"
+  },
+  {
+    "number": "549",
+    "title": "Thuma Mina (Send Me, Jesus)",
+    "tune": "THUMA MINA, NOKOS YAM",
+    "book": "cranberry"
+  },
+  {
+    "number": "550",
+    "title": "On What Has Now Been Sown",
+    "tune": "DARWALL'S 148TH",
+    "book": "cranberry"
+  },
+  {
+    "number": "551",
+    "title": "The Spirit Sends Us Forth to Serve",
+    "tune": "CHESTERFIELD",
+    "book": "cranberry"
+  },
+  {
+    "number": "552",
+    "title": "Blessed Be the God of Israel",
+    "tune": "MERLE'S TUNE",
+    "book": "cranberry"
+  },
+  {
+    "number": "553",
+    "title": "Christ, Whose Glory Fills the Skies",
+    "tune": "RATISBON",
+    "book": "cranberry"
+  },
+  {
+    "number": "554",
+    "title": "Lord, Your Hands Have Formed This World",
+    "tune": "GAYOM NI HIGAMI",
+    "book": "cranberry"
+  },
+  {
+    "number": "555",
+    "title": "Cantemos Al Señor (Oh, Sing to God Above)",
+    "tune": "ROSAS",
+    "book": "cranberry"
+  },
+  {
+    "number": "556",
+    "title": "Morning Has Broken",
+    "tune": "BUNESSAN",
+    "book": "cranberry"
+  },
+  {
+    "number": "557",
+    "title": "Awake, My Soul, and with the Sun",
+    "tune": "MORNING HYMN",
+    "book": "cranberry"
+  },
+  {
+    "number": "558",
+    "title": "Lord God, We Praise You, Now the Night Is Over",
+    "tune": "CHRISTE SANCTORUM",
+    "book": "cranberry"
+  },
+  {
+    "number": "559",
+    "title": "O Splendor of God's Glory Bright",
+    "tune": "SPLENDOR PATERNAE",
+    "book": "cranberry"
+  },
+  {
+    "number": "560",
+    "title": "Christ, Mighty Savior, Light of All Creation",
+    "tune": "INNISFREE FARM",
+    "book": "cranberry"
+  },
+  {
+    "number": "561",
+    "title": "Joyous Light of Heav'nly Glory",
+    "tune": "JOYOUS LIGHT",
+    "book": "cranberry"
+  },
+  {
+    "number": "562",
+    "title": "O Radiant Light, O Sun Divine",
+    "tune": "JESU DULCIS MEMORIA",
+    "book": "cranberry"
+  },
+  {
+    "number": "563",
+    "title": "O Light Whose Splendor Thrills and Gladdens",
+    "tune": "ST. CLEMENT",
+    "book": "cranberry"
+  },
+  {
+    "number": "564",
+    "title": "God, Who Made the Earth and Heaven",
+    "tune": "AR HYD Y NOS",
+    "book": "cranberry"
+  },
+  {
+    "number": "565",
+    "title": "All Praise to Thee, My God, This Night",
+    "tune": "TALLIS' CANON",
+    "book": "cranberry"
+  },
+  {
+    "number": "566",
+    "title": "When Twilight Comes and the Sun Sets",
+    "tune": "DAPIT HAPON",
+    "book": "cranberry"
+  },
+  {
+    "number": "567",
+    "title": "To You Before the Close of Day",
+    "tune": "JAM LUCIS",
+    "book": "cranberry"
+  },
+  {
+    "number": "568",
+    "title": "Now Rest Beneath Night's Shadow",
+    "tune": "O WELT, ICH MUSS DICH LASSEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "569",
+    "title": "The Day You Gave Us, Lord, Has Ended",
+    "tune": "ST. CLEMENT",
+    "book": "cranberry"
+  },
+  {
+    "number": "570",
+    "title": "Now the Day Is Over",
+    "tune": "MERRIAL",
+    "book": "cranberry"
+  },
+  {
+    "number": "571",
+    "title": "O Trinity, O Blessed Light",
+    "tune": "O HEILIGE DREIFALTICKEIT",
+    "book": "cranberry"
+  },
+  {
+    "number": "572",
+    "title": "Now It Is Evening",
+    "tune": "BOZEMAN",
+    "book": "cranberry"
+  },
+  {
+    "number": "573",
+    "title": "My Soul Now Magnifies the Lord",
+    "tune": "ICH HEB MEIN AUGEN SEHNLICH AUF",
+    "book": "cranberry"
+  },
+  {
+    "number": "574",
+    "title": "I, the Lord of Sea and Sky",
+    "tune": "HERE I AM, LORD",
+    "book": "cranberry"
+  },
+  {
+    "number": "575",
+    "title": "In Christ Called to Baptize, We Witness to Grace",
+    "tune": "ST. DENIO",
+    "book": "cranberry"
+  },
+  {
+    "number": "576",
+    "title": "We All Are One in Mission",
+    "tune": "KUORTANE",
+    "book": "cranberry"
+  },
+  {
+    "number": "577",
+    "title": "Creator Spirit, Heav'nly Dove",
+    "tune": "VENI CREATOR SPIRITUS",
+    "book": "cranberry"
+  },
+  {
+    "number": "578",
+    "title": "Creator Spirit, Heav'nly Dove",
+    "tune": "KOMM, GOTT SCHÖPFER",
+    "book": "cranberry"
+  },
+  {
+    "number": "579",
+    "title": "Lord, You Give the Great Commission",
+    "tune": "ABBOT'S LEIGH",
+    "book": "cranberry"
+  },
+  {
+    "number": "580",
+    "title": "How Clear Is Our Vocation, Lord",
+    "tune": "REPTON",
+    "book": "cranberry"
+  },
+  {
+    "number": "581",
+    "title": "I Will Come to You in the Silence",
+    "tune": "YOU ARE MINE",
+    "book": "cranberry"
+  },
+  {
+    "number": "582",
+    "title": "Holy Spirit, Ever Dwelling",
+    "tune": "IN BABILONE",
+    "book": "cranberry"
+  },
+  {
+    "number": "583",
+    "title": "Que Mi Vida Entera Esté (Take My Hands and Let Them Move)",
+    "tune": "TOMA MI VOLUNTAD",
+    "book": "cranberry"
+  },
+  {
+    "number": "584",
+    "title": "The Son of God, Our Christ, the Word the Way",
+    "tune": "SURSUM CORDA",
+    "book": "cranberry"
+  },
+  {
+    "number": "585",
+    "title": "Hear Us Now, Our God, and Father",
+    "tune": "HYFRYDOL",
+    "book": "cranberry"
+  },
+  {
+    "number": "586",
+    "title": "This Is a Day, Lord",
+    "tune": "BUNESSAN",
+    "book": "cranberry"
+  },
+  {
+    "number": "587",
+    "title": "There's a Wideness in God's Mercy",
+    "tune": "ST. HELENA",
+    "book": "cranberry"
+  },
+  {
+    "number": "588",
+    "title": "There's a Wideness in God's Mercy",
+    "tune": "LORD, REVIVE US",
+    "book": "cranberry"
+  },
+  {
+    "number": "589",
+    "title": "All Depends on Our Possessing",
+    "tune": "ALLES IST AN GOTTES SEGEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "590",
+    "title": "Salvation Unto Us Has Come",
+    "tune": "ES IST DAS HEIL",
+    "book": "cranberry"
+  },
+  {
+    "number": "591",
+    "title": "That Priceless Grace",
+    "tune": "THAT PRICELESS GRACE",
+    "book": "cranberry"
+  },
+  {
+    "number": "592",
+    "title": "Just as I Am, Without One Plea",
+    "tune": "WOODWORTH",
+    "book": "cranberry"
+  },
+  {
+    "number": "593",
+    "title": "People Who Walk in Darkness Have Sought",
+    "tune": "LA CROSSE",
+    "book": "cranberry"
+  },
+  {
+    "number": "594",
+    "title": "Dear Christians, One and All, Rejoice",
+    "tune": "NUN FREUT EUCH",
+    "book": "cranberry"
+  },
+  {
+    "number": "595",
+    "title": "Jesus Loves Me! This I Know",
+    "tune": "JESUS LOVES ME",
+    "book": "cranberry"
+  },
+  {
+    "number": "596",
+    "title": "My Hope Is Built on Nothing Less",
+    "tune": "THE SOLID ROCK",
+    "book": "cranberry"
+  },
+  {
+    "number": "597",
+    "title": "My Hope Is Built on Nothing Less",
+    "tune": "MELITA",
+    "book": "cranberry"
+  },
+  {
+    "number": "598",
+    "title": "For by Grace You Have Been Saved and Even Faith Is Not Your Own",
+    "tune": "ARMOLAULU",
+    "book": "cranberry"
+  },
+  {
+    "number": "599",
+    "title": "Lord Jesus, Think on Me",
+    "tune": "SOUTHWELL",
+    "book": "cranberry"
+  },
+  {
+    "number": "600",
+    "title": "Out of the Depths I Cry to You",
+    "tune": "AUS TIEFER NOT",
+    "book": "cranberry"
+  },
+  {
+    "number": "601",
+    "title": "Savior, When in Dust to You",
+    "tune": "ABERYSTWYTH",
+    "book": "cranberry"
+  },
+  {
+    "number": "602",
+    "title": "Otče Nebeský, Svoritel'u Sveta, Bože, Zmiluj Sa Nad Nami (O God, Father in Heaven, Have Mercy Upon Us)",
+    "tune": "ZNÁME TO, PANE BOŽ NÁŠ",
+    "book": "cranberry"
+  },
+  {
+    "number": "603",
+    "title": "God, When Human Bonds Are Broken",
+    "tune": "MERTON",
+    "book": "cranberry"
+  },
+  {
+    "number": "604",
+    "title": "O Christ, Our Hope, Our Hearts' Desire",
+    "tune": "LOBT GOTT, IHR CHRISTEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "605",
+    "title": "Forgive Our Sins as We Forgive",
+    "tune": "DETROIT",
+    "book": "cranberry"
+  },
+  {
+    "number": "606",
+    "title": "Our Father, We Have Wandered",
+    "tune": "HERZLICH TUT MICH VERLANGEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "607",
+    "title": "Come, Ye Disconsolate, Where'er Ye Languish",
+    "tune": "CONSOLATOR",
+    "book": "cranberry"
+  },
+  {
+    "number": "608",
+    "title": "Softly and Tenderly Jesus Is Calling",
+    "tune": "THOMPSON",
+    "book": "cranberry"
+  },
+  {
+    "number": "609",
+    "title": "Chief of Sinners Though I Be",
+    "tune": "GETHSEMANE",
+    "book": "cranberry"
+  },
+  {
+    "number": "610",
+    "title": "O Christ, the Healer, We Have Come",
+    "tune": "DISTRESS",
+    "book": "cranberry"
+  },
+  {
+    "number": "611",
+    "title": "I Heard the Voice of Jesus Say",
+    "tune": "KINGSFOLD",
+    "book": "cranberry"
+  },
+  {
+    "number": "612",
+    "title": "You Who Know Our Fears and Sadness",
+    "tune": "HEALER OF OUR EVERY ILL",
+    "book": "cranberry"
+  },
+  {
+    "number": "613",
+    "title": "Thy Holy Wings, O Savior",
+    "tune": "BRED DINA VIDA VINGAR",
+    "book": "cranberry"
+  },
+  {
+    "number": "614",
+    "title": "Sometimes I Feel Discouraged",
+    "tune": "BALM IN GILEAD",
+    "book": "cranberry"
+  },
+  {
+    "number": "615",
+    "title": "In All Our Grief and Fear We Turn to You",
+    "tune": "FREDERICKTOWN",
+    "book": "cranberry"
+  },
+  {
+    "number": "616",
+    "title": "Jesus, Remember Me",
+    "tune": "REMEMBER ME",
+    "book": "cranberry"
+  },
+  {
+    "number": "617",
+    "title": "We Come to You for Healing, Lord",
+    "tune": "MARTYRDOM",
+    "book": "cranberry"
+  },
+  {
+    "number": "618",
+    "title": "Guide Me Ever, Great Redeemer",
+    "tune": "CWM RHONDDA",
+    "book": "cranberry"
+  },
+  {
+    "number": "619",
+    "title": "I Know That My Redeemer Lives!",
+    "tune": "DUKE STREET",
+    "book": "cranberry"
+  },
+  {
+    "number": "620",
+    "title": "How Sweet the Name of Jesus Sounds",
+    "tune": "ST. PETER",
+    "book": "cranberry"
+  },
+  {
+    "number": "621",
+    "title": "Jesus Lives, My Sure Defense",
+    "tune": "JESUS, MEINE ZUVERSICHT",
+    "book": "cranberry"
+  },
+  {
+    "number": "622",
+    "title": "Dwell in the One Who Raised Christ from the Dead",
+    "tune": "NEITHER DEATH NOR LIFE",
+    "book": "cranberry"
+  },
+  {
+    "number": "623",
+    "title": "Rock of Ages, Cleft for Me",
+    "tune": "TOPLADY",
+    "book": "cranberry"
+  },
+  {
+    "number": "624",
+    "title": "Jesus, Still Lead On",
+    "tune": "SEELENBRÄUTIGAM",
+    "book": "cranberry"
+  },
+  {
+    "number": "625",
+    "title": "Come, We That Love the Lord",
+    "tune": "MARCHING TO ZION",
+    "book": "cranberry"
+  },
+  {
+    "number": "626",
+    "title": "By Gracious Pow'rs so Wonderfully Sheltered",
+    "tune": "TELOS",
+    "book": "cranberry"
+  },
+  {
+    "number": "627",
+    "title": "O Day Full of Grace That Now We See",
+    "tune": "DEN SIGNEDE DAG",
+    "book": "cranberry"
+  },
+  {
+    "number": "628",
+    "title": "Jerusalem, My Happy Home",
+    "tune": "LAND OF REST",
+    "book": "cranberry"
+  },
+  {
+    "number": "629",
+    "title": "Abide with Me, Fast Falls the Eventide",
+    "tune": "EVENTIDE",
+    "book": "cranberry"
+  },
+  {
+    "number": "630",
+    "title": "In Heav'n Above, in Heav'n Above",
+    "tune": "I HIMMELEN, I HIMMELEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "631",
+    "title": "Love Divine, All Loves Excelling",
+    "tune": "HYFRYDOL",
+    "book": "cranberry"
+  },
+  {
+    "number": "632",
+    "title": "O God, Our Help in Ages Past",
+    "tune": "ST. ANNE",
+    "book": "cranberry"
+  },
+  {
+    "number": "633",
+    "title": "Just Remember the Good Things God Has Done",
+    "tune": "THIS FAR BY FAITH",
+    "book": "cranberry"
+  },
+  {
+    "number": "634",
+    "title": "All Hail the Pow'r of Jesus' Name",
+    "tune": "CORONATION",
+    "book": "cranberry"
+  },
+  {
+    "number": "635",
+    "title": "We Walk by Faith and Not by Sight",
+    "tune": "SHANTI",
+    "book": "cranberry"
+  },
+  {
+    "number": "636",
+    "title": "How Small Our Span of Life, O God",
+    "tune": "KINGSFOLD",
+    "book": "cranberry"
+  },
+  {
+    "number": "637",
+    "title": "Holy God, Holy and Glorious",
+    "tune": "NELSON",
+    "book": "cranberry"
+  },
+  {
+    "number": "638",
+    "title": "Blessed Assurance, Jesus Is Mine!",
+    "tune": "ASSURANCE",
+    "book": "cranberry"
+  },
+  {
+    "number": "639",
+    "title": "Pues Si Vivimos, Para éL Vivimos (When We Are Living, It Is in Christ Jesus)",
+    "tune": "SOMOS DEL SEÑOR",
+    "book": "cranberry"
+  },
+  {
+    "number": "640",
+    "title": "Our Father, by Whose Name",
+    "tune": "RHOSYMEDRE",
+    "book": "cranberry"
+  },
+  {
+    "number": "641",
+    "title": "Let Us Build a House Where Love Can Dwell",
+    "tune": "TWO OAKS",
+    "book": "cranberry"
+  },
+  {
+    "number": "642",
+    "title": "Ubi Caritas Et Amor (Where True Charity and Love Abide)",
+    "tune": "TAIZÉ UBI CARITAS",
+    "book": "cranberry"
+  },
+  {
+    "number": "643",
+    "title": "Somos Uno En Cristo, Somos Uno (We Are All One in Christ, We Are One Body)",
+    "tune": "SOMOS UNO",
+    "book": "cranberry"
+  },
+  {
+    "number": "644",
+    "title": "Although I Speak with Angel's Tongue",
+    "tune": "O WALY WALY",
+    "book": "cranberry"
+  },
+  {
+    "number": "645",
+    "title": "Christ Is Made the Sure Foundation",
+    "tune": "WESTMINSTER ABBEY",
+    "book": "cranberry"
+  },
+  {
+    "number": "646",
+    "title": "La Paz Del Señor, La Paz Del Señor (The Peace of the Lord, the Peace of the Lord)",
+    "tune": "LA PAZ DEL SEÑOR",
+    "book": "cranberry"
+  },
+  {
+    "number": "647",
+    "title": "Glorious Things of You Are Spoken",
+    "tune": "BLAENWERN",
+    "book": "cranberry"
+  },
+  {
+    "number": "648",
+    "title": "Beloved, God's Chosen, Put on as a Garment",
+    "tune": "ANDREW'S SONG",
+    "book": "cranberry"
+  },
+  {
+    "number": "649",
+    "title": "Miren Qué Bueno Es Cuando Nos Reunimos Todos Juntos (How Pleasant and Harmonious When God's People Are Together)",
+    "tune": "MIREN QUÉ BUENO",
+    "book": "cranberry"
+  },
+  {
+    "number": "650",
+    "title": "In Christ There Is No East or West",
+    "tune": "MCKEE",
+    "book": "cranberry"
+  },
+  {
+    "number": "651",
+    "title": "Oh, Praise the Gracious Pow'r",
+    "tune": "CHRISTPRAISE RAY",
+    "book": "cranberry"
+  },
+  {
+    "number": "652",
+    "title": "Built on a Rock the Church Shall Stand",
+    "tune": "KIRKEN DEN ER ET GAMMELT HUS",
+    "book": "cranberry"
+  },
+  {
+    "number": "653",
+    "title": "We Are Gathered by the One Love of Christ Jesus",
+    "tune": "UBI CARITAS",
+    "book": "cranberry"
+  },
+  {
+    "number": "654",
+    "title": "The Church's One Foundation",
+    "tune": "AURELIA",
+    "book": "cranberry"
+  },
+  {
+    "number": "655",
+    "title": "Son of God, Eternal Savior",
+    "tune": "IN BABILONE",
+    "book": "cranberry"
+  },
+  {
+    "number": "656",
+    "title": "Blest Be the Tie That Binds",
+    "tune": "DENNIS",
+    "book": "cranberry"
+  },
+  {
+    "number": "657",
+    "title": "Rise, O Sun of Righteousness",
+    "tune": "SONNE DER GERCHTIGKEIT",
+    "book": "cranberry"
+  },
+  {
+    "number": "658",
+    "title": "O Jesus, Joy of Living Hearts",
+    "tune": "WALTON",
+    "book": "cranberry"
+  },
+  {
+    "number": "659",
+    "title": "Will You Let Me Be Your Servant",
+    "tune": "THE SERVANT SONG",
+    "book": "cranberry"
+  },
+  {
+    "number": "660",
+    "title": "Come, Christians, Follow Where Our Captain Trod",
+    "tune": "CRUCIFER",
+    "book": "cranberry"
+  },
+  {
+    "number": "661",
+    "title": "I Love to Tell the Story",
+    "tune": "HANKEY",
+    "book": "cranberry"
+  },
+  {
+    "number": "662",
+    "title": "Christ Is the King! O Friends, Rejoice",
+    "tune": "BEVERLY",
+    "book": "cranberry"
+  },
+  {
+    "number": "663",
+    "title": "Spread, Oh, Spread, Almighty Word",
+    "tune": "GOTT SEI DANK",
+    "book": "cranberry"
+  },
+  {
+    "number": "664",
+    "title": "El Cielo Canta Alegría (Heaven Is Singing for Joy)",
+    "tune": "ALEGRÍA",
+    "book": "cranberry"
+  },
+  {
+    "number": "665",
+    "title": "Rise, Shine, You People! Christ the Lord Has Entered",
+    "tune": "WOJTKIEWIECZ",
+    "book": "cranberry"
+  },
+  {
+    "number": "666",
+    "title": "What Wondrous Love Is This, O My Soul, O My Soul!",
+    "tune": "WONDROUS LOVE",
+    "book": "cranberry"
+  },
+  {
+    "number": "667",
+    "title": "\"Take up Your Cross,\" the Savior Said",
+    "tune": "BOURBON",
+    "book": "cranberry"
+  },
+  {
+    "number": "668",
+    "title": "O Zion Haste, Your Mission High Fulfilling",
+    "tune": "ANGELIC SONGS",
+    "book": "cranberry"
+  },
+  {
+    "number": "669",
+    "title": "Rise up, O Saints of God!",
+    "tune": "FESTAL SONG",
+    "book": "cranberry"
+  },
+  {
+    "number": "670",
+    "title": "Build Us up, Lord, Build Us Up",
+    "tune": "BUILD US UP",
+    "book": "cranberry"
+  },
+  {
+    "number": "671",
+    "title": "Lord, the Light of Your Love Is Shining",
+    "tune": "SHINE, JESUS, SHINE",
+    "book": "cranberry"
+  },
+  {
+    "number": "672",
+    "title": "Signs and Wonders Lead the Dancing",
+    "tune": "FREU DICH SEHR",
+    "book": "cranberry"
+  },
+  {
+    "number": "673",
+    "title": "God, Whose Almighty Word",
+    "tune": "ITALIAN HYMN",
+    "book": "cranberry"
+  },
+  {
+    "number": "674",
+    "title": "Let Us Talents and Tongues Employ",
+    "tune": "LINSTEAD",
+    "book": "cranberry"
+  },
+  {
+    "number": "675",
+    "title": "O Christ, Our Light, O Radiance True",
+    "tune": "O JESU CHRISTE, WAHRES LICHT",
+    "book": "cranberry"
+  },
+  {
+    "number": "676",
+    "title": "Lord, Speak to Us, That We May Speak",
+    "tune": "CANONBURY",
+    "book": "cranberry"
+  },
+  {
+    "number": "677",
+    "title": "This Little Light of Mine, I'm Goin'a Let It Shine",
+    "tune": "THIS JOY",
+    "book": "cranberry"
+  },
+  {
+    "number": "678",
+    "title": "God, Whose Giving Knows No Ending",
+    "tune": "RUSTINGTON",
+    "book": "cranberry"
+  },
+  {
+    "number": "679",
+    "title": "For the Fruit of All Creation",
+    "tune": "AR HYD Y NOS",
+    "book": "cranberry"
+  },
+  {
+    "number": "680",
+    "title": "Aramos Nuestros Campos (We Plow the Fields and Scatter)",
+    "tune": "SAN FERNANDO",
+    "book": "cranberry"
+  },
+  {
+    "number": "681",
+    "title": "We Plow the Fields and Scatter",
+    "tune": "WIR PFLÜGEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "682",
+    "title": "Reamo Leboga (To God Our Thanks We Give)",
+    "tune": "REAMO LEBOGA",
+    "book": "cranberry"
+  },
+  {
+    "number": "683",
+    "title": "The Numberless Gifts of God's Mercies",
+    "tune": "JAG KAN ICKE RÄKNA DEM ALLA",
+    "book": "cranberry"
+  },
+  {
+    "number": "684",
+    "title": "Creating God, Your Fingers Trace",
+    "tune": "PROSPECT",
+    "book": "cranberry"
+  },
+  {
+    "number": "685",
+    "title": "Take My Life, That I May Be",
+    "tune": "PATMOS",
+    "book": "cranberry"
+  },
+  {
+    "number": "686",
+    "title": "We Give Thee but Thine Own",
+    "tune": "HEATH",
+    "book": "cranberry"
+  },
+  {
+    "number": "687",
+    "title": "Come to Us, Creative Spirit",
+    "tune": "CASTLEWOOD",
+    "book": "cranberry"
+  },
+  {
+    "number": "688",
+    "title": "Lord of Light, Your Name Outshining",
+    "tune": "ABBOT'S LEIGH",
+    "book": "cranberry"
+  },
+  {
+    "number": "689",
+    "title": "Praise and Thanksgiving",
+    "tune": "BUNESSAN",
+    "book": "cranberry"
+  },
+  {
+    "number": "690",
+    "title": "We Raise Our Hands to You, O Lord",
+    "tune": "VI REKKER VÅRE HENDER FREM",
+    "book": "cranberry"
+  },
+  {
+    "number": "691",
+    "title": "Accept, O Lord, the Gifts We Bring",
+    "tune": "BARBARA ALLEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "692",
+    "title": "We Lift Our Voices, We Lift Our Hands",
+    "tune": "OFFERING",
+    "book": "cranberry"
+  },
+  {
+    "number": "693",
+    "title": "Come, Ye Thankful People, Come",
+    "tune": "ST. GEORGE'S WINDSOR",
+    "book": "cranberry"
+  },
+  {
+    "number": "694",
+    "title": "Sing to the Lord of Harvest",
+    "tune": "WIE LIEBLICH IST DER MAIEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "695",
+    "title": "As Saints of Old Their First-Fruits Brought",
+    "tune": "FOREST GREEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "696",
+    "title": "Jesus Calls Us; O'er the Tumult",
+    "tune": "GALILEE",
+    "book": "cranberry"
+  },
+  {
+    "number": "697",
+    "title": "I Am Weak but Thou Art Strong",
+    "tune": "CLOSER WALK",
+    "book": "cranberry"
+  },
+  {
+    "number": "698",
+    "title": "\"How Long, O God?\" the Psalmist Cries",
+    "tune": "LAND OF REST",
+    "book": "cranberry"
+  },
+  {
+    "number": "699",
+    "title": "In Deepest Night, in Darkest Days",
+    "tune": "DEEP BLUE",
+    "book": "cranberry"
+  },
+  {
+    "number": "700",
+    "title": "Where Armies Scourge the Countryside",
+    "tune": "PACE MIO DIO",
+    "book": "cranberry"
+  },
+  {
+    "number": "701",
+    "title": "Once We Sang and Danced with Gladness",
+    "tune": "KAS DZIEDĀJA",
+    "book": "cranberry"
+  },
+  {
+    "number": "702",
+    "title": "Mi Corazón Está Sangrando (This Heart of Mine Is in Deep Anguish",
+    "tune": "TÚ SEÑOR",
+    "book": "cranberry"
+  },
+  {
+    "number": "703",
+    "title": "O God, Why Are You Silent?",
+    "tune": "HERZLICH TUT MICH VERLANGEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "704",
+    "title": "When Pain of the World Surrounds Us",
+    "tune": "CALLED TO FOLLOW",
+    "book": "cranberry"
+  },
+  {
+    "number": "705",
+    "title": "God of Grace and God of Glory",
+    "tune": "CWM RHONDDA",
+    "book": "cranberry"
+  },
+  {
+    "number": "706",
+    "title": "Los Pobres Siempre Esperan El Amanecer (The Poor Ones of the World Awain the Dawn of Hope)",
+    "tune": "UN PUEBLO QUE CAMINA",
+    "book": "cranberry"
+  },
+  {
+    "number": "707",
+    "title": "Lord of Glory, You Have Bought Us",
+    "tune": "HYFRYDOL",
+    "book": "cranberry"
+  },
+  {
+    "number": "708",
+    "title": "Kneels at the Feet of His Friends",
+    "tune": "CHEREPONI",
+    "book": "cranberry"
+  },
+  {
+    "number": "709",
+    "title": "When Our Song Says Peace and the World Says War",
+    "tune": "JENKINS",
+    "book": "cranberry"
+  },
+  {
+    "number": "710",
+    "title": "Let Streams of Living Justice Flow Down Upon the Earth",
+    "tune": "THAXTED",
+    "book": "cranberry"
+  },
+  {
+    "number": "711",
+    "title": "O Day of Peace That Dimly Shines",
+    "tune": "JERUSALEM",
+    "book": "cranberry"
+  },
+  {
+    "number": "712",
+    "title": "Lord, Whose Love in Humble Service",
+    "tune": "BEACH SPRING",
+    "book": "cranberry"
+  },
+  {
+    "number": "713",
+    "title": "O God of Ev'ry Nation",
+    "tune": "LLANGLOFFAN",
+    "book": "cranberry"
+  },
+  {
+    "number": "714",
+    "title": "O God of Mercy, God of Light",
+    "tune": "JUST AS I AM",
+    "book": "cranberry"
+  },
+  {
+    "number": "715",
+    "title": "Longing for Light, We Wait in Darkness",
+    "tune": "CHRIST, BE OUR LIGHT",
+    "book": "cranberry"
+  },
+  {
+    "number": "716",
+    "title": "Lord of All Nations, Grant Me Grace",
+    "tune": "BEATUS VIR",
+    "book": "cranberry"
+  },
+  {
+    "number": "717",
+    "title": "Let Justice Flow Like Streams",
+    "tune": "ST. THOMAS",
+    "book": "cranberry"
+  },
+  {
+    "number": "718",
+    "title": "In a Lonely Manger Born",
+    "tune": "MABUNE",
+    "book": "cranberry"
+  },
+  {
+    "number": "719",
+    "title": "Where Cross the Crowded Ways of Life",
+    "tune": "WALTON",
+    "book": "cranberry"
+  },
+  {
+    "number": "720",
+    "title": "Come! Live in the Light!",
+    "tune": "WE ARE CALLED",
+    "book": "cranberry"
+  },
+  {
+    "number": "721",
+    "title": "Goodness Is Stronger Than Evil",
+    "tune": "GOODNESS IS STRONGER",
+    "book": "cranberry"
+  },
+  {
+    "number": "722",
+    "title": "O Christ, Your Heart, Compassionate",
+    "tune": "ELLACOMBE",
+    "book": "cranberry"
+  },
+  {
+    "number": "723",
+    "title": "My Soul Cries Out with a Joyful Shout",
+    "tune": "STAR OF COUNTY DOWN",
+    "book": "cranberry"
+  },
+  {
+    "number": "724",
+    "title": "All Who Love and Serve Your City",
+    "tune": "NEW ORLEANS",
+    "book": "cranberry"
+  },
+  {
+    "number": "725",
+    "title": "Cuando El Pobre Nada Tiene Y aún Reparte (When the Poor Ones, Who Have Nothing, Still Are Giving",
+    "tune": "EL CAMINO",
+    "book": "cranberry"
+  },
+  {
+    "number": "726",
+    "title": "Light Dawns on a Weary World",
+    "tune": "TEMPLE OF PEACE",
+    "book": "cranberry"
+  },
+  {
+    "number": "727",
+    "title": "Lord Christ, When First You Came to Earth",
+    "tune": "MIT FREUDEN ZART",
+    "book": "cranberry"
+  },
+  {
+    "number": "728",
+    "title": "Blest Are They, the Poor in Spirit",
+    "tune": "BLEST ARE THEY",
+    "book": "cranberry"
+  },
+  {
+    "number": "729",
+    "title": "The Church of Christ, in Ev'ry Age",
+    "tune": "WAREHAM",
+    "book": "cranberry"
+  },
+  {
+    "number": "730",
+    "title": "Lord Our God, with Praise We Come Before You",
+    "tune": "ROMEDAL",
+    "book": "cranberry"
+  },
+  {
+    "number": "731",
+    "title": "Earth and All Stars!",
+    "tune": "EARTH AND ALL STARS",
+    "book": "cranberry"
+  },
+  {
+    "number": "732",
+    "title": "I Was There to Hear Your Borning Cry",
+    "tune": "WATERLIFE",
+    "book": "cranberry"
+  },
+  {
+    "number": "733",
+    "title": "Great Is Thy Faithfulness, O God My Father",
+    "tune": "FAITHFULNESS",
+    "book": "cranberry"
+  },
+  {
+    "number": "734",
+    "title": "God, Whose Farm Is All Creation",
+    "tune": "HARVEST GIFTS",
+    "book": "cranberry"
+  },
+  {
+    "number": "735",
+    "title": "Mothering God, You Gave Me Birth",
+    "tune": "NORWICH",
+    "book": "cranberry"
+  },
+  {
+    "number": "736",
+    "title": "God the Sculptor of the Mountains",
+    "tune": "JENNINGS-HOUSTON",
+    "book": "cranberry"
+  },
+  {
+    "number": "737",
+    "title": "He Comes to Us as One Unknown",
+    "tune": "REPTON",
+    "book": "cranberry"
+  },
+  {
+    "number": "738",
+    "title": "God Created Heav'n and Earth",
+    "tune": "TŌA-SĪA",
+    "book": "cranberry"
+  },
+  {
+    "number": "739",
+    "title": "Touch the Earth Lightly",
+    "tune": "TENDERNESS",
+    "book": "cranberry"
+  },
+  {
+    "number": "740",
+    "title": "God of the Sparrow God of the Whale",
+    "tune": "ROEDER",
+    "book": "cranberry"
+  },
+  {
+    "number": "741",
+    "title": "Mayenziwe 'Ntando Yakho (Your Will Be Done on Earth, O Lord)",
+    "tune": "MAYENZIWE",
+    "book": "cranberry"
+  },
+  {
+    "number": "742",
+    "title": "What a Friend We Have in Jesus",
+    "tune": "CONVERSE",
+    "book": "cranberry"
+  },
+  {
+    "number": "743",
+    "title": "Now to the Holy Spirit Let Us Pray",
+    "tune": "NUN BITTEN WIR",
+    "book": "cranberry"
+  },
+  {
+    "number": "744",
+    "title": "In My Life, Lord",
+    "tune": "BE GLORIFIED",
+    "book": "cranberry"
+  },
+  {
+    "number": "745",
+    "title": "Lord, Teach Us How to Pray Aright",
+    "tune": "SONG 67",
+    "book": "cranberry"
+  },
+  {
+    "number": "746",
+    "title": "Our Father, God in Heav'n Above",
+    "tune": "VATER UNSER",
+    "book": "cranberry"
+  },
+  {
+    "number": "747",
+    "title": "Our Father, God in Heav'n Above",
+    "tune": "VATER UNSER",
+    "book": "cranberry"
+  },
+  {
+    "number": "748",
+    "title": "O God in Heaven",
+    "tune": "HALAD",
+    "book": "cranberry"
+  },
+  {
+    "number": "749",
+    "title": "O God of Love, O King of Peace",
+    "tune": "ERHALT UNS, HERR",
+    "book": "cranberry"
+  },
+  {
+    "number": "750",
+    "title": "Lord, Thee I Love with All My Heart",
+    "tune": "HERZLICH LIEB",
+    "book": "cranberry"
+  },
+  {
+    "number": "751",
+    "title": "O Lord, Hear My Prayer (The Lord Is My Song)",
+    "tune": "HEAR MY PRAYER",
+    "book": "cranberry"
+  },
+  {
+    "number": "752",
+    "title": "Lord, Listen to Your Children Praying",
+    "tune": "CHILDREN PRAYING",
+    "book": "cranberry"
+  },
+  {
+    "number": "753",
+    "title": "Dona Nobis Pacem, Pacem",
+    "tune": "DONA NOBIS PACEM",
+    "book": "cranberry"
+  },
+  {
+    "number": "754",
+    "title": "Jesus, the Very Thought of You",
+    "tune": "ST. AGNES",
+    "book": "cranberry"
+  },
+  {
+    "number": "755",
+    "title": "Jesus, Savior, Pilot Me",
+    "tune": "PILOT",
+    "book": "cranberry"
+  },
+  {
+    "number": "756",
+    "title": "Eternal Father, Strong to Save",
+    "tune": "MELITA",
+    "book": "cranberry"
+  },
+  {
+    "number": "757",
+    "title": "All My Hope on God Is Founded",
+    "tune": "MICHAEL",
+    "book": "cranberry"
+  },
+  {
+    "number": "758",
+    "title": "You Are the Way; to You Alone",
+    "tune": "DUNDEE",
+    "book": "cranberry"
+  },
+  {
+    "number": "759",
+    "title": "My Faith Looks up to Thee",
+    "tune": "OLIVET",
+    "book": "cranberry"
+  },
+  {
+    "number": "760",
+    "title": "O Christ the Same, Through All Our Story's Pages",
+    "tune": "RED HILL ROAD",
+    "book": "cranberry"
+  },
+  {
+    "number": "761",
+    "title": "Evening and Morning, Sunset and Dawning",
+    "tune": "DIE GÜLDNE SONNE",
+    "book": "cranberry"
+  },
+  {
+    "number": "762",
+    "title": "Que Acompaña a Nuestro Pueblo (Who Accompanies Our People)",
+    "tune": "CUÉLLAR",
+    "book": "cranberry"
+  },
+  {
+    "number": "763",
+    "title": "My Life Flows on in Endless Song",
+    "tune": "HOW CAN I KEEP FROM SINGING",
+    "book": "cranberry"
+  },
+  {
+    "number": "764",
+    "title": "Have No Fear, Little Flock",
+    "tune": "LITTLE FLOCK",
+    "book": "cranberry"
+  },
+  {
+    "number": "765",
+    "title": "Lord of All Hopefulness, Lord of All Joy",
+    "tune": "SLANE",
+    "book": "cranberry"
+  },
+  {
+    "number": "766",
+    "title": "Lord of Our Life and God of Our Salvation",
+    "tune": "ISTE CONFESSOR",
+    "book": "cranberry"
+  },
+  {
+    "number": "767",
+    "title": "Lord, Take My Hand and Lead Me",
+    "tune": "SO NIMM DENN MEINE HÄNDE",
+    "book": "cranberry"
+  },
+  {
+    "number": "768",
+    "title": "I Am Weak and I Need Thy Strength and Pow'r",
+    "tune": "LEAD ME, GUIDE ME",
+    "book": "cranberry"
+  },
+  {
+    "number": "769",
+    "title": "If You but Trust in God to Guide You",
+    "tune": "WER NUR DEN LIEBEN GOTT",
+    "book": "cranberry"
+  },
+  {
+    "number": "770",
+    "title": "In the Morning When I Rise",
+    "tune": "GIVE ME JESUS",
+    "book": "cranberry"
+  },
+  {
+    "number": "771",
+    "title": "God, Who Stretched the Spangled Heavens",
+    "tune": "HOLY MANNA",
+    "book": "cranberry"
+  },
+  {
+    "number": "772",
+    "title": "Oh, That the Lord Would Guide My Ways",
+    "tune": "EVAN",
+    "book": "cranberry"
+  },
+  {
+    "number": "773",
+    "title": "Precious Lord, Take My Hand",
+    "tune": "PRECIOUS LORD",
+    "book": "cranberry"
+  },
+  {
+    "number": "774",
+    "title": "What a Fellowship, What a Joy Divine",
+    "tune": "SHOWALTER",
+    "book": "cranberry"
+  },
+  {
+    "number": "775",
+    "title": "Jesus, Priceless Treasure",
+    "tune": "JESU, MEINE FREUDE",
+    "book": "cranberry"
+  },
+  {
+    "number": "776",
+    "title": "What God Ordains Is Good Indeed",
+    "tune": "WAS GOTT TUT",
+    "book": "cranberry"
+  },
+  {
+    "number": "777",
+    "title": "Come to Me, All Pilgrims Thirsty",
+    "tune": "BEACH SPRING",
+    "book": "cranberry"
+  },
+  {
+    "number": "778",
+    "title": "The Lord's My Shepherd; I'll Not Want",
+    "tune": "BROTHER JAMES' AIR",
+    "book": "cranberry"
+  },
+  {
+    "number": "779",
+    "title": "Amazing Grace!– How Sweet the Sound",
+    "tune": "NEW BRITAIN",
+    "book": "cranberry"
+  },
+  {
+    "number": "780",
+    "title": "God Is My Shepherd, so Nothing Shall I Want",
+    "tune": "SHEPHERD ME",
+    "book": "cranberry"
+  },
+  {
+    "number": "781",
+    "title": "Tryggare Kan Ingen Vara (Children of the Heav'nly Father)",
+    "tune": "TRYGGARE KAN INGEN VARA",
+    "book": "cranberry"
+  },
+  {
+    "number": "782",
+    "title": "My Shepherd, You Supply My Need",
+    "tune": "RESIGNATION",
+    "book": "cranberry"
+  },
+  {
+    "number": "783",
+    "title": "Praise and Thanks and Adoration",
+    "tune": "FREU DICH SEHR",
+    "book": "cranberry"
+  },
+  {
+    "number": "784",
+    "title": "Grant Peace, We Pray, in Mercy, Lord",
+    "tune": "VERLEIH UNS FRIEDEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "785",
+    "title": "When Peace Like a River Attendeth My Way",
+    "tune": "VILLE DU HAVRE",
+    "book": "cranberry"
+  },
+  {
+    "number": "786",
+    "title": "O Holy Spirit, Enter In",
+    "tune": "WIE SCHÖN LEUCHTET",
+    "book": "cranberry"
+  },
+  {
+    "number": "787",
+    "title": "You Who Dwell in the Shelter of the Lord",
+    "tune": "ON EAGLE'S WINGS",
+    "book": "cranberry"
+  },
+  {
+    "number": "788",
+    "title": "If God My Lord Be for Me",
+    "tune": "IST GOTT FÜR MICH",
+    "book": "cranberry"
+  },
+  {
+    "number": "789",
+    "title": "Savior Like a Shepherd Lead Us",
+    "tune": "BRADBURY",
+    "book": "cranberry"
+  },
+  {
+    "number": "790",
+    "title": "Day by Day, Your Mercies Lord Attend Me",
+    "tune": "BLOTT EN DAG",
+    "book": "cranberry"
+  },
+  {
+    "number": "791",
+    "title": "We Sing to You, O God",
+    "tune": "LOVE UNKNOWN",
+    "book": "cranberry"
+  },
+  {
+    "number": "792",
+    "title": "When Memory Fades, and Recognition Falters",
+    "tune": "FINLANDIA",
+    "book": "cranberry"
+  },
+  {
+    "number": "793",
+    "title": "Be Thou My Vision, O Lord of My Heart",
+    "tune": "SLANE",
+    "book": "cranberry"
+  },
+  {
+    "number": "794",
+    "title": "Calm to the Waves",
+    "tune": "CALM SEAS",
+    "book": "cranberry"
+  },
+  {
+    "number": "795",
+    "title": "God, My Lord, My Strength, My Place of Hiding",
+    "tune": "PÁN BŮH",
+    "book": "cranberry"
+  },
+  {
+    "number": "796",
+    "title": "How Firm a Foundation, O Saints of the Lord",
+    "tune": "FOUNDATION",
+    "book": "cranberry"
+  },
+  {
+    "number": "797",
+    "title": "Heri Ni Jina (Blessed Be the Name)",
+    "tune": "HERI NI JINA",
+    "book": "cranberry"
+  },
+  {
+    "number": "798",
+    "title": "Will You Come and Follow Me If I but Call You Name?",
+    "tune": "KELVINGROVE",
+    "book": "cranberry"
+  },
+  {
+    "number": "799",
+    "title": "\"Come, Follow Me,\" the Savior Spake",
+    "tune": "MACHS MIT MIR, GOTT",
+    "book": "cranberry"
+  },
+  {
+    "number": "800",
+    "title": "Spirit of God, Descend Upon My Heart",
+    "tune": "MORECAMBE",
+    "book": "cranberry"
+  },
+  {
+    "number": "801",
+    "title": "You Are the Potter; I Am the Clay",
+    "tune": "CHANGE MY HEART",
+    "book": "cranberry"
+  },
+  {
+    "number": "802",
+    "title": "Let Us Ever Walk with Jesus",
+    "tune": "LASSET UNS MIT JESU ZIEHEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "803",
+    "title": "When I Survey the Wondrous Cross",
+    "tune": "HAMBURG",
+    "book": "cranberry"
+  },
+  {
+    "number": "804",
+    "title": "Come Down, O Love Divine",
+    "tune": "DOWN AMPNEY",
+    "book": "cranberry"
+  },
+  {
+    "number": "805",
+    "title": "Lead on, O King Eternal!",
+    "tune": "LANCASHIRE",
+    "book": "cranberry"
+  },
+  {
+    "number": "806",
+    "title": "O God, My Faithful God",
+    "tune": "WAS FRAG ICH NACH DER WELT",
+    "book": "cranberry"
+  },
+  {
+    "number": "807",
+    "title": "Come, Thou Fount of Ev'ry Blessing",
+    "tune": "NETTLETON",
+    "book": "cranberry"
+  },
+  {
+    "number": "808",
+    "title": "Jésus Je Voudrais Te Chanter Sur Ma Route (Lord, Jesus, You Shall Be My Song as I Journey)",
+    "tune": "LES PETITES SOEURS",
+    "book": "cranberry"
+  },
+  {
+    "number": "809",
+    "title": "Thuma Mina (Send Me, Jesus)",
+    "tune": "THUMA MINA",
+    "book": "cranberry"
+  },
+  {
+    "number": "810",
+    "title": "O Jesus, I Have Promised",
+    "tune": "MUNICH",
+    "book": "cranberry"
+  },
+  {
+    "number": "811",
+    "title": "On My Heart Imprint Your Image",
+    "tune": "DER AM KREUZ",
+    "book": "cranberry"
+  },
+  {
+    "number": "812",
+    "title": "Faith of Our Fathers, Living Still",
+    "tune": "ST. CATHERINE",
+    "book": "cranberry"
+  },
+  {
+    "number": "813",
+    "title": "Faith of Our Fathers, Living Still",
+    "tune": "ST. CATHERINE",
+    "book": "cranberry"
+  },
+  {
+    "number": "814",
+    "title": "Take, Oh, Take Me as I Am",
+    "tune": "TAKE ME AS I AM",
+    "book": "cranberry"
+  },
+  {
+    "number": "815",
+    "title": "I Want to Walk as a Child of the Light",
+    "tune": "HOUSTON",
+    "book": "cranberry"
+  },
+  {
+    "number": "816",
+    "title": "Come, My Way, My Truth, My Life",
+    "tune": "THE CALL",
+    "book": "cranberry"
+  },
+  {
+    "number": "817",
+    "title": "Tú Has Venido a La Orilla (You Have Come Down to the Lakeshore)",
+    "tune": "PESCADOR DE HOMBRES",
+    "book": "cranberry"
+  },
+  {
+    "number": "818",
+    "title": "O Master, Let Me Walk with You",
+    "tune": "MARYTON",
+    "book": "cranberry"
+  },
+  {
+    "number": "819",
+    "title": "Uyaimose (Come, All You People)",
+    "tune": "UYAIMOSE",
+    "book": "cranberry"
+  },
+  {
+    "number": "820",
+    "title": "O Savior, Precious Savior",
+    "tune": "ANGEL'S STORY",
+    "book": "cranberry"
+  },
+  {
+    "number": "821",
+    "title": "My Jesus, My Savior",
+    "tune": "SHOUT TO THE LORD",
+    "book": "cranberry"
+  },
+  {
+    "number": "822",
+    "title": "Cantad Al Señor (Oh, Sing to the Lord)",
+    "tune": "CANTAD AL SEÑOR",
+    "book": "cranberry"
+  },
+  {
+    "number": "823",
+    "title": "Praise the Lord! O Heavn's Adore Him",
+    "tune": "AUSTRIA",
+    "book": "cranberry"
+  },
+  {
+    "number": "824",
+    "title": "This Is My Father's World",
+    "tune": "TETRA PATRIS",
+    "book": "cranberry"
+  },
+  {
+    "number": "825",
+    "title": "You Servants of God, Your Master Proclaim",
+    "tune": "LYONS",
+    "book": "cranberry"
+  },
+  {
+    "number": "826",
+    "title": "Thine the Amen, Thine the Praise Alleluias Angels Raise",
+    "tune": "THINE",
+    "book": "cranberry"
+  },
+  {
+    "number": "827",
+    "title": "Nyt Ylös Sieluni (Arise, My Soul, Arise!)",
+    "tune": "NYT YLÖS, SIELUNI",
+    "book": "cranberry"
+  },
+  {
+    "number": "828",
+    "title": "Alleluia! Voices Raise",
+    "tune": "PRINCETON",
+    "book": "cranberry"
+  },
+  {
+    "number": "829",
+    "title": "Hallelujah! Thank the Lord for Sun, Sand, and Sea",
+    "tune": "LAMOTTA",
+    "book": "cranberry"
+  },
+  {
+    "number": "830",
+    "title": "How Marvelous God's Greatness",
+    "tune": "DEN BLOMSTERTID NU KOMMER",
+    "book": "cranberry"
+  },
+  {
+    "number": "831",
+    "title": "The God of Abr'ham Praise",
+    "tune": "YIGDAL",
+    "book": "cranberry"
+  },
+  {
+    "number": "832",
+    "title": "My Lord of Light Who Made the Worlds",
+    "tune": "BARBARA ALLEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "833",
+    "title": "Oh, That I Had a Thousand Voices",
+    "tune": "O DASS ICH TAUSEND ZUNGEN HÄTTE",
+    "book": "cranberry"
+  },
+  {
+    "number": "834",
+    "title": "Immortal, Invisible, God Only Wise",
+    "tune": "ST. DENIO",
+    "book": "cranberry"
+  },
+  {
+    "number": "835",
+    "title": "All Creatures, Worship God Most High!",
+    "tune": "LASST UNS ERFREUEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "836",
+    "title": "Joyful, Joyful, We Adore Thee",
+    "tune": "HYMN TO JOY",
+    "book": "cranberry"
+  },
+  {
+    "number": "837",
+    "title": "Wakantanka Taku Nitawa (Many and Great, O God, Are Your Works)",
+    "tune": "LAC QUI PARLE",
+    "book": "cranberry"
+  },
+  {
+    "number": "838",
+    "title": "Beautiful Savior",
+    "tune": "SCHÖNSTER HERR JESU",
+    "book": "cranberry"
+  },
+  {
+    "number": "839",
+    "title": "Now Thank We All Our God",
+    "tune": "NUN DANKET ALLE GOTT",
+    "book": "cranberry"
+  },
+  {
+    "number": "840",
+    "title": "Now Thank We All Our God",
+    "tune": "NUN DANKET ALLE GOTT",
+    "book": "cranberry"
+  },
+  {
+    "number": "841",
+    "title": "Lift Ev'ry Voice and Sing",
+    "tune": "LIFT EVERY VOICE AND SING",
+    "book": "cranberry"
+  },
+  {
+    "number": "842",
+    "title": "Oh, Worship the King, All-Glorious Above",
+    "tune": "HANOVER",
+    "book": "cranberry"
+  },
+  {
+    "number": "843",
+    "title": "Praise the One Who Breaks the Darkness",
+    "tune": "NETTLETON",
+    "book": "cranberry"
+  },
+  {
+    "number": "844",
+    "title": "Louez l'Eternel Serviteurs De Dieu (Praise to the Lord, All of You, God's Servants)",
+    "tune": "RICHARDSON-BURTON",
+    "book": "cranberry"
+  },
+  {
+    "number": "845",
+    "title": "Voices Raised to You We Offer",
+    "tune": "SONG OF PRAISE",
+    "book": "cranberry"
+  },
+  {
+    "number": "846",
+    "title": "Amen Siakudumisa! (Amen, We Praise Your Name, O God!)",
+    "tune": "AMEN SIAKUDUMISA",
+    "book": "cranberry"
+  },
+  {
+    "number": "847",
+    "title": "Come, Let Us Join Our Cheerful Songs",
+    "tune": "NUN DANKET ALL",
+    "book": "cranberry"
+  },
+  {
+    "number": "848",
+    "title": "Give to Our God Immortal Praise",
+    "tune": "DUKE STREET",
+    "book": "cranberry"
+  },
+  {
+    "number": "849",
+    "title": "Tuya Es La Gloria (Yours, Lord, Is the Glory)",
+    "tune": "TUYA ES LA GLORIA",
+    "book": "cranberry"
+  },
+  {
+    "number": "850",
+    "title": "When in Our Music God Is Glorified",
+    "tune": "FREDERICKTOWN",
+    "book": "cranberry"
+  },
+  {
+    "number": "851",
+    "title": "When in Our Music God Is Glorified",
+    "tune": "ENGELBERG",
+    "book": "cranberry"
+  },
+  {
+    "number": "852",
+    "title": "Qing Zao Qilai Kan (Golden Breaks the Dawn)",
+    "tune": "LE P'ING",
+    "book": "cranberry"
+  },
+  {
+    "number": "853",
+    "title": "When Morning Gilds the Skies",
+    "tune": "LAUDES DOMINI",
+    "book": "cranberry"
+  },
+  {
+    "number": "854",
+    "title": "Blessing and Honor and Glory and Pow'r",
+    "tune": "AMERICAN HYMN",
+    "book": "cranberry"
+  },
+  {
+    "number": "855",
+    "title": "Crown Him with Many Crowns",
+    "tune": "DIADEMATA",
+    "book": "cranberry"
+  },
+  {
+    "number": "856",
+    "title": "O Lord My God, When I in Awesome Wonder",
+    "tune": "O STORE GUD",
+    "book": "cranberry"
+  },
+  {
+    "number": "857",
+    "title": "Lord, I Lift Your Name on High",
+    "tune": "LORD, I LIFT YOUR NAME",
+    "book": "cranberry"
+  },
+  {
+    "number": "858",
+    "title": "Praise to the Lord, the Almighty, the King of Creation!",
+    "tune": "LOBE DEN HERREN",
+    "book": "cranberry"
+  },
+  {
+    "number": "859",
+    "title": "Praise to the Lord, the Almighty, the King of Creation!",
+    "tune": "LOBE DEN HERREN",
+    "book": "cranberry"
+  },
+  {
+    "number": "860",
+    "title": "I'm so Glad Jesus Lifted Me",
+    "tune": "JESUS LIFTED ME",
+    "book": "cranberry"
+  },
+  {
+    "number": "861",
+    "title": "When Long Before Time and the Worlds Were Begun",
+    "tune": "THE SINGER AND THE SONG",
+    "book": "cranberry"
+  },
+  {
+    "number": "862",
+    "title": "Praise, Praise! You Are My Rock",
+    "tune": "ZACHARY WOODS ROCK",
+    "book": "cranberry"
+  },
+  {
+    "number": "863",
+    "title": "My God, How Wonderful Thou Art",
+    "tune": "DUNDEE",
+    "book": "cranberry"
+  },
+  {
+    "number": "864",
+    "title": "Praise, My Soul, the God of Heaven",
+    "tune": "PRAISE, MY SOUL",
+    "book": "cranberry"
+  },
+  {
+    "number": "865",
+    "title": "Praise, My Soul, the King of Heaven",
+    "tune": "PRAISE, MY SOUL",
+    "book": "cranberry"
+  },
+  {
+    "number": "866",
+    "title": "Siyahamb' Ekukhanyen' Kwenkhos' (We Are Marching in the Light of God",
+    "tune": "SIYAHAMBA",
+    "book": "cranberry"
+  },
+  {
+    "number": "867",
+    "title": "In Thee Is Gladness Amid All Sadness",
+    "tune": "IN DIR IST FREUDE",
+    "book": "cranberry"
+  },
+  {
+    "number": "868",
+    "title": "Isaiah in a Vision Did of Old",
+    "tune": "JESAIA, DEM PROPHETEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "869",
+    "title": "Nimemwona Bwana (We Have Seen the Lord)",
+    "tune": "NIMEMWONA BWANA",
+    "book": "cranberry"
+  },
+  {
+    "number": "870",
+    "title": "We Praise You, O God, Our Redeemer, Creator",
+    "tune": "KREMSER",
+    "book": "cranberry"
+  },
+  {
+    "number": "871",
+    "title": "Sing Praise to God, the Highest Good",
+    "tune": "LOBT GOTT DEN HERREN, IHR",
+    "book": "cranberry"
+  },
+  {
+    "number": "872",
+    "title": "Praise God with the Sound of the Trumpet",
+    "tune": "CLEVELAND",
+    "book": "cranberry"
+  },
+  {
+    "number": "873",
+    "title": "Rejoice, Ye Pure in Heart!",
+    "tune": "MARION",
+    "book": "cranberry"
+  },
+  {
+    "number": "874",
+    "title": "Rejoice, Ye Pure in Heart!",
+    "tune": "VINEYARD HAVEN",
+    "book": "cranberry"
+  },
+  {
+    "number": "875",
+    "title": "Praise, Praise, Praise the Lord!",
+    "tune": "CAMEROON PRAISE",
+    "book": "cranberry"
+  },
+  {
+    "number": "876",
+    "title": "Let the Whole Creation Cry",
+    "tune": "SALZBURG",
+    "book": "cranberry"
+  },
+  {
+    "number": "877",
+    "title": "Praise the Almighty! Lord, I Adore You!",
+    "tune": "LOBE DEN HERREN, O MEINE SEELE",
+    "book": "cranberry"
+  },
+  {
+    "number": "878",
+    "title": "O God of Blessings, All Praise to You!",
+    "tune": "SOLI DEO GLORIA",
+    "book": "cranberry"
+  },
+  {
+    "number": "879",
+    "title": "For the Beauty of the Earth",
+    "tune": "DIX",
+    "book": "cranberry"
+  },
+  {
+    "number": "880",
+    "title": "O God Beyond All Praising, We Worship You Today",
+    "tune": "THAXTED",
+    "book": "cranberry"
+  },
+  {
+    "number": "881",
+    "title": "Let All Things Now Living",
+    "tune": "THE ASH GROVE",
+    "book": "cranberry"
+  },
+  {
+    "number": "882",
+    "title": "My Soul Does Magnify the Lord",
+    "tune": "GOSPEL MAGNIFICAT",
+    "book": "cranberry"
+  },
+  {
+    "number": "883",
+    "title": "All People That on Earth Do Dwell",
+    "tune": "OLD HUNDREDTH",
+    "book": "cranberry"
+  },
+  {
+    "number": "884",
+    "title": "Praise God, from Whom All Blessings Flow",
+    "tune": "OLD HUNDREDTH",
+    "book": "cranberry"
+  },
+  {
+    "number": "885",
+    "title": "Praise God, from Whom All Blessings Flow",
+    "tune": "OLD HUNDREDTH",
+    "book": "cranberry"
+  },
+  {
+    "number": "886",
+    "title": "Oh, for a Thousand Tongues to Sing",
+    "tune": "AZMON",
+    "book": "cranberry"
+  },
+  {
+    "number": "887",
+    "title": "This Is My Song, O God of All the Nations",
+    "tune": "FINLANDIA",
+    "book": "cranberry"
+  },
+  {
+    "number": "888",
+    "title": "O Beautiful for Spacious Skies",
+    "tune": "MATERNA",
+    "book": "cranberry"
+  },
+  {
+    "number": "889",
+    "title": "The Right Hand of God",
+    "tune": "LA MANO DE DIOS",
+    "book": "cranberry"
+  },
+  {
+    "number": "890",
+    "title": "Mine Eyes Have Seen the Glory of the Coming of the Lord",
+    "tune": "BATTLE HYMN",
+    "book": "cranberry"
+  },
+  {
+    "number": "891",
+    "title": "God Bless Our Native Land",
+    "tune": "NATIONAL ANTHEM",
+    "book": "cranberry"
+  },
+  {
+    "number": "892",
+    "title": "O Canada! Our Home and Native Land",
+    "tune": "O CANADA",
+    "book": "cranberry"
+  },
+  {
+    "number": "893",
+    "title": "Before You, Lord, We Bow",
+    "tune": "DARWALL'S 148TH",
+    "book": "cranberry"
+  }
+]
