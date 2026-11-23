@@ -541,6 +541,50 @@ describe("keeper decisions", () => {
     });
   });
 
+  it("merge: a target that is not one of the songs is an invalid decision; a member target is used", async () => {
+    const a = new ObjectId();
+    const b = new ObjectId();
+    const seedPair = async () => {
+      await db.collection("songs").insertMany([
+        song(a, {
+          title: "10,000 Reasons",
+          type: "contemporary",
+          author: "Matt Redman",
+        }),
+        song(b, {
+          title: "10,000 reasons",
+          type: "contemporary",
+          author: "Matt Redman",
+        }),
+      ]);
+    };
+    await seedPair();
+    const id = `merge|${[String(a), String(b)].sort().join(",")}`;
+    const bad = { ...DECIDED, [id]: { choice: "merge", target: "nope" } };
+    const result = await run(bad);
+    expect(result.invalidDecisions).toContain(id);
+    expect(undecidedItems(result.keeperList, bad).map((i) => i.id)).toContain(
+      id,
+    );
+    expect(
+      await db.collection("songs").countDocuments({ _id: { $in: [a, b] } }),
+    ).toBe(2);
+
+    await db.dropDatabase();
+    await seed(db);
+    await seedPair();
+    const good = await run({
+      ...DECIDED,
+      [id]: { choice: "merge", target: String(b) },
+    });
+    expect(good.invalidDecisions).toEqual([]);
+    const left = await db
+      .collection("songs")
+      .find({ _id: { $in: [a, b] } })
+      .toArray();
+    expect(left.map((s) => String(s._id))).toEqual([String(b)]);
+  });
+
   it("tune-suffix: the keeper's titles are used when a tune is missing", async () => {
     const rows = [
       ...HYMNALS,

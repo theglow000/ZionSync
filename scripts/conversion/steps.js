@@ -111,6 +111,9 @@ async function takeBaseline(db) {
 function validDecision(item, d) {
   if (!d || typeof d !== "object" || !item.options.includes(d.choice))
     return false;
+  // A merge target, when given, must be one of the songs being merged.
+  if (d.choice === "merge" && d.target !== undefined)
+    return (item.proposal?.members || []).some((m) => m.ref === str(d.target));
   if (item.kind === "tune-suffix" && d.choice === "titles") {
     const need = Object.keys(item.proposal.titles);
     return (
