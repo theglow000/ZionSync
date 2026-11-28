@@ -3,3414 +3,3983 @@
     "number": "1",
     "title": "Jesus, Lamb of God",
     "tune": "[Jesus, Lamb of God]",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Jesus, Lamb of God"
   },
   {
     "number": "2",
-    "title": "Blessed Be the Lord, the God of Israel",
+    "title": "Blessed Be the Lord",
     "tune": "[Blessed be the Lord, the God of Israel]",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Blessed Be the Lord, the God of Israel"
   },
   {
     "number": "3",
     "title": "You Are God; We Praise You",
     "tune": "[You are God; we praise you]",
-    "book": "green"
+    "book": "green",
+    "firstLine": "You Are God; We Praise You"
   },
   {
     "number": "4",
     "title": "Come, Let Us Sing to the Lord",
     "tune": "[Come, let us sing to the Lord]",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Come, Let Us Sing to the Lord"
   },
   {
     "number": "5",
-    "title": "O Lord, I Call to You; Come to Me Quickly",
+    "title": "Let My Prayer Rise Before You as Incense",
     "tune": "[O Lord, I call to you; come to me quickly]",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Lord, I Call to You; Come to Me Quickly"
   },
   {
     "number": "6",
     "title": "My Soul Proclaims the Greatness of the Lord",
     "tune": "[My soul proclaims the greatness of the Lord]",
-    "book": "green"
+    "book": "green",
+    "firstLine": "My Soul Proclaims the Greatness of the Lord"
   },
   {
     "number": "7",
     "title": "Climb to the Top of the Highest Mountain",
     "tune": "[Climb to the top of the highest mountain]",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Climb to the Top of the Highest Mountain"
   },
   {
     "number": "8",
-    "title": "The People Who Walked in Darkness Have Seen a Great Light",
+    "title": "The People Who Walked in Darkness",
     "tune": "[The people who walked in darkness have seen a great light]",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The People Who Walked in Darkness Have Seen a Great Light"
   },
   {
     "number": "9",
     "title": "I Called to My God for Help",
     "tune": "[I called to my God for help]",
-    "book": "green"
+    "book": "green",
+    "firstLine": "I Called to My God for Help"
   },
   {
     "number": "10",
-    "title": "Sing Praise to the Lord, All the Earth",
+    "title": "Sing Praise to the Lord",
     "tune": "[Sing praise to the Lord, all the earth]",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Sing Praise to the Lord, All the Earth"
   },
   {
     "number": "11",
     "title": "Now Listen, You Servants of God",
     "tune": "[Now listen, you servants of God]",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Now Listen, You Servants of God"
   },
   {
     "number": "12",
     "title": "God, Who Has Called You to Glory",
     "tune": "[God, who has called you to glory]",
-    "book": "green"
+    "book": "green",
+    "firstLine": "God, Who Has Called You to Glory"
   },
   {
     "number": "13",
-    "title": "If We Die with the Lord",
+    "title": "Keep in Mind That Jesus Christ Has Died for Us",
     "tune": "[If we die with the Lord]",
-    "book": "green"
+    "book": "green",
+    "firstLine": "If We Die with the Lord"
   },
   {
     "number": "14",
-    "title": "The Lord Who Scattered Israel",
+    "title": "Listen! You Nations",
     "tune": "[The Lord who scattered Israel]",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The Lord Who Scattered Israel"
   },
   {
     "number": "15",
-    "title": "Seek the Lord While He May Be Found",
+    "title": "Seek the Lord",
     "tune": "",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Seek the Lord While He May Be Found"
   },
   {
     "number": "16",
-    "title": "I Will Sing the Story of Your Love, O Lord",
+    "title": "I Will Sing the Story of Your Love",
     "tune": "[I will sing the story of your love, O Lord]",
-    "book": "green"
+    "book": "green",
+    "firstLine": "I Will Sing the Story of Your Love, O Lord"
   },
   {
     "number": "17",
-    "title": "How Blest Are the Sorrowful",
+    "title": "How Blest Are Those Who Know Their Need of God",
     "tune": "[How blest are the sorrowful]",
-    "book": "green"
+    "book": "green",
+    "firstLine": "How Blest Are the Sorrowful"
   },
   {
     "number": "18",
-    "title": "All You Works of the Lord, Bless the Lord",
+    "title": "All You Works of the Lord",
     "tune": "",
-    "book": "green"
+    "book": "green",
+    "firstLine": "All You Works of the Lord, Bless the Lord"
   },
   {
     "number": "19",
-    "title": "I Will Sing to the Lord, for He Has Triumphed Gloriously",
+    "title": "I Will Sing to the Lord",
     "tune": "",
-    "book": "green"
+    "book": "green",
+    "firstLine": "I Will Sing to the Lord, for He Has Triumphed Gloriously"
   },
   {
     "number": "20",
     "title": "Christ Jesus, Being in the Form of God",
     "tune": "",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Christ Jesus, Being in the Form of God"
   },
   {
     "number": "21",
-    "title": "O Ruler of the Universe, Lord God",
+    "title": "O Ruler of the Universe",
     "tune": "",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Ruler of the Universe, Lord God"
   },
   {
     "number": "22",
     "title": "The Advent of Our God",
     "tune": "FRANCONIA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The Advent of Our God"
   },
   {
     "number": "23",
     "title": "O Lord, How Shall I Meet You",
     "tune": "WIE SOLL ICH DICH EMPFANGEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Lord, How Shall I Meet You"
   },
   {
     "number": "24",
-    "title": "Come, O Precious Ransom, Come",
+    "title": "Come, O Precious Ransom",
     "tune": "MEINEN JESUM LASS ICH NICHT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Come, O Precious Ransom, Come"
   },
   {
     "number": "25",
     "title": "Rejoice, Rejoice, Believers",
     "tune": "HAF TRONES LAMP FÄRDIG",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Rejoice, Rejoice, Believers"
   },
   {
     "number": "26",
     "title": "Prepare the Royal Highway",
     "tune": "BEREDEN VÄG FÖR HERRAN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Prepare the Royal Highway"
   },
   {
     "number": "27",
     "title": "Lo! He Comes with Clouds Descending",
     "tune": "HELMSLEY",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lo! He Comes with Clouds Descending"
   },
   {
     "number": "28",
     "title": "Savior of the Nations, Come",
     "tune": "NUN KOMM, DER HEIDEN HEILAND",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Savior of the Nations, Come"
   },
   {
     "number": "29",
     "title": "Comfort, Comfort Now My People",
     "tune": "FREU DICH SEHR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Comfort, Comfort Now My People"
   },
   {
     "number": "30",
     "title": "Come, Thou Long-Expected Jesus",
     "tune": "JEFFERSON",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Come, Thou Long-Expected Jesus"
   },
   {
     "number": "31",
     "title": "Wake, Awake, for Night Is Flying",
     "tune": "WACHET AUF",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Wake, Awake, for Night Is Flying"
   },
   {
     "number": "32",
-    "title": "Fling Wide the Door, Unbar the Gate",
+    "title": "Fling Wide the Door",
     "tune": "MACHT HOCH DIE TÜR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Fling Wide the Door, Unbar the Gate"
   },
   {
     "number": "33",
-    "title": "The King Shall Come When Morning Dawns",
+    "title": "The King Shall Come",
     "tune": "CONSOLATION",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The King Shall Come When Morning Dawns"
   },
   {
     "number": "34",
     "title": "Oh, Come, Oh, Come, Emmanuel",
     "tune": "VENI, EMMANUEL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Oh, Come, Oh, Come, Emmanuel"
   },
   {
     "number": "35",
-    "title": "Hark, the Glad Sound! The Savior Comes",
+    "title": "Hark, the Glad Sound!",
     "tune": "CHESTERFIELD",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Hark, the Glad Sound! The Savior Comes"
   },
   {
     "number": "36",
     "title": "On Jordan's Banks the Baptist's Cry",
     "tune": "PUER NOBIS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "On Jordan's Banks the Baptist's Cry"
   },
   {
     "number": "37",
     "title": "Hark! A Thrilling Voice Is Sounding!",
     "tune": "FREUEN WIR UNS ALL IN EIN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Hark! A Thrilling Voice Is Sounding!"
   },
   {
     "number": "38",
     "title": "O Savior, Rend the Heavens Wide",
     "tune": "O HEILAND, REISS DIE HIMMEL AUF",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Savior, Rend the Heavens Wide"
   },
   {
     "number": "39",
-    "title": "Joy to the World, the Lord Is Come!",
+    "title": "Joy to the World",
     "tune": "ANTIOCH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Joy to the World, the Lord Is Come!"
   },
   {
     "number": "40",
-    "title": "What Child Is This, Who, Laid to Rest",
+    "title": "What Child Is This",
     "tune": "GREENSLEEVES",
-    "book": "green"
+    "book": "green",
+    "firstLine": "What Child Is This, Who, Laid to Rest"
   },
   {
     "number": "41",
     "title": "O Little Town of Bethlehem",
     "tune": "ST. LOUIS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Little Town of Bethlehem"
   },
   {
     "number": "42",
     "title": "Of the Father's Love Begotten",
     "tune": "DIVINUM MYSTERIUM",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Of the Father's Love Begotten"
   },
   {
     "number": "43",
     "title": "Rejoice, Rejoice This Happy Morn",
     "tune": "WIE SCHÖN LEUCHTET",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Rejoice, Rejoice This Happy Morn"
   },
   {
     "number": "44",
     "title": "Infant Holy, Infant Lowly",
     "tune": "W ZLOBIE LEZY",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Infant Holy, Infant Lowly"
   },
   {
     "number": "45",
     "title": "Oh, Come, All Ye Faithful",
     "tune": "ADESTE FIDELES",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Oh, Come, All Ye Faithful"
   },
   {
     "number": "46",
     "title": "Once Again My Heart Rejoices",
     "tune": "FRÖHLICH SOLL MEIN HERZE SPRINGEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Once Again My Heart Rejoices"
   },
   {
     "number": "47",
     "title": "Let All Together Praise Our God",
     "tune": "LOBT GOTT, IHR CHRISTEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Let All Together Praise Our God"
   },
   {
     "number": "48",
     "title": "All Praise to You, Eternal Lord",
     "tune": "GELOBET SEIST DU",
-    "book": "green"
+    "book": "green",
+    "firstLine": "All Praise to You, Eternal Lord"
   },
   {
     "number": "49",
     "title": "O Savior of Our Fallen Race",
     "tune": "CHRISTE REDEMPTOR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Savior of Our Fallen Race"
   },
   {
     "number": "50",
-    "title": "Angels from the Realms of Glory",
+    "title": "Angels, from the Realms of Glory",
     "tune": "REGENT SQUARE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Angels from the Realms of Glory"
   },
   {
     "number": "51",
-    "title": "From Heav'n Above to Earth I Come",
+    "title": "From Heaven Above",
     "tune": "VOM HIMMEL HOCH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "From Heav'n Above to Earth I Come"
   },
   {
     "number": "52",
-    "title": "Your Little Ones, Dear Lord, Are We",
+    "title": "Your Little Ones, Dear Lord",
     "tune": "HER KOMMER DINE ARME SMAA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Your Little Ones, Dear Lord, Are We"
   },
   {
     "number": "53",
     "title": "Cold December Flies Away",
     "tune": "LO DESEMBRE CONGELAT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Cold December Flies Away"
   },
   {
     "number": "54",
     "title": "It Came Upon the Midnight Clear",
     "tune": "CAROL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "It Came Upon the Midnight Clear"
   },
   {
     "number": "55",
     "title": "Good Christian Friends, Rejoice",
     "tune": "IN DULCI JUBILO",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Good Christian Friends, Rejoice"
   },
   {
     "number": "56",
-    "title": "The First Noel the Angel Did Say",
+    "title": "The First Noel",
     "tune": "THE FIRST NOWELL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The First Noel the Angel Did Say"
   },
   {
     "number": "57",
     "title": "Let Our Gladness Have No End",
     "tune": "NARODIL SE KRISTUS PAN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Let Our Gladness Have No End"
   },
   {
     "number": "58",
     "title": "Lo, How a Rose Is Growing",
     "tune": "ES IST EIN ROS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lo, How a Rose Is Growing"
   },
   {
     "number": "59",
     "title": "When Christmas Morn Is Dawning",
     "tune": "WIR HATTEN GEBAUET",
-    "book": "green"
+    "book": "green",
+    "firstLine": "When Christmas Morn Is Dawning"
   },
   {
     "number": "60",
     "title": "Hark! The Herald Angels Sing",
     "tune": "MENDELSSOHN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Hark! The Herald Angels Sing"
   },
   {
     "number": "61",
     "title": "The Hills Are Bare at Bethlehem",
     "tune": "PROSPECT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The Hills Are Bare at Bethlehem"
   },
   {
     "number": "62",
-    "title": "The Bells of Christmas Chime Once More",
+    "title": "The Bells of Christmas",
     "tune": "DET KIMER NU TIL JULEFEST",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The Bells of Christmas Chime Once More"
   },
   {
     "number": "63",
-    "title": "From Shepherding of Stars That Gaze",
+    "title": "From Shepherding of Stars",
     "tune": "SHEPHERDING",
-    "book": "green"
+    "book": "green",
+    "firstLine": "From Shepherding of Stars That Gaze"
   },
   {
     "number": "64",
-    "title": "From East to West, from Shore to Shore",
+    "title": "From East to West",
     "tune": "A SOLIS ORTUS CARDINE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "From East to West, from Shore to Shore"
   },
   {
     "number": "65",
     "title": "Silent Night, Holy Night!",
     "tune": "STILLE NACHT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Silent Night, Holy Night!"
   },
   {
     "number": "66",
     "title": "Come Rejoicing, Praises Voicing",
     "tune": "ČAS RADOSTI",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Come Rejoicing, Praises Voicing"
   },
   {
     "number": "67",
-    "title": "Away in a Manger, No Crib for His Bed",
+    "title": "Away in a Manger",
     "tune": "AWAY IN A MANGER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Away in a Manger, No Crib for His Bed"
   },
   {
     "number": "68",
     "title": "He Whom Shepherds Once Came Praising",
     "tune": "QUEM PASTORES; NUNC ANGELORUM; RESONET IN LAUDIBUS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "He Whom Shepherds Once Came Praising"
   },
   {
     "number": "69",
     "title": "I Am so Glad Each Christmas Eve",
     "tune": "JEG ER SAA GLAD",
-    "book": "green"
+    "book": "green",
+    "firstLine": "I Am so Glad Each Christmas Eve"
   },
   {
     "number": "70",
     "title": "Go Tell It on the Mountain",
     "tune": "GO TELL IT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Go Tell It on the Mountain"
   },
   {
     "number": "71",
     "title": "Angels We Have Heard on High",
     "tune": "GLORIA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Angels We Have Heard on High"
   },
   {
     "number": "72",
     "title": "'Twas in the Moon of Wintertime",
     "tune": "UNE JEUNE PUCELLE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "'Twas in the Moon of Wintertime"
   },
   {
     "number": "73",
     "title": "All Hail to You, O Blessed Morn!",
     "tune": "WIE SCHÖN LEUCHTET",
-    "book": "green"
+    "book": "green",
+    "firstLine": "All Hail to You, O Blessed Morn!"
   },
   {
     "number": "74",
     "title": "A Stable Lamp Is Lighted",
     "tune": "TOLLEFSON",
-    "book": "green"
+    "book": "green",
+    "firstLine": "A Stable Lamp Is Lighted"
   },
   {
     "number": "75",
     "title": "Bright and Glorious Is the Sky",
     "tune": "DEJLIG ER DEN HIMMEL BLAA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Bright and Glorious Is the Sky"
   },
   {
     "number": "76",
     "title": "O Morning Star, How Fair and Bright!",
     "tune": "WIE SCHÖN LEUCHTET",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Morning Star, How Fair and Bright!"
   },
   {
     "number": "77",
     "title": "O One with God the Father",
     "tune": "THORNBURY",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O One with God the Father"
   },
   {
     "number": "78",
     "title": "All Praise to You, O Lord",
     "tune": "GARELOCHSIDE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "All Praise to You, O Lord"
   },
   {
     "number": "79",
     "title": "To Jordan Came the Christ, Our Lord",
     "tune": "CHRIST, UNSER HERR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "To Jordan Came the Christ, Our Lord"
   },
   {
     "number": "80",
     "title": "Oh, Wondrous Type! Oh, Vision Fair",
     "tune": "DEO GRACIAS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Oh, Wondrous Type! Oh, Vision Fair"
   },
   {
     "number": "81",
     "title": "O Chief of Cities, Bethlehem",
     "tune": "TRUTH FROM ABOVE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Chief of Cities, Bethlehem"
   },
   {
     "number": "82",
     "title": "As with Gladness Men of Old",
     "tune": "DIX",
-    "book": "green"
+    "book": "green",
+    "firstLine": "As with Gladness Men of Old"
   },
   {
     "number": "83",
     "title": "From God the Father, Virgin-Born",
     "tune": "DEUS TUORUM MILITUM",
-    "book": "green"
+    "book": "green",
+    "firstLine": "From God the Father, Virgin-Born"
   },
   {
     "number": "84",
     "title": "Brightest and Best of the Stars of the Morning",
     "tune": "MORNING STAR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Brightest and Best of the Stars of the Morning"
   },
   {
     "number": "85",
     "title": "When Christ's Appearing Was Made Known",
     "tune": "WO GOTT ZUM HAUS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "When Christ's Appearing Was Made Known"
   },
   {
     "number": "86",
     "title": "The Only Son from Heaven",
     "tune": "HERR CHRIST DER EINIG GOTTS SOHN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The Only Son from Heaven"
   },
   {
     "number": "87",
     "title": "Hail to the Lord's Anointed",
     "tune": "FREUT EUCH, IHR LIEBEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Hail to the Lord's Anointed"
   },
   {
     "number": "88",
-    "title": "Oh, Love, How Deep, How Broad, How High",
+    "title": "Oh, Love, How Deep",
     "tune": "DEO GRACIAS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Oh, Love, How Deep, How Broad, How High"
   },
   {
     "number": "89",
     "title": "How Good, Lord, to Be Here!",
     "tune": "POTSDAM",
-    "book": "green"
+    "book": "green",
+    "firstLine": "How Good, Lord, to Be Here!"
   },
   {
     "number": "90",
     "title": "Songs of Thankfulness and Praise",
     "tune": "SALZBURG",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Songs of Thankfulness and Praise"
   },
   {
     "number": "91",
     "title": "Savior, When in Dust to You",
     "tune": "ABERYSTWYTH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Savior, When in Dust to You"
   },
   {
     "number": "92",
-    "title": "Were You There When They Crucified My Lord?",
+    "title": "Were You There",
     "tune": "WERE YOU THERE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Were You There When They Crucified My Lord?"
   },
   {
     "number": "93",
     "title": "Jesus, Refuge of the Weary",
     "tune": "O DU LIEBE MEINER LIEBE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Jesus, Refuge of the Weary"
   },
   {
     "number": "94",
     "title": "My Song Is Love Unknown",
     "tune": "RHOSYMEDRE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "My Song Is Love Unknown"
   },
   {
     "number": "95",
     "title": "Glory Be to Jesus",
     "tune": "WEM IN LEIDENSTAGEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Glory Be to Jesus"
   },
   {
     "number": "96",
-    "title": "O God, Father in Heaven",
+    "title": "Your Heart, O God, Is Grieved",
     "tune": "ZNÁME TO, PANE BOŽE NÁS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O God, Father in Heaven"
   },
   {
     "number": "97",
     "title": "Christ, the Life of All the Living",
     "tune": "JESU, MEINES LEBENS LEBEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Christ, the Life of All the Living"
   },
   {
     "number": "98",
     "title": "Alas! And Did My Savior Bleed",
     "tune": "MARTYRDOM",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Alas! And Did My Savior Bleed"
   },
   {
     "number": "99",
     "title": "O Lord, Throughout These Forty Days",
     "tune": "CAITHNESS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Lord, Throughout These Forty Days"
   },
   {
     "number": "100",
-    "title": "Deep Were His Wounds, and Red",
+    "title": "Deep Were His Wounds",
     "tune": "MARLEE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Deep Were His Wounds, and Red"
   },
   {
     "number": "101",
     "title": "O Christ, Our King, Creator, Lord",
     "tune": "OAKLEY",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Christ, Our King, Creator, Lord"
   },
   {
     "number": "102",
     "title": "On My Heart Imprint Your Image",
     "tune": "DER AM KREUZ",
-    "book": "green"
+    "book": "green",
+    "firstLine": "On My Heart Imprint Your Image"
   },
   {
     "number": "103",
     "title": "O Christ, Thou Lamb of God",
     "tune": "CHRISTE, DU LAMM GOTTES",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Christ, Thou Lamb of God"
   },
   {
     "number": "104",
     "title": "In the Cross of Christ I Glory",
     "tune": "RATHBUN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "In the Cross of Christ I Glory"
   },
   {
     "number": "105",
     "title": "A Lamb Goes Uncomplaining Forth",
     "tune": "AN WASSERFLÜSSEN BABYLON",
-    "book": "green"
+    "book": "green",
+    "firstLine": "A Lamb Goes Uncomplaining Forth"
   },
   {
     "number": "106",
     "title": "In the Hour of Trial",
     "tune": "PENITENCE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "In the Hour of Trial"
   },
   {
     "number": "107",
     "title": "Beneath the Cross of Jesus",
     "tune": "ST. CHRISTOPHER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Beneath the Cross of Jesus"
   },
   {
     "number": "108",
-    "title": "You Are the King of Israel",
+    "title": "All Glory, Laud, and Honor",
     "tune": "VALET WILL ICH DIR GEBEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "You Are the King of Israel"
   },
   {
     "number": "109",
     "title": "Go to Dark Gethsemane",
     "tune": "GETHSEMANE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Go to Dark Gethsemane"
   },
   {
     "number": "110",
     "title": "At the Cross, Her Station Keeping",
     "tune": "STABAT MATER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "At the Cross, Her Station Keeping"
   },
   {
     "number": "111",
     "title": "Lamb of God, Pure and Sinless",
     "tune": "O LAMM GOTTES, UNSCHULDIG",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lamb of God, Pure and Sinless"
   },
   {
     "number": "112",
     "title": "Jesus, in Thy Dying Woes",
     "tune": "ACK, VAD ÄR DOCK LIVET HÄR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Jesus, in Thy Dying Woes"
   },
   {
     "number": "113",
     "title": "Jesus, in Thy Dying Woes",
     "tune": "ACK, VAD ÄR DOCK LIVET HÄR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Jesus, in Thy Dying Woes"
   },
   {
     "number": "114",
     "title": "There Is a Green Hill Far Away",
     "tune": "WINDSOR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "There Is a Green Hill Far Away"
   },
   {
     "number": "115",
     "title": "Jesus, I Will Ponder Now",
     "tune": "JESU KREUZ, LEIDEN UND PEIN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Jesus, I Will Ponder Now"
   },
   {
     "number": "116",
     "title": "O Sacred Head, Now Wounded",
     "tune": "HERZLICH TUT MICH VERLANGEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Sacred Head, Now Wounded"
   },
   {
     "number": "117",
     "title": "O Sacred Head, Now Wounded",
     "tune": "HERZLICH TUT MICH VERLANGEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Sacred Head, Now Wounded"
   },
   {
     "number": "118",
-    "title": "Sing, My Tongue, the Glorious Battle",
+    "title": "Sing, My Tongue",
     "tune": "FORTUNATUS NEW",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Sing, My Tongue, the Glorious Battle"
   },
   {
     "number": "119",
     "title": "Nature with Open Volume Stands",
     "tune": "ANGELUS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Nature with Open Volume Stands"
   },
   {
     "number": "120",
     "title": "Of the Glorious Body Telling",
     "tune": "PANGE LINGUA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Of the Glorious Body Telling"
   },
   {
     "number": "121",
     "title": "Ride on, Ride on in Majesty!",
     "tune": "THE KING'S MAJESTY",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Ride on, Ride on in Majesty!"
   },
   {
     "number": "122",
     "title": "Love Consecrates the Humblest Act",
     "tune": "TWENTY-FOURTH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Love Consecrates the Humblest Act"
   },
   {
     "number": "123",
-    "title": "Ah, Holy Jesus, How Hast Thou Offended",
+    "title": "Ah, Holy Jesus",
     "tune": "HERZLIEBSTER JESU",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Ah, Holy Jesus, How Hast Thou Offended"
   },
   {
     "number": "124",
     "title": "The Royal Banners Forward Go",
     "tune": "HERR JESU CHRIST, WAHR MENSCH UND GOTT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The Royal Banners Forward Go"
   },
   {
     "number": "125",
     "title": "The Royal Banners Forward Go",
     "tune": "VEXILLA REGIS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The Royal Banners Forward Go"
   },
   {
     "number": "126",
     "title": "Where Charity and Love Prevail",
     "tune": "TWENTY-FOURTH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Where Charity and Love Prevail"
   },
   {
     "number": "127",
     "title": "It Happened on That Fateful Night",
     "tune": "BOURBON",
-    "book": "green"
+    "book": "green",
+    "firstLine": "It Happened on That Fateful Night"
   },
   {
     "number": "128",
-    "title": "Christ, the Lord Is Ris'n Today; Alleluia!",
+    "title": "Christ the Lord Is Risen Today; Alleluia!",
     "tune": "LLANFAIR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Christ, the Lord Is Ris'n Today; Alleluia!"
   },
   {
     "number": "129",
     "title": "Awake, My Heart, with Gladness",
     "tune": "AUF, AUF, MEIN HERZ",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Awake, My Heart, with Gladness"
   },
   {
     "number": "130",
-    "title": "Christ the Lord Is Ris'n Today",
+    "title": "Christ the Lord Is Risen Today!",
     "tune": "ORIENTIS PARTIBUS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Christ the Lord Is Ris'n Today"
   },
   {
     "number": "131",
     "title": "Christ Is Risen! Alleluia!",
     "tune": "MORGENLIED",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Christ Is Risen! Alleluia!"
   },
   {
     "number": "132",
     "title": "Come, You Faithful, Raise the Strain",
     "tune": "GAUDEAMUS PARITER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Come, You Faithful, Raise the Strain"
   },
   {
     "number": "133",
-    "title": "Jesus Lives! The Vict'ry's Won!",
+    "title": "Jesus Lives! The Victory's Won!",
     "tune": "JESUS, MEINE ZUVERSICHT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Jesus Lives! The Vict'ry's Won!"
   },
   {
     "number": "134",
     "title": "Christ Jesus Lay in Death's Strong Bands",
     "tune": "CHRIST LAG IN TODESBANDEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Christ Jesus Lay in Death's Strong Bands"
   },
   {
     "number": "135",
-    "title": "The Strife Is O'er the Battle Done",
+    "title": "The Strife Is O'er, the Battle Done",
     "tune": "VICTORY",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The Strife Is O'er the Battle Done"
   },
   {
     "number": "136",
     "title": "Christ Is Arisen",
     "tune": "CHRIST IST ERSTANDEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Christ Is Arisen"
   },
   {
     "number": "137",
     "title": "Christians, to the Paschal Victim",
     "tune": "VICTIMAE PASCHALI",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Christians, to the Paschal Victim"
   },
   {
     "number": "138",
     "title": "He Is Arisen! Glorious Word!",
     "tune": "WIE SCHÖN LEUCHTET",
-    "book": "green"
+    "book": "green",
+    "firstLine": "He Is Arisen! Glorious Word!"
   },
   {
     "number": "139",
     "title": "O Sons and Daughters of the King",
     "tune": "O FILII ET FILIAE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Sons and Daughters of the King"
   },
   {
     "number": "140",
     "title": "With High Delight Let Us Unite",
     "tune": "MIT FREUDEN ZART",
-    "book": "green"
+    "book": "green",
+    "firstLine": "With High Delight Let Us Unite"
   },
   {
     "number": "141",
     "title": "The Day of Resurrection!",
     "tune": "HERZLICH TUT MICH ERFREUEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The Day of Resurrection!"
   },
   {
     "number": "142",
     "title": "Hail Thee, Festival Day!",
     "tune": "SALVE FESTA DIES",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Hail Thee, Festival Day!"
   },
   {
     "number": "143",
-    "title": "Now All the Vault of Heav'n Resounds",
+    "title": "Now All the Vault of Heaven Resounds",
     "tune": "LASST UNS ERFREUEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Now All the Vault of Heav'n Resounds"
   },
   {
     "number": "144",
     "title": "Good Christian Friends, Rejoice and Sing!",
     "tune": "GELOBT SEI GOTT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Good Christian Friends, Rejoice and Sing!"
   },
   {
     "number": "145",
     "title": "Thine Is the Glory",
     "tune": "JUDAS MACCABAEUS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Thine Is the Glory"
   },
   {
     "number": "146",
     "title": "Rejoice, Angelic Choirs, Rejoice!",
     "tune": "WÄCHTERLIED",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Rejoice, Angelic Choirs, Rejoice!"
   },
   {
     "number": "147",
     "title": "Hallelujah! Jesus Lives!",
     "tune": "FRED TIL BOD",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Hallelujah! Jesus Lives!"
   },
   {
     "number": "148",
-    "title": "Now the Green Blade Rises from the Buried Grain",
+    "title": "Now the Green Blade Rises",
     "tune": "NOËL NOUVELET",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Now the Green Blade Rises from the Buried Grain"
   },
   {
     "number": "149",
     "title": "This Joyful Eastertide",
     "tune": "VRUECHTEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "This Joyful Eastertide"
   },
   {
     "number": "150",
-    "title": "Make Songs of Joy to Christ, Our Head",
+    "title": "Make Songs of Joy",
     "tune": "ZPIVEJMEŽ VŠICKI VESELE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Make Songs of Joy to Christ, Our Head"
   },
   {
     "number": "151",
-    "title": "Jesus Christ Is Ris'n Today, Alleluia!",
+    "title": "Jesus Christ Is Risen Today",
     "tune": "EASTER HYMN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Jesus Christ Is Ris'n Today, Alleluia!"
   },
   {
     "number": "152",
-    "title": "Look, Now He Stands! Stones Could Not Hold Him Down for Long",
+    "title": "Look, Now He Stands!",
     "tune": "PARSONS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Look, Now He Stands! Stones Could Not Hold Him Down for Long"
   },
   {
     "number": "153",
-    "title": "Welcome, Happy Morning! Age to Age Shall Say",
+    "title": "Welcome, Happy Morning!",
     "tune": "FORTUNATUS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Welcome, Happy Morning! Age to Age Shall Say"
   },
   {
     "number": "154",
     "title": "That Easter Day with Joy Was Bright",
     "tune": "ERSCHIENEN ISTS DER HERRLICH TAG",
-    "book": "green"
+    "book": "green",
+    "firstLine": "That Easter Day with Joy Was Bright"
   },
   {
     "number": "155",
     "title": "Praise the Savior, Now and Ever",
     "tune": "UPP, MIN TUNGA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Praise the Savior, Now and Ever"
   },
   {
     "number": "156",
-    "title": "Look, Oh, Look, the Sight Is Glorious",
+    "title": "Look, the Sight Is Glorious",
     "tune": "BRYN CALFARIA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Look, Oh, Look, the Sight Is Glorious"
   },
   {
     "number": "157",
     "title": "A Hymn of Glory Let Us Sing!",
     "tune": "LASST UNS ERFREUEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "A Hymn of Glory Let Us Sing!"
   },
   {
     "number": "158",
     "title": "Alleluia! Sing to Jesus",
     "tune": "HYFRYDOL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Alleluia! Sing to Jesus"
   },
   {
     "number": "159",
     "title": "Up Through Endless Ranks of Angels",
     "tune": "ASCENDED TRIUMPH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Up Through Endless Ranks of Angels"
   },
   {
     "number": "160",
-    "title": "Filled with the Spirit's Pow'r",
+    "title": "Filled with the Spirit's Power",
     "tune": "SHELDONIAN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Filled with the Spirit's Pow'r"
   },
   {
     "number": "161",
-    "title": "O Day Full of Grace That Now We See",
+    "title": "O Day Full of Grace",
     "tune": "DEN SIGNEDE DAG",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Day Full of Grace That Now We See"
   },
   {
     "number": "162",
     "title": "Lord God, the Holy Ghost",
     "tune": "DES PLAINES",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord God, the Holy Ghost"
   },
   {
     "number": "163",
     "title": "Come, Holy Ghost, God and Lord",
     "tune": "KOMM, HEILIGER GEIST, HERRE GOTT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Come, Holy Ghost, God and Lord"
   },
   {
     "number": "164",
     "title": "Creator Spirit, by Whose Aid",
     "tune": "ALL EHR UND LOB",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Creator Spirit, by Whose Aid"
   },
   {
     "number": "165",
-    "title": "Holy, Holy, Holy, Lord God Almighty!",
+    "title": "Holy, Holy, Holy",
     "tune": "NICAEA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Holy, Holy, Holy, Lord God Almighty!"
   },
   {
     "number": "166",
     "title": "All Glory Be to God on High",
     "tune": "ALLEIN GOTT IN DER HÖH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "All Glory Be to God on High"
   },
   {
     "number": "167",
-    "title": "Glory Be to God the Father!",
+    "title": "Glory Be to God the Father",
     "tune": "HERR, ICH HABE MISGEHANDELT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Glory Be to God the Father!"
   },
   {
     "number": "168",
-    "title": "Kyrie! God, Father in Heav'n Above",
+    "title": "Kyrie, God Father",
     "tune": "KYRIE, GOTT VATER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Kyrie! God, Father in Heav'n Above"
   },
   {
     "number": "169",
-    "title": "Father Most Holy, Merciful and Tender",
+    "title": "Father Most Holy",
     "tune": "CHRISTE SANCTORUM",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Father Most Holy, Merciful and Tender"
   },
   {
     "number": "170",
     "title": "Crown Him with Many Crowns",
     "tune": "DIADEMATA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Crown Him with Many Crowns"
   },
   {
     "number": "171",
     "title": "Rejoice, the Lord Is King!",
     "tune": "LAUS REGIS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Rejoice, the Lord Is King!"
   },
   {
     "number": "172",
-    "title": "Lord, Enthroned in Heav'nly Splendor",
+    "title": "Lord, Enthroned in Heavenly Splendor",
     "tune": "BRYN CALFARIA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord, Enthroned in Heav'nly Splendor"
   },
   {
     "number": "173",
-    "title": "The Head That Once Was Crowned with Thorns",
+    "title": "The Head That Once Was Crowned",
     "tune": "ST. MAGNUS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The Head That Once Was Crowned with Thorns"
   },
   {
     "number": "174",
-    "title": "For All the Saints, Who from Their Labors Rest",
+    "title": "For All the Saints",
     "tune": "SINE NOMINE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "For All the Saints, Who from Their Labors Rest"
   },
   {
     "number": "175",
     "title": "Ye Watchers and Ye Holy Ones",
     "tune": "LASST UNS ERFREUEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Ye Watchers and Ye Holy Ones"
   },
   {
     "number": "176",
     "title": "For All Your Saints, O Lord",
     "tune": "FESTAL SONG",
-    "book": "green"
+    "book": "green",
+    "firstLine": "For All Your Saints, O Lord"
   },
   {
     "number": "177",
     "title": "By All Your Saints in Warfare",
     "tune": "KING'S LYNN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "By All Your Saints in Warfare"
   },
   {
     "number": "178",
     "title": "By All Your Saints in Warfare",
     "tune": "KING'S LYNN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "By All Your Saints in Warfare"
   },
   {
     "number": "179",
     "title": "At the Name of Jesus",
     "tune": "KING'S WESTON",
-    "book": "green"
+    "book": "green",
+    "firstLine": "At the Name of Jesus"
   },
   {
     "number": "180",
     "title": "My Soul Now Magnifies the Lord",
     "tune": "ICH HEB MEIN AUGEN SEHNLICH AUF",
-    "book": "green"
+    "book": "green",
+    "firstLine": "My Soul Now Magnifies the Lord"
   },
   {
     "number": "181",
     "title": "Greet Now the Swiftly Changing Year",
     "tune": "ROK NOVY",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Greet Now the Swiftly Changing Year"
   },
   {
     "number": "182",
     "title": "Rise, O Children of Salvation",
     "tune": "UNSER HERRSCHER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Rise, O Children of Salvation"
   },
   {
     "number": "183",
     "title": "The Son of God Goes Forth to War",
     "tune": "ALL SAINTS NEW",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The Son of God Goes Forth to War"
   },
   {
     "number": "184",
     "title": "In His Temple Now Behold Him",
     "tune": "LINDSBORG",
-    "book": "green"
+    "book": "green",
+    "firstLine": "In His Temple Now Behold Him"
   },
   {
     "number": "185",
     "title": "Great God, a Blessing from Your Throne",
     "tune": "LOB SEI DEM ALLMÄCHTIGEN GOTT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Great God, a Blessing from Your Throne"
   },
   {
     "number": "186",
     "title": "How Blessed Is This Place, O Lord",
     "tune": "SOLOTHURN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "How Blessed Is This Place, O Lord"
   },
   {
     "number": "187",
     "title": "Dearest Jesus, We Are Here",
     "tune": "LIEBSTER JESU, WIR SIND HIER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Dearest Jesus, We Are Here"
   },
   {
     "number": "188",
     "title": "I Bind Unto Myself Today",
     "tune": "ST. PATRICK'S BREASTPLATE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "I Bind Unto Myself Today"
   },
   {
     "number": "189",
-    "title": "We Know That Christ Is Raised and Dies No More",
+    "title": "We Know That Christ Is Raised",
     "tune": "ENGELBERG",
-    "book": "green"
+    "book": "green",
+    "firstLine": "We Know That Christ Is Raised and Dies No More"
   },
   {
     "number": "190",
-    "title": "We Praise You, Lord, for Jesus Christ",
+    "title": "We Praise You, Lord",
     "tune": "ST. MAGNUS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "We Praise You, Lord, for Jesus Christ"
   },
   {
     "number": "191",
-    "title": "Praise and Thanksgiving Be to God Our Maker",
+    "title": "Praise and Thanksgiving Be to God",
     "tune": "CHRISTE SANCTORUM",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Praise and Thanksgiving Be to God Our Maker"
   },
   {
     "number": "192",
     "title": "Baptized into Your Name Most Holy",
     "tune": "O DASS ICH TAUSEN ZUNGEN HÄTTE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Baptized into Your Name Most Holy"
   },
   {
     "number": "193",
     "title": "Cradling Children in His Arm",
     "tune": "GAUDEAMUS PARITER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Cradling Children in His Arm"
   },
   {
     "number": "194",
     "title": "All Who Believe and Are Baptized",
     "tune": "ES IST DAS HEIL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "All Who Believe and Are Baptized"
   },
   {
     "number": "195",
     "title": "This Is the Spirit's Entry Now",
     "tune": "PERRY",
-    "book": "green"
+    "book": "green",
+    "firstLine": "This Is the Spirit's Entry Now"
   },
   {
     "number": "196",
     "title": "Praise the Lord, Rise up Rejoicing",
     "tune": "ALLES IST AN GOTTES SEGEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Praise the Lord, Rise up Rejoicing"
   },
   {
     "number": "197",
     "title": "O Living Bread from Heaven",
     "tune": "AURELIA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Living Bread from Heaven"
   },
   {
     "number": "198",
     "title": "Let All Mortal Flesh Keep Silence",
     "tune": "PICARDY",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Let All Mortal Flesh Keep Silence"
   },
   {
     "number": "199",
-    "title": "Thee We Adore, O Hidden Savior, Thee",
+    "title": "Thee We Adore, O Hidden Savior",
     "tune": "ADORO TE DEVOTE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Thee We Adore, O Hidden Savior, Thee"
   },
   {
     "number": "200",
     "title": "For the Bread Which You Have Broken",
     "tune": "OMNI DIE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "For the Bread Which You Have Broken"
   },
   {
     "number": "201",
     "title": "O God of Life's Great Mystery",
     "tune": "CANNOCK",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O God of Life's Great Mystery"
   },
   {
     "number": "202",
     "title": "Victim Divine, Your Grace We Claim",
     "tune": "DAS NEUGEBORNE KINDELEIN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Victim Divine, Your Grace We Claim"
   },
   {
     "number": "203",
     "title": "Now We Join in Celebration",
     "tune": "SCHMÜCKE DICH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Now We Join in Celebration"
   },
   {
     "number": "204",
     "title": "Cup of Blessing That We Share",
     "tune": "TORSHOV",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Cup of Blessing That We Share"
   },
   {
     "number": "205",
-    "title": "Now the Silence, Now the Peace",
+    "title": "Now the Silence",
     "tune": "NOW",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Now the Silence, Now the Peace"
   },
   {
     "number": "206",
-    "title": "Lord, Who the Night You Were Betrayed Did Pray",
+    "title": "Lord, Who the Night You Were Betrayed",
     "tune": "SONG 1",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord, Who the Night You Were Betrayed Did Pray"
   },
   {
     "number": "207",
     "title": "We Who Once Were Dead",
     "tune": "MIDDEN IN DE DOOD",
-    "book": "green"
+    "book": "green",
+    "firstLine": "We Who Once Were Dead"
   },
   {
     "number": "208",
     "title": "Lord Jesus Christ, You Have Prepared",
     "tune": "DU LEBENSBROT, HERR JESU CHRIST",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord Jesus Christ, You Have Prepared"
   },
   {
     "number": "209",
-    "title": "Come, Risen Lord and Deign to Be Our Guest",
+    "title": "Come, Risen Lord",
     "tune": "KNICKERBOCKER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Come, Risen Lord and Deign to Be Our Guest"
   },
   {
     "number": "210",
     "title": "At the Lamb's High Feast We Sing",
     "tune": "SONNE DER GERECHTIGKEIT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "At the Lamb's High Feast We Sing"
   },
   {
     "number": "211",
-    "title": "Here, O My Lord, I See Thee Face to Face",
+    "title": "Here, O My Lord, I See Thee",
     "tune": "FARLEY CASTLE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Here, O My Lord, I See Thee Face to Face"
   },
   {
     "number": "212",
-    "title": "Let Us Break Bread Together on Our Knees",
+    "title": "Let Us Break Bread Together",
     "tune": "BREAK BREAD TOGETHER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Let Us Break Bread Together on Our Knees"
   },
   {
     "number": "213",
     "title": "I Come, O Savior, to Your Table",
     "tune": "ICH STERBE TÄGLICH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "I Come, O Savior, to Your Table"
   },
   {
     "number": "214",
-    "title": "Come, Let Us Eat, for Now the Feast Is Spread",
+    "title": "Come, Let Us Eat",
     "tune": "A VA DE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Come, Let Us Eat, for Now the Feast Is Spread"
   },
   {
     "number": "215",
-    "title": "O Lord, We Praise You, Bless You, and Adore You",
+    "title": "O Lord, We Praise You",
     "tune": "GOTT SEI GELOBET UND GEBENEDEIET",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Lord, We Praise You, Bless You, and Adore You"
   },
   {
     "number": "216",
     "title": "For Perfect Love so Freely Spent",
     "tune": "VENERABLE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "For Perfect Love so Freely Spent"
   },
   {
     "number": "217",
     "title": "We Place Upon Your Table, Lord",
     "tune": "DISTRESS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "We Place Upon Your Table, Lord"
   },
   {
     "number": "218",
-    "title": "Strengthen for Service, Lord, the Hands",
+    "title": "Strengthen for Service, Lord",
     "tune": "WIR DIENEN, HERR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Strengthen for Service, Lord, the Hands"
   },
   {
     "number": "219",
     "title": "Come with Us, O Blessed Jesus",
     "tune": "JESU, JOY OF MAN'S DESIRING",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Come with Us, O Blessed Jesus"
   },
   {
     "number": "220",
-    "title": "O Jesus, Blessed Lord, to You",
+    "title": "O Jesus, Blessed Lord",
     "tune": "TENDER THOUGHT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Jesus, Blessed Lord, to You"
   },
   {
     "number": "221",
     "title": "Sent Forth by God's Blessing",
     "tune": "THE ASH GROVE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Sent Forth by God's Blessing"
   },
   {
     "number": "222",
     "title": "O Bread of Life from Heaven",
     "tune": "O WELT, ICH MUSS DICH LASSEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Bread of Life from Heaven"
   },
   {
     "number": "223",
     "title": "In the Quiet Consecration",
     "tune": "KINGDOM",
-    "book": "green"
+    "book": "green",
+    "firstLine": "In the Quiet Consecration"
   },
   {
     "number": "224",
     "title": "Soul, Adorn Yourself with Gladness",
     "tune": "SCHMÜCKE DICH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Soul, Adorn Yourself with Gladness"
   },
   {
     "number": "225",
     "title": "Lord Jesus Christ, We Humbly Pray",
     "tune": "GRACE CHURCH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord Jesus Christ, We Humbly Pray"
   },
   {
     "number": "226",
     "title": "Draw Near and Take the Body of the Lord",
     "tune": "COENA DOMINI",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Draw Near and Take the Body of the Lord"
   },
   {
     "number": "227",
     "title": "How Blest Are They Who Hear God's Word",
     "tune": "OM HIMMERIGES RIGE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "How Blest Are They Who Hear God's Word"
   },
   {
     "number": "228",
     "title": "A Mighty Fortress Is Our God",
     "tune": "EIN FESTE BURG",
-    "book": "green"
+    "book": "green",
+    "firstLine": "A Mighty Fortress Is Our God"
   },
   {
     "number": "229",
     "title": "A Mighty Fortress Is Our God",
     "tune": "EIN FESTE BURG",
-    "book": "green"
+    "book": "green",
+    "firstLine": "A Mighty Fortress Is Our God"
   },
   {
     "number": "230",
     "title": "Lord, Keep Us Steadfast in Your Word",
     "tune": "ERHALT UNS, HERR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord, Keep Us Steadfast in Your Word"
   },
   {
     "number": "231",
     "title": "O Word of God Incarnate",
     "tune": "MUNICH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Word of God Incarnate"
   },
   {
     "number": "232",
     "title": "Your Word, O Lord, Is Gentle Dew",
     "tune": "AF HIMLENS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Your Word, O Lord, Is Gentle Dew"
   },
   {
     "number": "233",
-    "title": "Thy Strong Word Did Cleave the Darkness",
+    "title": "Thy Strong Word",
     "tune": "EBENEZER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Thy Strong Word Did Cleave the Darkness"
   },
   {
     "number": "234",
     "title": "Almighty God, Your Word Is Cast",
     "tune": "ST. FLAVIAN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Almighty God, Your Word Is Cast"
   },
   {
     "number": "235",
     "title": "Break Now the Bread of Life",
     "tune": "BREAD OF LIFE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Break Now the Bread of Life"
   },
   {
     "number": "236",
     "title": "When Seed Falls on Good Soil",
     "tune": "WALHOF",
-    "book": "green"
+    "book": "green",
+    "firstLine": "When Seed Falls on Good Soil"
   },
   {
     "number": "237",
-    "title": "O God of Light, Your Word, a Lamp Unfailing",
+    "title": "O God of Light",
     "tune": "ATKINSON",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O God of Light, Your Word, a Lamp Unfailing"
   },
   {
     "number": "238",
     "title": "God Has Spoken by His Prophets",
     "tune": "CARN BREA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "God Has Spoken by His Prophets"
   },
   {
     "number": "239",
     "title": "God's Word Is Our Great Heritage",
     "tune": "EIN FESTE BURG",
-    "book": "green"
+    "book": "green",
+    "firstLine": "God's Word Is Our Great Heritage"
   },
   {
     "number": "240",
     "title": "Father of Mercies, in Your Word",
     "tune": "DETROIT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Father of Mercies, in Your Word"
   },
   {
     "number": "241",
-    "title": "We Praise You, O God, Our Redeemer, Creator",
+    "title": "We Praise You, O God",
     "tune": "KREMSER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "We Praise You, O God, Our Redeemer, Creator"
   },
   {
     "number": "242",
     "title": "Let the Whole Creation Cry",
     "tune": "SALZBURG",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Let the Whole Creation Cry"
   },
   {
     "number": "243",
-    "title": "Lord, with Glowing Heart I'd Praise Thee",
+    "title": "Lord, with Glowing Heart",
     "tune": "PLEADING SAVIOR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord, with Glowing Heart I'd Praise Thee"
   },
   {
     "number": "244",
-    "title": "Lord Our God, with Praise We Come Before You",
+    "title": "Lord Our God, with Praise We Come",
     "tune": "GUD ER GUD",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord Our God, with Praise We Come Before You"
   },
   {
     "number": "245",
     "title": "All People That on Earth Do Dwell",
     "tune": "OLD HUNDREDTH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "All People That on Earth Do Dwell"
   },
   {
     "number": "246",
     "title": "The First Day of the Week",
     "tune": "KENTUCKY 93RD",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The First Day of the Week"
   },
   {
     "number": "247",
     "title": "Holy Majesty, Before You",
     "tune": "WACHET AUF",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Holy Majesty, Before You"
   },
   {
     "number": "248",
     "title": "Dearest Jesus, at Your Word",
     "tune": "LIEBSTER JESU, WIR SIND HIER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Dearest Jesus, at Your Word"
   },
   {
     "number": "249",
     "title": "God Himself Is Present",
     "tune": "WUNDERBARER KÖNIG",
-    "book": "green"
+    "book": "green",
+    "firstLine": "God Himself Is Present"
   },
   {
     "number": "250",
     "title": "Open Now Thy Gates of Beauty",
     "tune": "UNSER HERRSCHER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Open Now Thy Gates of Beauty"
   },
   {
     "number": "251",
     "title": "O Day of Rest and Gladness",
     "tune": "AVE MARIA, KLARER UND LICHTER MORGENSTERN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Day of Rest and Gladness"
   },
   {
     "number": "252",
-    "title": "You Servants of God, Your Master Proclaim",
+    "title": "You Servants of God",
     "tune": "LYONS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "You Servants of God, Your Master Proclaim"
   },
   {
     "number": "253",
     "title": "Lord Jesus Christ, Be Present Now",
     "tune": "HERR JESU CHRIST, DICH ZU UNS WEND",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord Jesus Christ, Be Present Now"
   },
   {
     "number": "254",
     "title": "Come, Let Us Join Our Cheerful Songs",
     "tune": "NUN DANKET ALL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Come, Let Us Join Our Cheerful Songs"
   },
   {
     "number": "255",
     "title": "Lord, Receive This Company",
     "tune": "UNION",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord, Receive This Company"
   },
   {
     "number": "256",
     "title": "Oh, Sing Jubilee to the Lord",
     "tune": "GUDS MENIGHED, SYNG",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Oh, Sing Jubilee to the Lord"
   },
   {
     "number": "257",
     "title": "Holy Spirit, Truth Divine",
     "tune": "SONG 13",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Holy Spirit, Truth Divine"
   },
   {
     "number": "258",
     "title": "Hosanna to the Living Lord!",
     "tune": "NILSSON",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Hosanna to the Living Lord!"
   },
   {
     "number": "259",
     "title": "Lord, Dismiss Us with Your Blessing",
     "tune": "SICILIAN MARINERS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord, Dismiss Us with Your Blessing"
   },
   {
     "number": "260",
     "title": "On Our Way to Rejoicing",
     "tune": "HERMAS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "On Our Way to Rejoicing"
   },
   {
     "number": "261",
     "title": "On What Has Now Been Sown",
     "tune": "DARWALL'S 148TH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "On What Has Now Been Sown"
   },
   {
     "number": "262",
-    "title": "Savior, Again to Your Dear Name We Raise",
+    "title": "Savior, Again to Your Dear Name",
     "tune": "ELLERS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Savior, Again to Your Dear Name We Raise"
   },
   {
     "number": "263",
     "title": "Abide with Us, Our Savior",
     "tune": "CHRISTUS, DER IST MEIN LEBEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Abide with Us, Our Savior"
   },
   {
     "number": "264",
     "title": "When All Your Mercies, O My God",
     "tune": "WINCHESTER OLD",
-    "book": "green"
+    "book": "green",
+    "firstLine": "When All Your Mercies, O My God"
   },
   {
     "number": "265",
     "title": "Christ, Whose Glory Fills the Skies",
     "tune": "RATISBON",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Christ, Whose Glory Fills the Skies"
   },
   {
     "number": "266",
     "title": "Maker of the Earth and Heaven",
     "tune": "GOTT DES HIMMELS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Maker of the Earth and Heaven"
   },
   {
     "number": "267",
-    "title": "Father, We Praise You, Now the Night Is Over",
+    "title": "Father, We Praise You",
     "tune": "CHRISTE SANCTORUM",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Father, We Praise You, Now the Night Is Over"
   },
   {
     "number": "268",
     "title": "Now That the Daylight Fills the Sky",
     "tune": "LAUREL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Now That the Daylight Fills the Sky"
   },
   {
     "number": "269",
     "title": "Awake, My Soul, and with the Sun",
     "tune": "MORNING HYMN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Awake, My Soul, and with the Sun"
   },
   {
     "number": "270",
-    "title": "God of Our Life, All Glorious Lord",
+    "title": "God of Our Life, All-Glorious Lord",
     "tune": "GROSSER GOTT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "God of Our Life, All Glorious Lord"
   },
   {
     "number": "271",
     "title": "O Splendor of the Father's Light",
     "tune": "SPLENDOR PATERNAE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Splendor of the Father's Light"
   },
   {
     "number": "272",
-    "title": "Abide with Me, Fast Falls the Eventide",
+    "title": "Abide with Me",
     "tune": "EVENTIDE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Abide with Me, Fast Falls the Eventide"
   },
   {
     "number": "273",
     "title": "O Christ, You Are the Light and Day",
     "tune": "CHRISTE, DER DU BIST TAG UND LICHT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Christ, You Are the Light and Day"
   },
   {
     "number": "274",
     "title": "The Day You Gave Us, Lord, Has Ended",
     "tune": "ST. CLEMENT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The Day You Gave Us, Lord, Has Ended"
   },
   {
     "number": "275",
     "title": "O Trinity, O Blessed Light",
     "tune": "O HEILIGE DREIFALTIGKEIT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Trinity, O Blessed Light"
   },
   {
     "number": "276",
     "title": "Now All the Woods Are Sleeping",
     "tune": "O WELT, ICH MUSS DICH LASSEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Now All the Woods Are Sleeping"
   },
   {
     "number": "277",
     "title": "To You, Before the Close of Day",
     "tune": "JAM LUCIS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "To You, Before the Close of Day"
   },
   {
     "number": "278",
     "title": "All Praise to Thee, My God, This Night",
     "tune": "TALLIS' CANON",
-    "book": "green"
+    "book": "green",
+    "firstLine": "All Praise to Thee, My God, This Night"
   },
   {
     "number": "279",
-    "title": "Oh, Gladsome Light of the Father Immortal",
+    "title": "Oh, Gladsome Light",
     "tune": "ELIZABETH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Oh, Gladsome Light of the Father Immortal"
   },
   {
     "number": "280",
     "title": "Now the Day Is Over",
     "tune": "MERRIAL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Now the Day Is Over"
   },
   {
     "number": "281",
     "title": "God, Who Made the Earth and Heaven",
     "tune": "AR HYD Y NOS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "God, Who Made the Earth and Heaven"
   },
   {
     "number": "282",
     "title": "Now Rest Beneath Night's Shadow",
     "tune": "O WELT, ICH MUSS DICH LASSEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Now Rest Beneath Night's Shadow"
   },
   {
     "number": "283",
-    "title": "O God, Send Heralds Who Will Never Falter",
+    "title": "O God, Send Heralds",
     "tune": "INTERCESSOR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O God, Send Heralds Who Will Never Falter"
   },
   {
     "number": "284",
-    "title": "Creator Spirit, Heav'nly Dove",
+    "title": "Creator Spirit, Heavenly Dove",
     "tune": "KOMM, GOTT SCHÖPFER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Creator Spirit, Heav'nly Dove"
   },
   {
     "number": "285",
     "title": "Spirit of God, Sent from Heaven Abroad",
     "tune": "DU SOM GAAR UD",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Spirit of God, Sent from Heaven Abroad"
   },
   {
     "number": "286",
     "title": "Bow Down Your Ear, Almighty Lord",
     "tune": "HERR JESU CHRIST, MEINS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Bow Down Your Ear, Almighty Lord"
   },
   {
     "number": "287",
-    "title": "O Perfect Love, All Human Thought Transcending",
+    "title": "O Perfect Love",
     "tune": "O PERFECT LOVE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Perfect Love, All Human Thought Transcending"
   },
   {
     "number": "288",
     "title": "Hear Us Now, Our God and Father",
     "tune": "HYFRYDOL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Hear Us Now, Our God and Father"
   },
   {
     "number": "289",
-    "title": "Heav'nly Father, Hear Our Prayer",
+    "title": "Heavenly Father, Hear Our Prayer",
     "tune": "NAME OF JESUS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Heav'nly Father, Hear Our Prayer"
   },
   {
     "number": "290",
     "title": "There's a Wideness in God's Mercy",
     "tune": "LORD, REVIVE US",
-    "book": "green"
+    "book": "green",
+    "firstLine": "There's a Wideness in God's Mercy"
   },
   {
     "number": "291",
     "title": "Jesus Sinners Will Receive",
     "tune": "MEINEN JESUM LASS ICH NICHT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Jesus Sinners Will Receive"
   },
   {
     "number": "292",
-    "title": "God Loved the World so That He Gave",
+    "title": "God Loved the World",
     "tune": "DIE HELLE SONN LEUCHT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "God Loved the World so That He Gave"
   },
   {
     "number": "293",
     "title": "My Hope Is Built on Nothing Less",
     "tune": "THE SOLID ROCK",
-    "book": "green"
+    "book": "green",
+    "firstLine": "My Hope Is Built on Nothing Less"
   },
   {
     "number": "294",
     "title": "My Hope Is Built on Nothing Less",
     "tune": "MELITA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "My Hope Is Built on Nothing Less"
   },
   {
     "number": "295",
     "title": "Out of the Depths I Cry to You",
     "tune": "AUS TIEFER NOT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Out of the Depths I Cry to You"
   },
   {
     "number": "296",
     "title": "Just as I Am, Without One Plea",
     "tune": "WOODWORTH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Just as I Am, Without One Plea"
   },
   {
     "number": "297",
     "title": "Salvation Unto Us Has Come",
     "tune": "ES IS DAS HEIL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Salvation Unto Us Has Come"
   },
   {
     "number": "298",
     "title": "One There Is, Above All Others",
     "tune": "AMEN SJUNGE HVARJE TUNGA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "One There Is, Above All Others"
   },
   {
     "number": "299",
-    "title": "Dear Christians, One and All, Rejoice",
+    "title": "Dear Christians, One and All",
     "tune": "NUN FREUT EUCH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Dear Christians, One and All, Rejoice"
   },
   {
     "number": "300",
-    "title": "O Christ, Our Hope, Our Hearts' Desire",
+    "title": "O Christ, Our Hope",
     "tune": "LOBT GOTT, IHR CHRISTEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Christ, Our Hope, Our Hearts' Desire"
   },
   {
     "number": "301",
-    "title": "Come to Calv'ry's Holy Mountain",
+    "title": "Come to Calvary's Holy Mountain",
     "tune": "NAAR MIT ÖIE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Come to Calv'ry's Holy Mountain"
   },
   {
     "number": "302",
     "title": "Jesus, Your Blood and Righteousness",
     "tune": "O JESU CHRISTE, WAHRES LICHT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Jesus, Your Blood and Righteousness"
   },
   {
     "number": "303",
     "title": "When in the Hour of Deepest Need",
     "tune": "WENN WIR IN HÖCHSTEN NÖTEN SEIN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "When in the Hour of Deepest Need"
   },
   {
     "number": "304",
     "title": "Today Your Mercy Calls Us",
     "tune": "ANTHES",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Today Your Mercy Calls Us"
   },
   {
     "number": "305",
     "title": "I Lay My Sins on Jesus",
     "tune": "MUNICH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "I Lay My Sins on Jesus"
   },
   {
     "number": "306",
     "title": "Chief of Sinners Though I Be",
     "tune": "GETHSEMANE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Chief of Sinners Though I Be"
   },
   {
     "number": "307",
     "title": "Forgive Our Sins as We Forgive",
     "tune": "DETROIT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Forgive Our Sins as We Forgive"
   },
   {
     "number": "308",
     "title": "God the Father, Be Our Stay",
     "tune": "GOTT DER VATER WOHN UNS BEI",
-    "book": "green"
+    "book": "green",
+    "firstLine": "God the Father, Be Our Stay"
   },
   {
     "number": "309",
     "title": "Lord Jesus, Think on Me",
     "tune": "SOUTHWELL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord Jesus, Think on Me"
   },
   {
     "number": "310",
     "title": "To You, Omniscient Lord of All",
     "tune": "VATER UNSER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "To You, Omniscient Lord of All"
   },
   {
     "number": "311",
     "title": "Wondrous Are Your Ways, O God!",
     "tune": "WENNERBERG",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Wondrous Are Your Ways, O God!"
   },
   {
     "number": "312",
     "title": "Once He Came in Blessing",
     "tune": "GOTTES SOHN IST KOMMEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Once He Came in Blessing"
   },
   {
     "number": "313",
-    "title": "A Multitude Comes from the East and the West",
+    "title": "A Multitude Comes from East and West",
     "tune": "DER MANGE SKAL KOMME",
-    "book": "green"
+    "book": "green",
+    "firstLine": "A Multitude Comes from the East and the West"
   },
   {
     "number": "314",
     "title": "Who Is This Host Arrayed in White",
     "tune": "DEN STORE HVIDE FLOK",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Who Is This Host Arrayed in White"
   },
   {
     "number": "315",
     "title": "Love Divine, All Loves Excelling",
     "tune": "HYFRYDOL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Love Divine, All Loves Excelling"
   },
   {
     "number": "316",
     "title": "Jesus, the Very Thought of You",
     "tune": "ST. AGNES",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Jesus, the Very Thought of You"
   },
   {
     "number": "317",
     "title": "To God the Holy Spirit Let Us Pray",
     "tune": "NUN BITTEN WIR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "To God the Holy Spirit Let Us Pray"
   },
   {
     "number": "318",
     "title": "The Lord Will Come and Not Be Slow",
     "tune": "OLD 107TH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The Lord Will Come and Not Be Slow"
   },
   {
     "number": "319",
     "title": "Oh, Sing, My Soul, Your Maker's Praise",
     "tune": "WÄCHTERLIED",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Oh, Sing, My Soul, Your Maker's Praise"
   },
   {
     "number": "320",
     "title": "O God, Our Help in Ages Past",
     "tune": "ST. ANNE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O God, Our Help in Ages Past"
   },
   {
     "number": "321",
     "title": "The Day Is Surely Drawing Near",
     "tune": "ES IST GEWISSLICH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The Day Is Surely Drawing Near"
   },
   {
     "number": "322",
     "title": "The Clouds of Judgment Gather",
     "tune": "DURROW",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The Clouds of Judgment Gather"
   },
   {
     "number": "323",
     "title": "O Lord of Light, Who Made the Stars",
     "tune": "CONDITOR ALME SIDERUM",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Lord of Light, Who Made the Stars"
   },
   {
     "number": "324",
     "title": "O Love That Will Not Let Me Go",
     "tune": "ST. MARGARET",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Love That Will Not Let Me Go"
   },
   {
     "number": "325",
     "title": "Lord, Thee I Love with All My Heart",
     "tune": "HERZLICH LIEB",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord, Thee I Love with All My Heart"
   },
   {
     "number": "326",
-    "title": "My Heart Is Longing to Praise My Savior",
+    "title": "My Heart Is Longing",
     "tune": "PRINCESS EUGENE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "My Heart Is Longing to Praise My Savior"
   },
   {
     "number": "327",
     "title": "Rock of Ages, Cleft for Me",
     "tune": "TOPLADY",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Rock of Ages, Cleft for Me"
   },
   {
     "number": "328",
-    "title": "All Hail the Pow'r of Jesus' Name!",
+    "title": "All Hail the Power of Jesus' Name!",
     "tune": "CORONATION",
-    "book": "green"
+    "book": "green",
+    "firstLine": "All Hail the Pow'r of Jesus' Name!"
   },
   {
     "number": "329",
-    "title": "All Hail the Pow'r of Jesus' Name!",
+    "title": "All Hail the Power of Jesus' Name!",
     "tune": "MILES LANE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "All Hail the Pow'r of Jesus' Name!"
   },
   {
     "number": "330",
-    "title": "In Heav'n Above, in Heav'n Above",
+    "title": "In Heaven Above",
     "tune": "I HIMMELEN, I HIMMELEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "In Heav'n Above, in Heav'n Above"
   },
   {
     "number": "331",
     "title": "Jerusalem, My Happy Home",
     "tune": "LAND OF REST",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Jerusalem, My Happy Home"
   },
   {
     "number": "332",
-    "title": "Mine Eyes Have Seen the Glory of the Coming of the Lord",
+    "title": "Battle Hymn of the Republic",
     "tune": "BATTLE HYMN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Mine Eyes Have Seen the Glory of the Coming of the Lord"
   },
   {
     "number": "333",
     "title": "Lord, Take My Hand and Lead Me",
     "tune": "SO NIMM DENN MEINE HÄNDE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord, Take My Hand and Lead Me"
   },
   {
     "number": "334",
     "title": "Jesus, Savior, Pilot Me",
     "tune": "PILOT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Jesus, Savior, Pilot Me"
   },
   {
     "number": "335",
     "title": "May God Bestow on Us His Grace",
     "tune": "ES WOLLE GOTT UNS GNÄDIG SEIN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "May God Bestow on Us His Grace"
   },
   {
     "number": "336",
     "title": "Jesus, Thy Boundless Love to Me",
     "tune": "RYBURN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Jesus, Thy Boundless Love to Me"
   },
   {
     "number": "337",
-    "title": "Oh, What Their Joy and Their Glory Must Be",
+    "title": "Oh, What Their Joy",
     "tune": "O QUANTA QUALIA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Oh, What Their Joy and Their Glory Must Be"
   },
   {
     "number": "338",
     "title": "Peace, to Soothe Our Bitter Woes",
     "tune": "FRED TIL BOD",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Peace, to Soothe Our Bitter Woes"
   },
   {
     "number": "339",
     "title": "O Lord, Now Let Your Servant",
     "tune": "KUORTANE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Lord, Now Let Your Servant"
   },
   {
     "number": "340",
     "title": "Jesus Christ, My Sure Defense",
     "tune": "JESUS, MEINE ZUVERSICHT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Jesus Christ, My Sure Defense"
   },
   {
     "number": "341",
-    "title": "Jesus Still Lead On",
+    "title": "Jesus, Still Lead On",
     "tune": "SEELENBRÄUTIGAM",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Jesus Still Lead On"
   },
   {
     "number": "342",
     "title": "I Know of a Sleep in Jesus' Name",
     "tune": "DEN SIGNEDE DAG",
-    "book": "green"
+    "book": "green",
+    "firstLine": "I Know of a Sleep in Jesus' Name"
   },
   {
     "number": "343",
     "title": "Guide Me Ever, Great Redeemer",
     "tune": "CWM RHONDDA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Guide Me Ever, Great Redeemer"
   },
   {
     "number": "344",
     "title": "We Sing the Praise of Him Who Died",
     "tune": "WINDHAM",
-    "book": "green"
+    "book": "green",
+    "firstLine": "We Sing the Praise of Him Who Died"
   },
   {
     "number": "345",
     "title": "How Sweet the Name of Jesus Sounds",
     "tune": "ST. PETER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "How Sweet the Name of Jesus Sounds"
   },
   {
     "number": "346",
-    "title": "When Peace, Like a River, Attendeth My Way",
+    "title": "When Peace, Like a River",
     "tune": "IT IS WELL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "When Peace, Like a River, Attendeth My Way"
   },
   {
     "number": "347",
-    "title": "Jerusalem, the Golden",
+    "title": "Jerusalem the Golden",
     "tune": "COMPLAINER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Jerusalem, the Golden"
   },
   {
     "number": "348",
     "title": "Jerusalem, Whose Towers Touch the Skies",
     "tune": "JERUSALEM, DU HOCHGEBAUTE STADT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Jerusalem, Whose Towers Touch the Skies"
   },
   {
     "number": "349",
     "title": "I Leave, as You Have Promised, Lord",
     "tune": "MIT FRIED UND FREUD",
-    "book": "green"
+    "book": "green",
+    "firstLine": "I Leave, as You Have Promised, Lord"
   },
   {
     "number": "350",
     "title": "Even as We Live Each Day",
     "tune": "MITTEN WIR IM LEBEN SIND",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Even as We Live Each Day"
   },
   {
     "number": "351",
     "title": "Oh, Happy Day When We Shall Stand",
     "tune": "LOBT GOTT, IHR CHRISTEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Oh, Happy Day When We Shall Stand"
   },
   {
     "number": "352",
     "title": "I Know That My Redeemer Lives!",
     "tune": "DUKE STREET",
-    "book": "green"
+    "book": "green",
+    "firstLine": "I Know That My Redeemer Lives!"
   },
   {
     "number": "353",
     "title": "May We Your Precepts, Lord, Fulfill",
     "tune": "MERIBAH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "May We Your Precepts, Lord, Fulfill"
   },
   {
     "number": "354",
-    "title": "Eternal God, Before Your Throne We Bend",
+    "title": "Eternal God, Before Your Thone",
     "tune": "INVOCATION",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Eternal God, Before Your Throne We Bend"
   },
   {
     "number": "355",
     "title": "Through the Night of Doubt and Sorrow",
     "tune": "EBENEZER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Through the Night of Doubt and Sorrow"
   },
   {
     "number": "356",
     "title": "O Jesus, Joy of Loving Hearts",
     "tune": "WALTON",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Jesus, Joy of Loving Hearts"
   },
   {
     "number": "357",
     "title": "Our Father, by Whose Name",
     "tune": "RHOSYMEDRE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Our Father, by Whose Name"
   },
   {
     "number": "358",
     "title": "Glories of Your Name Are Spoken",
     "tune": "AUSTRIA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Glories of Your Name Are Spoken"
   },
   {
     "number": "359",
     "title": "In Christ There Is No East or West",
     "tune": "MCKEE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "In Christ There Is No East or West"
   },
   {
     "number": "360",
     "title": "O Christ, the Healer, We Have Come",
     "tune": "DISTRESS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Christ, the Healer, We Have Come"
   },
   {
     "number": "361",
     "title": "Do Not Despair, O Little Flock",
     "tune": "KOMMT HER ZU MIR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Do Not Despair, O Little Flock"
   },
   {
     "number": "362",
     "title": "We Plow the Fields and Scatter",
     "tune": "WIR PFLÜGEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "We Plow the Fields and Scatter"
   },
   {
     "number": "363",
     "title": "Christ Is Alive! Let Christians Sing",
     "tune": "TRURO",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Christ Is Alive! Let Christians Sing"
   },
   {
     "number": "364",
     "title": "Son of God, Eternal Savior",
     "tune": "IN BABILONE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Son of God, Eternal Savior"
   },
   {
     "number": "365",
-    "title": "Built on a Rock the Church Shall Stand",
+    "title": "Built on a Rock",
     "tune": "KIRKEN DEN ER ET GAMMELT HUS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Built on a Rock the Church Shall Stand"
   },
   {
     "number": "366",
-    "title": "Lord of Our Life, and God of Our Salvation",
+    "title": "Lord of Our Life",
     "tune": "ISTE CONFESSOR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord of Our Life, and God of Our Salvation"
   },
   {
     "number": "367",
     "title": "Christ Is Made the Sure Foundation",
     "tune": "EDEN CHURCH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Christ Is Made the Sure Foundation"
   },
   {
     "number": "368",
     "title": "I Love Your Kingdom, Lord",
     "tune": "ST. THOMAS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "I Love Your Kingdom, Lord"
   },
   {
     "number": "369",
     "title": "The Church's One Foundation",
     "tune": "AURELIA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The Church's One Foundation"
   },
   {
     "number": "370",
     "title": "Blest Be the Tie That Binds",
     "tune": "DENNIS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Blest Be the Tie That Binds"
   },
   {
     "number": "371",
-    "title": "With God as Our Friend, with His Spirit and Word",
+    "title": "With God as Our Friend",
     "tune": "ACK, SALIGA STUNDER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "With God as Our Friend, with His Spirit and Word"
   },
   {
     "number": "372",
     "title": "In Adam We Have All Been One",
     "tune": "THE SAINTS' DELIGHT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "In Adam We Have All Been One"
   },
   {
     "number": "373",
     "title": "Eternal Ruler of the Ceaseless Round",
     "tune": "SONG 1",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Eternal Ruler of the Ceaseless Round"
   },
   {
     "number": "374",
     "title": "We All Believe in One True God",
     "tune": "WIR GLAUBEN ALL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "We All Believe in One True God"
   },
   {
     "number": "375",
     "title": "Only-Begotten, Word of God Eternal",
     "tune": "ISTE CONFESSOR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Only-Begotten, Word of God Eternal"
   },
   {
     "number": "376",
-    "title": "Your Kingdom Come! O Father, Hear Our Prayer",
+    "title": "Your Kingdom Come!",
     "tune": "OLD 124TH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Your Kingdom Come! O Father, Hear Our Prayer"
   },
   {
     "number": "377",
-    "title": "Come, Christians, Follow Where Our Captain Trod",
+    "title": "Lift High the Cross",
     "tune": "CRUCIFER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Come, Christians, Follow Where Our Captain Trod"
   },
   {
     "number": "378",
     "title": "Amid the World's Bleak Wilderness",
     "tune": "GRANTON",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Amid the World's Bleak Wilderness"
   },
   {
     "number": "379",
     "title": "Spread, Oh, Spread, Almighty Word",
     "tune": "GOTT SEI DANK",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Spread, Oh, Spread, Almighty Word"
   },
   {
     "number": "380",
     "title": "O Christ, Our Light, O Radiance True",
     "tune": "O JESU CHRISTE, WAHRES LICHT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Christ, Our Light, O Radiance True"
   },
   {
     "number": "381",
     "title": "Hark, the Voice of Jesus Calling",
     "tune": "GALILEAN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Hark, the Voice of Jesus Calling"
   },
   {
     "number": "382",
     "title": "Awake, O Spirit of the Watchmen",
     "tune": "DIR, DIR, JEHOVA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Awake, O Spirit of the Watchmen"
   },
   {
     "number": "383",
     "title": "Rise up, O Saints of God!",
     "tune": "FESTAL SONG",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Rise up, O Saints of God!"
   },
   {
     "number": "384",
     "title": "Your Kingdom Come, O Father",
     "tune": "NOORMARKKU",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Your Kingdom Come, O Father"
   },
   {
     "number": "385",
-    "title": "What Wondrous Love Is This, O My Soul",
+    "title": "What Wondrous Love Is This",
     "tune": "WONDROUS LOVE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "What Wondrous Love Is This, O My Soul"
   },
   {
     "number": "386",
-    "title": "Christ Is the King! O Friends, Rejoice",
+    "title": "Christ Is the King!",
     "tune": "BEVERLY",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Christ Is the King! O Friends, Rejoice"
   },
   {
     "number": "387",
     "title": "Spirit of God, Unleashed on Earth",
     "tune": "DONATA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Spirit of God, Unleashed on Earth"
   },
   {
     "number": "388",
     "title": "O Spirit of the Living God",
     "tune": "MELCOMBE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Spirit of the Living God"
   },
   {
     "number": "389",
     "title": "Stand up, Stand up for Jesus",
     "tune": "WEBB",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Stand up, Stand up for Jesus"
   },
   {
     "number": "390",
     "title": "I Love to Tell the Story",
     "tune": "HANKEY",
-    "book": "green"
+    "book": "green",
+    "firstLine": "I Love to Tell the Story"
   },
   {
     "number": "391",
     "title": "And Have the Bright Immensities",
     "tune": "KINGSFOLD",
-    "book": "green"
+    "book": "green",
+    "firstLine": "And Have the Bright Immensities"
   },
   {
     "number": "392",
     "title": "O Lord, Send Forth Your Spirit",
     "tune": "WEDLOCK",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Lord, Send Forth Your Spirit"
   },
   {
     "number": "393",
     "title": "Rise, Shine, You People!",
     "tune": "WOJKIEWIECZ",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Rise, Shine, You People!"
   },
   {
     "number": "394",
-    "title": "Lost in the Night Do the People yet Languish",
+    "title": "Lost in the Night",
     "tune": "LOST IN THE NIGHT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lost in the Night Do the People yet Languish"
   },
   {
     "number": "395",
     "title": "I Trust, O Christ, in You Alone",
     "tune": "ALLEIN ZU DIR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "I Trust, O Christ, in You Alone"
   },
   {
     "number": "396",
-    "title": "O God, O Lord of Heav'n and Earth",
+    "title": "O God, O Lord of Heaven and Earth",
     "tune": "WITTENBERG NEW",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O God, O Lord of Heav'n and Earth"
   },
   {
     "number": "397",
-    "title": "O Zion, Haste, Your Mission High Fulfilling",
+    "title": "O Zion, Haste",
     "tune": "ANGELIC SONGS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Zion, Haste, Your Mission High Fulfilling"
   },
   {
     "number": "398",
     "title": "\"Take up Your Cross,\" the Savior Said",
     "tune": "NUN LASST UNS DEN LEIB BEGRABEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "\"Take up Your Cross,\" the Savior Said"
   },
   {
     "number": "399",
-    "title": "We Are the Lord's. His All-Sufficient Merit",
+    "title": "We Are the Lord's",
     "tune": "WE ARE THE LORD'S",
-    "book": "green"
+    "book": "green",
+    "firstLine": "We Are the Lord's. His All-Sufficient Merit"
   },
   {
     "number": "400",
     "title": "God, Whose Almighty Word",
     "tune": "ITALIAN HYMN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "God, Whose Almighty Word"
   },
   {
     "number": "401",
     "title": "Before You, Lord, We Bow",
     "tune": "DARWALL'S 148TH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Before You, Lord, We Bow"
   },
   {
     "number": "402",
     "title": "Look from Your Sphere of Endless Day",
     "tune": "GONFALON ROYAL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Look from Your Sphere of Endless Day"
   },
   {
     "number": "403",
     "title": "Lord, Speak to Us, That We May Speak",
     "tune": "CANONBURY",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord, Speak to Us, That We May Speak"
   },
   {
     "number": "404",
-    "title": "As Saints of Old Their First-Fruits Brought",
+    "title": "As Saints of Old",
     "tune": "REGWAL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "As Saints of Old Their First-Fruits Brought"
   },
   {
     "number": "405",
-    "title": "Lord of Light, Your Name Outshining",
+    "title": "Lord of Light",
     "tune": "ABBOTT'S LEIGH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord of Light, Your Name Outshining"
   },
   {
     "number": "406",
     "title": "Take My Life, That I May Be",
     "tune": "PATMOS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Take My Life, That I May Be"
   },
   {
     "number": "407",
     "title": "Come, You Thankful People, Come",
     "tune": "ST. GEORGE'S, WINDSOR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Come, You Thankful People, Come"
   },
   {
     "number": "408",
     "title": "God, Whose Giving Knows No Ending",
     "tune": "RUSTINGTON",
-    "book": "green"
+    "book": "green",
+    "firstLine": "God, Whose Giving Knows No Ending"
   },
   {
     "number": "409",
     "title": "Praise and Thanksgiving",
     "tune": "BUNESSAN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Praise and Thanksgiving"
   },
   {
     "number": "410",
     "title": "We Give Thee but Thine Own",
     "tune": "HEATH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "We Give Thee but Thine Own"
   },
   {
     "number": "411",
-    "title": "Lord of All Good, Our Gifts We Bring You Now",
+    "title": "Lord of All Good",
     "tune": "MORESTEAD",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord of All Good, Our Gifts We Bring You Now"
   },
   {
     "number": "412",
     "title": "Sing to the Lord of Harvest",
     "tune": "WIE LIEBLICH IST DER MAIEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Sing to the Lord of Harvest"
   },
   {
     "number": "413",
     "title": "Father Eternal, Ruler of Creation",
     "tune": "LANGHAM",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Father Eternal, Ruler of Creation"
   },
   {
     "number": "414",
     "title": "O God of Love, O King of Peace",
     "tune": "ACK, BLIV HOS OSS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O God of Love, O King of Peace"
   },
   {
     "number": "415",
     "title": "God of Grace and God of Glory",
     "tune": "CWM RHONDDA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "God of Grace and God of Glory"
   },
   {
     "number": "416",
-    "title": "O God of Ev'ry Nation",
+    "title": "O God of Every Nation",
     "tune": "TUOLUMNE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O God of Ev'ry Nation"
   },
   {
     "number": "417",
     "title": "In a Lowly Manger Born",
     "tune": "MABUNE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "In a Lowly Manger Born"
   },
   {
     "number": "418",
     "title": "Judge Eternal, Throned in Splendor",
     "tune": "RHUDDLAN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Judge Eternal, Throned in Splendor"
   },
   {
     "number": "419",
     "title": "Lord of All Nations, Grant Me Grace",
     "tune": "BEATUS VIR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord of All Nations, Grant Me Grace"
   },
   {
     "number": "420",
-    "title": "Lord, Save Your World; in Bitter Need",
+    "title": "Lord, Save Your World",
     "tune": "KEDRON",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord, Save Your World; in Bitter Need"
   },
   {
     "number": "421",
     "title": "Lord Christ, When First You Came to Earth",
     "tune": "MIT FREUDEN ZART",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord Christ, When First You Came to Earth"
   },
   {
     "number": "422",
-    "title": "O God, Empower Us to Stem",
+    "title": "O God, Empower Us",
     "tune": "WELLINGTON SQUARE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O God, Empower Us to Stem"
   },
   {
     "number": "423",
     "title": "Lord, Whose Love in Humble Service",
     "tune": "BEACH SPRING",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord, Whose Love in Humble Service"
   },
   {
     "number": "424",
     "title": "Lord of Glory, You Have Bought Us",
     "tune": "HYFRYDOL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord of Glory, You Have Bought Us"
   },
   {
     "number": "425",
     "title": "O God of Mercy, God of Light",
     "tune": "JUST AS I AM",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O God of Mercy, God of Light"
   },
   {
     "number": "426",
     "title": "O Son of God, in Galilee",
     "tune": "LEWIS-TOWN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Son of God, in Galilee"
   },
   {
     "number": "427",
     "title": "O Jesus Christ, May Grateful Hymns Be Rising",
     "tune": "CITY OF GOD",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Jesus Christ, May Grateful Hymns Be Rising"
   },
   {
     "number": "428",
     "title": "O God of Earth and Altar",
     "tune": "KING'S LYNN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O God of Earth and Altar"
   },
   {
     "number": "429",
     "title": "Where Cross the Crowded Ways of Life",
     "tune": "WALTON",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Where Cross the Crowded Ways of Life"
   },
   {
     "number": "430",
     "title": "Where Restless Crowds Are Thronging",
     "tune": "LLANGLOFFAN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Where Restless Crowds Are Thronging"
   },
   {
     "number": "431",
     "title": "Your Hand, O Lord, in Days of Old",
     "tune": "OLD 107TH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Your Hand, O Lord, in Days of Old"
   },
   {
     "number": "432",
     "title": "We Worship You, O God of Might",
     "tune": "VI LOVA DIG, O STORE GUD",
-    "book": "green"
+    "book": "green",
+    "firstLine": "We Worship You, O God of Might"
   },
   {
     "number": "433",
-    "title": "The Church of Christ, in Ev'ry Age",
+    "title": "The Church of Christ, in Every Age",
     "tune": "WAREHAM",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The Church of Christ, in Ev'ry Age"
   },
   {
     "number": "434",
-    "title": "The Son of God, Our Christ, the Word, the Way",
+    "title": "The Son of God, Our Christ",
     "tune": "SURSUM CORDA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The Son of God, Our Christ, the Word, the Way"
   },
   {
     "number": "435",
     "title": "O God, Whose Will Is Life and Good",
     "tune": "LEUPOLD",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O God, Whose Will Is Life and Good"
   },
   {
     "number": "436",
     "title": "All Who Love and Serve Your City",
     "tune": "BIRABUS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "All Who Love and Serve Your City"
   },
   {
     "number": "437",
     "title": "Not Alone for Mighty Empire",
     "tune": "GENEVA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Not Alone for Mighty Empire"
   },
   {
     "number": "438",
     "title": "Lord, Teach Us How to Pray Aright",
     "tune": "SONG 67",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord, Teach Us How to Pray Aright"
   },
   {
     "number": "439",
     "title": "What a Friend We Have in Jesus",
     "tune": "CONVERSE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "What a Friend We Have in Jesus"
   },
   {
     "number": "440",
     "title": "Christians, While on Earth Abiding",
     "tune": "WERDE MUNTER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Christians, While on Earth Abiding"
   },
   {
     "number": "441",
     "title": "Eternal Spirit of the Living Christ",
     "tune": "ADORO TE DEVOTE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Eternal Spirit of the Living Christ"
   },
   {
     "number": "442",
     "title": "O Thou, Who Hast of Thy Pure Grace",
     "tune": "VATER UNSER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Thou, Who Hast of Thy Pure Grace"
   },
   {
     "number": "443",
     "title": "Rise, My Soul, to Watch and Pray",
     "tune": "STRAF MICH NICHT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Rise, My Soul, to Watch and Pray"
   },
   {
     "number": "444",
     "title": "With the Lord Begin Your Task",
     "tune": "FANG DEIN WERK",
-    "book": "green"
+    "book": "green",
+    "firstLine": "With the Lord Begin Your Task"
   },
   {
     "number": "445",
-    "title": "Unto the Hills Around Do I Lift Up",
+    "title": "Unto the Hills",
     "tune": "SANDON",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Unto the Hills Around Do I Lift Up"
   },
   {
     "number": "446",
     "title": "Whatever God Ordains Is Right",
     "tune": "WAS GOTT TUT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Whatever God Ordains Is Right"
   },
   {
     "number": "447",
     "title": "All Depends on Our Possessing",
     "tune": "ALLES IST AN GOTTES SEGEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "All Depends on Our Possessing"
   },
   {
     "number": "448",
     "title": "Amazing Grace, How Sweet the Sound",
     "tune": "NEW BRITAIN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Amazing Grace, How Sweet the Sound"
   },
   {
     "number": "449",
-    "title": "They Cast Their Nets in Galilee",
+    "title": "They Cast Their Nets",
     "tune": "PEACE OF GOD",
-    "book": "green"
+    "book": "green",
+    "firstLine": "They Cast Their Nets in Galilee"
   },
   {
     "number": "450",
     "title": "Who Trusts in God, a Strong Abode",
     "tune": "WAS MEIN GOTT WILL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Who Trusts in God, a Strong Abode"
   },
   {
     "number": "451",
-    "title": "The Lord's My Shepherd, I'll Not Want",
+    "title": "The Lord's My Shepherd",
     "tune": "BROTHER JAMES' AIR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The Lord's My Shepherd, I'll Not Want"
   },
   {
     "number": "452",
     "title": "As Pants the Hart for Cooling Streams",
     "tune": "MARTYRDOM",
-    "book": "green"
+    "book": "green",
+    "firstLine": "As Pants the Hart for Cooling Streams"
   },
   {
     "number": "453",
     "title": "If You but Trust in God to Guide You",
     "tune": "WER NUR DEN LIEBEN GOTT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "If You but Trust in God to Guide You"
   },
   {
     "number": "454",
     "title": "If God Himself Be for Me",
     "tune": "IST GOTT FÜR MICH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "If God Himself Be for Me"
   },
   {
     "number": "455",
     "title": "\"Come, Follow Me,\" the Savior Spake",
     "tune": "MACHS MIT MIR, GOTT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "\"Come, Follow Me,\" the Savior Spake"
   },
   {
     "number": "456",
     "title": "The King of Love My Shepherd Is",
     "tune": "ST. COLUMBA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The King of Love My Shepherd Is"
   },
   {
     "number": "457",
     "title": "Jesus, Priceless Treasure",
     "tune": "JESU, MEINE FREUDE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Jesus, Priceless Treasure"
   },
   {
     "number": "458",
     "title": "Jesus, Priceless Treasure",
     "tune": "GUD SKAL, ALTING MAGE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Jesus, Priceless Treasure"
   },
   {
     "number": "459",
-    "title": "O Holy Spirit Enter In",
+    "title": "O Holy Spirit, Enter In",
     "tune": "WIE SCHÖN LEUCHTET",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Holy Spirit Enter In"
   },
   {
     "number": "460",
     "title": "I Am Trusting You, Lord Jesus",
     "tune": "STEPHANOS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "I Am Trusting You, Lord Jesus"
   },
   {
     "number": "461",
-    "title": "Fight the Good Fight with All Your Might",
+    "title": "Fight the Good Fight",
     "tune": "GRACE CHURCH, GANANOQUE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Fight the Good Fight with All Your Might"
   },
   {
     "number": "462",
-    "title": "God, the Omnipotent! King, Who Ordainest",
+    "title": "God the Omnipotent!",
     "tune": "RUSSIAN HYMN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "God, the Omnipotent! King, Who Ordainest"
   },
   {
     "number": "463",
     "title": "God, Who Stretched the Spangled Heavens",
     "tune": "HOLY MANNA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "God, Who Stretched the Spangled Heavens"
   },
   {
     "number": "464",
-    "title": "You Are the Way, Through You Alone",
+    "title": "You Are the Way",
     "tune": "DUNDEE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "You Are the Way, Through You Alone"
   },
   {
     "number": "465",
-    "title": "Evening and Morning, Sunset and Dawning",
+    "title": "Evening and Morning",
     "tune": "DIE GÜLDNE SONNE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Evening and Morning, Sunset and Dawning"
   },
   {
     "number": "466",
-    "title": "Great God, Our Source and Lord of Space",
+    "title": "Great God, Our Source",
     "tune": "GREAT GOD, OUR SOURCE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Great God, Our Source and Lord of Space"
   },
   {
     "number": "467",
     "title": "Eternal Father, Strong to Save",
     "tune": "MELITA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Eternal Father, Strong to Save"
   },
   {
     "number": "468",
     "title": "From God Can Nothing Move Me",
     "tune": "VON GOTT WILL ICH NICHT LASSEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "From God Can Nothing Move Me"
   },
   {
     "number": "469",
-    "title": "Lord of All Hopefulness, Lord of All Joy",
+    "title": "Lord of All Hopefulness",
     "tune": "SLANE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord of All Hopefulness, Lord of All Joy"
   },
   {
     "number": "470",
     "title": "Praise and Thanks and Adoration",
     "tune": "FREU DICH SEHR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Praise and Thanks and Adoration"
   },
   {
     "number": "471",
     "title": "Grant Peace, We Pray, in Mercy, Lord",
     "tune": "VERLEIH UNS FRIEDEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Grant Peace, We Pray, in Mercy, Lord"
   },
   {
     "number": "472",
     "title": "Come, Holy Ghost, Our Souls Inspire",
     "tune": "VENI, CREATOR SPIRITUS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Come, Holy Ghost, Our Souls Inspire"
   },
   {
     "number": "473",
     "title": "Come, Holy Ghost, Our Souls Inspire",
     "tune": "KOMM, GOTT SCHÖPFER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Come, Holy Ghost, Our Souls Inspire"
   },
   {
     "number": "474",
-    "title": "Children of the Heav'nly Father",
+    "title": "Children of the Heavenly Father",
     "tune": "TRYGGARE KAN INGEN VARA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Children of the Heav'nly Father"
   },
   {
     "number": "475",
-    "title": "Come, Gracious Spirit, Heav'nly Dove",
+    "title": "Come, Gracious Spirit, Heavenly Dove",
     "tune": "WAREHAM",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Come, Gracious Spirit, Heav'nly Dove"
   },
   {
     "number": "476",
     "title": "Have No Fear, Little Flock",
     "tune": "LITTLE FLOCK",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Have No Fear, Little Flock"
   },
   {
     "number": "477",
-    "title": "O God of Jacob, by Whose Hand",
+    "title": "O God of Jacob",
     "tune": "ST. PETER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O God of Jacob, by Whose Hand"
   },
   {
     "number": "478",
-    "title": "Come, Oh, Come, O Quick'ning Spirit",
+    "title": "Come, Oh, Come, O Quickening Spirit",
     "tune": "KOMM, O KOMM, DU GEIST DES LEBENS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Come, Oh, Come, O Quick'ning Spirit"
   },
   {
     "number": "479",
     "title": "My Faith Looks up to Thee",
     "tune": "OLIVET",
-    "book": "green"
+    "book": "green",
+    "firstLine": "My Faith Looks up to Thee"
   },
   {
     "number": "480",
     "title": "Oh, That the Lord Would Guide My Ways",
     "tune": "EVAN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Oh, That the Lord Would Guide My Ways"
   },
   {
     "number": "481",
     "title": "Savior, Like a Shepherd Lead Us",
     "tune": "HER VIL TIES",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Savior, Like a Shepherd Lead Us"
   },
   {
     "number": "482",
     "title": "When I Survey the Wondrous Cross",
     "tune": "ROCKINGHAM OLD",
-    "book": "green"
+    "book": "green",
+    "firstLine": "When I Survey the Wondrous Cross"
   },
   {
     "number": "483",
     "title": "God Moves in a Mysterious Way",
     "tune": "BANGOR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "God Moves in a Mysterious Way"
   },
   {
     "number": "484",
-    "title": "God, My Lord, My Strength, My Place of Hiding",
+    "title": "God, My Lord, My Strength",
     "tune": "PÁN BŮH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "God, My Lord, My Strength, My Place of Hiding"
   },
   {
     "number": "485",
-    "title": "Lord, as a Pilgrim Through Life I Go",
+    "title": "Lord, as a Pilgrim",
     "tune": "OI HERRA, JOS MÄ MATKAMES MAAN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lord, as a Pilgrim Through Life I Go"
   },
   {
     "number": "486",
-    "title": "Spirit of God Descend Upon My Heart",
+    "title": "Spirit of God, Descend Upon My Heart",
     "tune": "MORECAMBE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Spirit of God Descend Upon My Heart"
   },
   {
     "number": "487",
     "title": "Let Us Ever Walk with Jesus",
     "tune": "LASSET UNS MIT JESU ZIEHEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Let Us Ever Walk with Jesus"
   },
   {
     "number": "488",
-    "title": "Breathe on Me Breath of God",
+    "title": "Breathe on Me, Breath of God",
     "tune": "DURHAM",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Breathe on Me Breath of God"
   },
   {
     "number": "489",
     "title": "Wide Open Are Your Hands",
     "tune": "LEOMINSTER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Wide Open Are Your Hands"
   },
   {
     "number": "490",
     "title": "Let Me Be Yours Forever",
     "tune": "LOB GOTT GETROST MIT SINGEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Let Me Be Yours Forever"
   },
   {
     "number": "491",
-    "title": "O God, I Love Thee, Not That My Poor Love",
+    "title": "O God, I Love Thee",
     "tune": "IN MANUS TUAS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O God, I Love Thee, Not That My Poor Love"
   },
   {
     "number": "492",
     "title": "O Master, Let Me Walk with You",
     "tune": "MARYTON",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Master, Let Me Walk with You"
   },
   {
     "number": "493",
-    "title": "Hope of the World, Thou Christ of Great Compassion",
+    "title": "Hope of the World",
     "tune": "DONNE SECOURS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Hope of the World, Thou Christ of Great Compassion"
   },
   {
     "number": "494",
     "title": "Jesus Calls Us; O'er the Tumult",
     "tune": "GALILEE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Jesus Calls Us; O'er the Tumult"
   },
   {
     "number": "495",
     "title": "Lead on, O King Eternal",
     "tune": "LANCASHIRE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lead on, O King Eternal"
   },
   {
     "number": "496",
     "title": "Around You, O Lord Jesus",
     "tune": "O JESU, ÄN DE DINA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Around You, O Lord Jesus"
   },
   {
     "number": "497",
     "title": "I Heard the Voice of Jesus Say",
     "tune": "THIRD MODE MELODY",
-    "book": "green"
+    "book": "green",
+    "firstLine": "I Heard the Voice of Jesus Say"
   },
   {
     "number": "498",
     "title": "All Who Would Valiant Be",
     "tune": "ST. DUNSTAN'S",
-    "book": "green"
+    "book": "green",
+    "firstLine": "All Who Would Valiant Be"
   },
   {
     "number": "499",
-    "title": "Come Thou Fount of Ev'ry Blessing",
+    "title": "Come, Thou Fount of Every Blessing",
     "tune": "NETTLETON",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Come Thou Fount of Ev'ry Blessing"
   },
   {
     "number": "500",
-    "title": "Faith of Our Fathers, Living Still",
+    "title": "Faith of Our Fathers",
     "tune": "ST. CATHERINE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Faith of Our Fathers, Living Still"
   },
   {
     "number": "501",
     "title": "He Leadeth Me: Oh, Blessed Thought!",
     "tune": "HE LEADETH ME",
-    "book": "green"
+    "book": "green",
+    "firstLine": "He Leadeth Me: Oh, Blessed Thought!"
   },
   {
     "number": "502",
-    "title": "Thee Will I Love, My Strength, My Tow'r",
+    "title": "Thee Will I Love, My Strength",
     "tune": "ICH WILL DICH LIEBEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Thee Will I Love, My Strength, My Tow'r"
   },
   {
     "number": "503",
     "title": "O Jesus, I Have Promised",
     "tune": "MUNICH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Jesus, I Have Promised"
   },
   {
     "number": "504",
     "title": "O God, My Faithful God",
     "tune": "WAS FRAG ICH NACH DER WELT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O God, My Faithful God"
   },
   {
     "number": "505",
     "title": "Forth in Thy Name, O Lord, I Go",
     "tune": "SONG 34",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Forth in Thy Name, O Lord, I Go"
   },
   {
     "number": "506",
     "title": "Dear Lord and Father of Mankind",
     "tune": "REST",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Dear Lord and Father of Mankind"
   },
   {
     "number": "507",
-    "title": "How Firm a Foundation, O Saints of the Lord",
+    "title": "How Firm a Foundaion",
     "tune": "FOUNDATION",
-    "book": "green"
+    "book": "green",
+    "firstLine": "How Firm a Foundation, O Saints of the Lord"
   },
   {
     "number": "508",
     "title": "Come Down, O Love Divine",
     "tune": "DOWN AMPNEY",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Come Down, O Love Divine"
   },
   {
     "number": "509",
     "title": "Onward, Christian Soldiers",
     "tune": "ST. GERTRUDE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Onward, Christian Soldiers"
   },
   {
     "number": "510",
-    "title": "O God of Youth, Whose Spirit in Our Hearts Is Stirring",
+    "title": "O God of Youth",
     "tune": "LYNNE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O God of Youth, Whose Spirit in Our Hearts Is Stirring"
   },
   {
     "number": "511",
     "title": "Renew Me, O Eternal Light",
     "tune": "HERR JESU CHRIST, MEINS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Renew Me, O Eternal Light"
   },
   {
     "number": "512",
-    "title": "Oh, Blest the House Whate'er Befall",
+    "title": "Oh, Blest the House",
     "tune": "WO GOTT ZUM HAUS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Oh, Blest the House Whate'er Befall"
   },
   {
     "number": "513",
     "title": "Come, My Way, My Truth, My Life",
     "tune": "THE CALL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Come, My Way, My Truth, My Life"
   },
   {
     "number": "514",
     "title": "O Savior, Precious Savior",
     "tune": "ANGEL'S STORY",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Savior, Precious Savior"
   },
   {
     "number": "515",
     "title": "How Marvelous God's Greatness",
     "tune": "DER BLOMSTERTID NU KOMMER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "How Marvelous God's Greatness"
   },
   {
     "number": "516",
     "title": "Arise, My Soul, Arise!",
     "tune": "NYT YLÖS, SIELUNI",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Arise, My Soul, Arise!"
   },
   {
     "number": "517",
-    "title": "Praise to the Father for His Loving Kindness",
+    "title": "Praise to the Father",
     "tune": "FLEMMING",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Praise to the Father for His Loving Kindness"
   },
   {
     "number": "518",
     "title": "Beautiful Savior",
     "tune": "SCHÖNSTER HERR JESU",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Beautiful Savior"
   },
   {
     "number": "519",
-    "title": "My Soul, Now Praise Your Maker!",
+    "title": "My Soul, Now Praise Your Maker",
     "tune": "NUN LOB MEIN SEEL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "My Soul, Now Praise Your Maker!"
   },
   {
     "number": "520",
     "title": "Give to Our God Immortal Praise",
     "tune": "DUKE STREET",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Give to Our God Immortal Praise"
   },
   {
     "number": "521",
     "title": "Let Us with a Gladsome Mind",
     "tune": "WILLIAMS BAY",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Let Us with a Gladsome Mind"
   },
   {
     "number": "522",
     "title": "Come, Thou Almighty King",
     "tune": "ITALIAN HYMN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Come, Thou Almighty King"
   },
   {
     "number": "523",
-    "title": "Holy Spirit Ever Dwelling",
+    "title": "Holy Spirit, Ever Dwelling",
     "tune": "IN BABILONE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Holy Spirit Ever Dwelling"
   },
   {
     "number": "524",
     "title": "My God, How Wonderful Thou Art",
     "tune": "DUNDEE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "My God, How Wonderful Thou Art"
   },
   {
     "number": "525",
-    "title": "Blessing and Honor and Glory and Pow'r",
+    "title": "Blessing and Honor",
     "tune": "AMERICAN HYMN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Blessing and Honor and Glory and Pow'r"
   },
   {
     "number": "526",
     "title": "Immortal, Invisible, God Only Wise",
     "tune": "ST. DENIO",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Immortal, Invisible, God Only Wise"
   },
   {
     "number": "527",
     "title": "All Creatures of Our God and King",
     "tune": "LASST UNS ERFREUEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "All Creatures of Our God and King"
   },
   {
     "number": "528",
     "title": "Isaiah in a Vision Did of Old",
     "tune": "JESAIA, DEM PROPHETEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Isaiah in a Vision Did of Old"
   },
   {
     "number": "529",
-    "title": "Praise God from Whom All Blessings Flow. Praise Him",
+    "title": "Praise God. Praise Him",
     "tune": "TANDANEI",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Praise God from Whom All Blessings Flow. Praise Him"
   },
   {
     "number": "530",
-    "title": "Jesus Shall Reign Where'er the Sun",
+    "title": "Jesus Shall Reign",
     "tune": "DUKE STREET",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Jesus Shall Reign Where'er the Sun"
   },
   {
     "number": "531",
     "title": "Before Jehovah's Awesome Throne",
     "tune": "OLD HUNDREDTH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Before Jehovah's Awesome Throne"
   },
   {
     "number": "532",
-    "title": "O Lord My God, When I in Awesome Wonder",
+    "title": "How Great Thou Art",
     "tune": "O STORE GUD",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Lord My God, When I in Awesome Wonder"
   },
   {
     "number": "533",
     "title": "Now Thank We All Our God",
     "tune": "NUN DANKET ALLE GOTT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Now Thank We All Our God"
   },
   {
     "number": "534",
     "title": "Now Thank We All Our God",
     "tune": "NUN DANKET ALLE GOTT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Now Thank We All Our God"
   },
   {
     "number": "535",
     "title": "Holy God, We Praise Your Name",
     "tune": "GROSSER GOTT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Holy God, We Praise Your Name"
   },
   {
     "number": "536",
     "title": "O God of God, O Light of Light",
     "tune": "O GROSSER GOTT",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O God of God, O Light of Light"
   },
   {
     "number": "537",
-    "title": "O Jesus, King Most Wonderful",
+    "title": "O Jesus, King Most Wonderful!",
     "tune": "HIDING PLACE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "O Jesus, King Most Wonderful"
   },
   {
     "number": "538",
-    "title": "Oh, Praise the Lord, My Soul!",
+    "title": "Oh, Praise the Lord, My Soul",
     "tune": "MICHAEL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Oh, Praise the Lord, My Soul!"
   },
   {
     "number": "539",
-    "title": "Praise the Almighty, My Soul, Adore Him",
+    "title": "Praise the Almighty",
     "tune": "LOBE DEN HERREN, O MEINE SEELE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Praise the Almighty, My Soul, Adore Him"
   },
   {
     "number": "540",
-    "title": "Praise the Lord, O Heav'ns, Adore Him",
+    "title": "Praise the Lord! O Heavens",
     "tune": "AUSTRIA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Praise the Lord, O Heav'ns, Adore Him"
   },
   {
     "number": "541",
     "title": "Praise the Lord of Heaven!",
     "tune": "NOUS ALLONS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Praise the Lord of Heaven!"
   },
   {
     "number": "542",
     "title": "Sing Praise to God, the Highest Good",
     "tune": "LOBT GOTT DEN HERREN, IHR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Sing Praise to God, the Highest Good"
   },
   {
     "number": "543",
-    "title": "Praise to the Lord, the Almighty, the King of Creation!",
+    "title": "Praise to the Lord, the Almighty",
     "tune": "LOBE DEN HERREN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Praise to the Lord, the Almighty, the King of Creation!"
   },
   {
     "number": "544",
     "title": "The God of Abraham Praise",
     "tune": "YIGDAL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "The God of Abraham Praise"
   },
   {
     "number": "545",
     "title": "When Morning Gilds the Skies",
     "tune": "O SEIGNEUR",
-    "book": "green"
+    "book": "green",
+    "firstLine": "When Morning Gilds the Skies"
   },
   {
     "number": "546",
     "title": "When Morning Gilds the Skies",
     "tune": "LAUDES DOMINI",
-    "book": "green"
+    "book": "green",
+    "firstLine": "When Morning Gilds the Skies"
   },
   {
     "number": "547",
-    "title": "Thee, We Adore, Eternal Lord!",
+    "title": "Thee We Adore, Eternal Lord!",
     "tune": "MENDON",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Thee, We Adore, Eternal Lord!"
   },
   {
     "number": "548",
-    "title": "Oh, Worship the King, All-Glorious Above",
+    "title": "Oh, Worship the King",
     "tune": "HANOVER",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Oh, Worship the King, All-Glorious Above"
   },
   {
     "number": "549",
     "title": "Praise, My Soul, the King of Heaven",
     "tune": "PRAISE, MY SOUL",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Praise, My Soul, the King of Heaven"
   },
   {
     "number": "550",
     "title": "From All That Dwell Below the Skies",
     "tune": "OLD HUNDREDTH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "From All That Dwell Below the Skies"
   },
   {
     "number": "551",
-    "title": "Joyful, Joyful, We Adore Thee",
+    "title": "Joyful, Joyful We Adore Thee",
     "tune": "HYMN TO JOY",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Joyful, Joyful, We Adore Thee"
   },
   {
     "number": "552",
     "title": "In Thee Is Gladness",
     "tune": "IN DIR IST FREUDE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "In Thee Is Gladness"
   },
   {
     "number": "553",
-    "title": "Rejoice, O Pilgrim Throng",
+    "title": "Rejoice, O Pilgrim Throng!",
     "tune": "MARION",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Rejoice, O Pilgrim Throng"
   },
   {
     "number": "554",
     "title": "This Is My Father's World",
     "tune": "TERRA PATRIS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "This Is My Father's World"
   },
   {
     "number": "555",
     "title": "When in Our Music God Is Glorified",
     "tune": "FREDERICKTOWN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "When in Our Music God Is Glorified"
   },
   {
     "number": "556",
     "title": "Herald, Sound the Note of Judgment",
     "tune": "NEW MALDEN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Herald, Sound the Note of Judgment"
   },
   {
     "number": "557",
     "title": "Let All Things Now Living",
     "tune": "THE ASH GROVE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Let All Things Now Living"
   },
   {
     "number": "558",
     "title": "Earth and All Stars!",
     "tune": "EARTH AND ALL STARS",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Earth and All Stars!"
   },
   {
     "number": "559",
     "title": "Oh, for a Thousand Tongues to Sing",
     "tune": "AZMON",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Oh, for a Thousand Tongues to Sing"
   },
   {
     "number": "560",
     "title": "Oh, That I Had a Thousand Voices",
     "tune": "O DASS ICH TAUSEND ZUNGEN HÄTTE",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Oh, That I Had a Thousand Voices"
   },
   {
     "number": "561",
     "title": "For the Beauty of the Earth",
     "tune": "DIX",
-    "book": "green"
+    "book": "green",
+    "firstLine": "For the Beauty of the Earth"
   },
   {
     "number": "562",
     "title": "Lift Every Voice and Sing",
     "tune": "LIFT EVERY VOICE AND SING",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Lift Every Voice and Sing"
   },
   {
     "number": "563",
     "title": "For the Fruit of All Creation",
     "tune": "SANTA BARBARA",
-    "book": "green"
+    "book": "green",
+    "firstLine": "For the Fruit of All Creation"
   },
   {
     "number": "564",
     "title": "Praise God, from Whom All Blessings Flow",
     "tune": "OLD HUNDREDTH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Praise God, from Whom All Blessings Flow"
   },
   {
     "number": "565",
     "title": "Praise God, from Whom All Blessings Flow",
     "tune": "OLD HUNDREDTH",
-    "book": "green"
+    "book": "green",
+    "firstLine": "Praise God, from Whom All Blessings Flow"
   },
   {
     "number": "566",
     "title": "My Country, 'Tis of Thee",
     "tune": "NATIONAL ANTHEM",
-    "book": "green"
+    "book": "green",
+    "firstLine": "My Country, 'Tis of Thee"
   },
   {
     "number": "567",
-    "title": "God of Our Fathers, Whose Almighty Hand",
+    "title": "God of Our Fathers",
     "tune": "NATIONAL HYMN",
-    "book": "green"
+    "book": "green",
+    "firstLine": "God of Our Fathers, Whose Almighty Hand"
   },
   {
     "number": "568",
     "title": "God Save Our Gracious Queen!",
     "tune": "NATIONAL ANTHEM",
-    "book": "green"
+    "book": "green",
+    "firstLine": "God Save Our Gracious Queen!"
   },
   {
     "number": "569",
     "title": "God Bless Our Native Land",
     "tune": "NATIONAL ANTHEM",
-    "book": "green"
+    "book": "green",
+    "firstLine": "God Bless Our Native Land"
   }
 ]
