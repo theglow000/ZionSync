@@ -362,7 +362,7 @@ async function stepHymnals(ctx) {
         kind: "hymn-number-title",
         summary: `"${s.title}" ${hymnalLabel(s.hymnal)} #${s.number}: the hymnal's #${s.number} is "${m.conflict.title}"`,
         proposal: { hymnalTitle: m.conflict.title, ...songFacts(ctx, s) },
-        options: ["rename", "keep", "number"],
+        options: ["rename", "keep", "number", "contemporary"],
         fields: { number: ["number"] },
       });
     } else if (m.none) {
@@ -378,9 +378,22 @@ async function stepHymnals(ctx) {
             title: r.title,
           })),
         },
-        options: s.hymnal ? ["keep", "hymnal"] : ["hymnal"],
+        options: s.hymnal
+          ? ["keep", "hymnal", "contemporary"]
+          : ["hymnal", "contemporary"],
         fields: { hymnal: ["hymnal"] },
       });
+    }
+    // Not a hymn at all: hymnal fields are cleared in the rebuild step.
+    if (d?.choice === "contemporary") {
+      s.type = "contemporary";
+      ops.push({
+        updateOne: {
+          filter: { _id: s._id },
+          update: { $set: { type: "contemporary", lastUpdated: new Date() } },
+        },
+      });
+      continue;
     }
     if (d?.choice === "number" || d?.choice === "hymnal") {
       if (d.choice === "hymnal") s.hymnal = normalizeHymnal(d.hymnal);
@@ -756,9 +769,16 @@ async function settle(ctx, id, kind, label, rec) {
     fields: { song: ["songRef"] },
   });
   if (!d) return null;
+  // A created song may be filed differently from the record (e.g. under
+  // "Other hymnal", or as contemporary) when the keeper says so.
+  const filed = Object.fromEntries(
+    ["type", "hymnal", "number"]
+      .filter((k) => str(d[k]))
+      .map((k) => [k, str(d[k])]),
+  );
   const song =
     d.choice === "create"
-      ? await createFromRecord(ctx, rec)
+      ? await createFromRecord(ctx, { ...rec, ...filed })
       : resolveSongRef(ctx, d, rec.type);
   if (!song) ctx.failures.push(`${id}: the decision names no song`);
   return song;

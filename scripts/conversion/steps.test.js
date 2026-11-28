@@ -655,6 +655,75 @@ describe("keeper decisions", () => {
     ).toBe("https://songselect.example/shine");
   });
 
+  it("contemporary: a hymn filed under a wrong number becomes contemporary", async () => {
+    const _id = new ObjectId();
+    await db.collection("songs").insertOne(
+      song(_id, {
+        title: "Wonderful Merciful Savior",
+        type: "hymn",
+        hymnal: "cranberry",
+        number: "556",
+      }),
+    );
+    const rows = [
+      ...HYMNALS,
+      { number: "556", title: "Morning Has Broken", book: "cranberry" },
+    ];
+    const result = await runConversion(db, {
+      client: mongo.client,
+      hymnals: rows,
+      decisions: { ...DECIDED, [`hymn|${_id}`]: { choice: "contemporary" } },
+    });
+    expect(result.failures).toEqual([]);
+    const s = await db.collection("songs").findOne({ _id });
+    expect(s.type).toBe("contemporary");
+    expect(s.title).toBe("Wonderful Merciful Savior");
+    expect(s.hymnal).toBeUndefined();
+    expect(s.number).toBeUndefined();
+    expect(s.identity).toEqual(["c|t|wonderfulmercifulsavior"]);
+    // the hymnal's own #556 is still loaded
+    const row = await db
+      .collection("songs")
+      .findOne({ hymnal: "cranberry", number: "556" });
+    expect(row.title).toBe("Morning Has Broken");
+  });
+
+  it("create: the keeper can file a new song under Other hymnal", async () => {
+    await addService("3/1/26", [
+      { ...hymn("Test Gospel Hymn", "", ""), number: "" },
+    ]);
+    const id = "pick|3/1/26|song_0";
+    const result = await run({
+      ...DECIDED,
+      [id]: { choice: "create", hymnal: "other" },
+    });
+    expect(result.failures).toEqual([]);
+    const created = await db
+      .collection("songs")
+      .findOne({ title: "Test Gospel Hymn" });
+    expect(created.type).toBe("hymn");
+    expect(created.hymnal).toBe("Other");
+    const ss = await db.collection("service_songs").findOne({ date: "3/1/26" });
+    expect(Object.values(ss.picks)[0].songId).toBe(String(created._id));
+  });
+
+  it("create: the keeper can make a new song contemporary", async () => {
+    await addService("3/1/26", [
+      hymn("Test Misfiled Song", "cranberry", "634"),
+    ]);
+    const id = "pick|3/1/26|song_0";
+    const result = await run({
+      ...DECIDED,
+      [id]: { choice: "create", type: "contemporary" },
+    });
+    expect(result.failures).toEqual([]);
+    const created = await db
+      .collection("songs")
+      .findOne({ title: "Test Misfiled Song" });
+    expect(created.type).toBe("contemporary");
+    expect(created.number).toBeUndefined();
+  });
+
   it("hymn-not-in-books: the keeper's hymnal is recorded", async () => {
     const _id = new ObjectId();
     await db
