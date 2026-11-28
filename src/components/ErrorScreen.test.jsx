@@ -46,6 +46,27 @@ describe("a crash inside a tab", () => {
     expect(screen.getByText("tab content")).toBeInTheDocument();
   });
 
+  test("no unsaved warning for picks that were on the crashed card itself", () => {
+    function CardThatCrashes() {
+      React.useEffect(() => {
+        setUnsavedWork("crashed-card", true);
+        return () => setUnsavedWork("crashed-card", false);
+      }, []);
+      const [boom, setBoom] = React.useState(false);
+      if (boom) throw new Error("boom");
+      return <button onClick={() => setBoom(true)}>crash</button>;
+    }
+    shouldThrow = false;
+    render(
+      <ErrorBoundary>
+        <CardThatCrashes />
+      </ErrorBoundary>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "crash" }));
+    expect(screen.getByText(/something went wrong/i)).toBeInTheDocument();
+    expect(screen.queryByText(/unsaved song picks/i)).not.toBeInTheDocument();
+  });
+
   test("warns before Reload when another card has unsaved song picks", () => {
     setUnsavedWork("card-1", true);
     render(

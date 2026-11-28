@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { AlertTriangle, RefreshCw } from "lucide-react";
 import { hasUnsavedWork } from "../lib/updateCheck";
 
@@ -10,7 +10,13 @@ import { hasUnsavedWork } from "../lib/updateCheck";
  * Used by the per-tab ErrorBoundary and the app-level error screens.
  */
 export default function ErrorScreen({ onTryAgain, error }) {
-  const unsaved = hasUnsavedWork();
+  // Read after the crashed part has unmounted: its own cards clear their
+  // unsaved flag then (their picks are already gone), so only cards still
+  // on screen elsewhere count.
+  const [unsaved, setUnsaved] = useState(false);
+  useEffect(() => {
+    setUnsaved(hasUnsavedWork());
+  }, []);
   return (
     <div className="min-h-[50vh] flex items-center justify-center p-4">
       <div className="max-w-md w-full bg-white rounded-lg shadow-lg p-8 text-center">
