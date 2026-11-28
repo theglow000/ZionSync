@@ -25,6 +25,7 @@ import {
 import { useSongCatalog } from "../../hooks/useSongCatalog";
 import { setUnsavedWork } from "../../lib/updateCheck";
 import { formatServiceDate, parseServiceDate } from "@/lib/serviceDate";
+import { readingSections } from "@/lib/readings";
 
 // Songs on this card already sung in the 4 weeks before the service.
 const checkForDuplicateSongs = async (songs, currentDate) => {
@@ -290,49 +291,6 @@ const ServiceSongSelector = ({
     [replaceSong],
   );
 
-  // Add this helper function near your other helper functions
-  const getReadingSections = (serviceDetails) => {
-    if (!serviceDetails?.elements) return [];
-
-    return serviceDetails.elements
-      .filter(
-        (element) =>
-          element.type === "reading" ||
-          element.type === "message" ||
-          (element.type === "liturgy" &&
-            (element.content.toLowerCase().includes("reading:") ||
-              element.content.toLowerCase().includes("sermon:") ||
-              element.content.toLowerCase().includes("gospel:"))),
-      )
-      .map((element) => {
-        const isSermon =
-          element.type === "message" ||
-          element.content.toLowerCase().includes("sermon:");
-
-        let label = "";
-        let content = element.content;
-
-        // Split only on first colon
-        const colonIndex = element.content.indexOf(":");
-        if (colonIndex !== -1) {
-          label = element.content.substring(0, colonIndex).trim();
-          content = element.content.substring(colonIndex + 1).trim();
-        } else {
-          label = element.label || "";
-        }
-
-        return {
-          id:
-            element.id || `reading_${Math.random().toString(36).substr(2, 9)}`,
-          label: label,
-          content: content,
-          reference: element.reference || "",
-          type: element.type,
-          isSermon,
-        };
-      });
-  };
-
   // The song lines of this service, by permanent line id.
   const songLines = (serviceDetails?.elements || [])
     .filter((el) => el?.type === SELECTABLE_SONG_TYPE && el.id)
@@ -451,8 +409,7 @@ const ServiceSongSelector = ({
     }
   };
 
-  // Add this before the return statement - define readings variable
-  const readings = getReadingSections(serviceDetails);
+  const readings = readingSections(serviceDetails?.elements);
 
   // Add this helper function to the component (before the return statement)
   const getSeasonInfo = (dateString) => {
@@ -673,7 +630,7 @@ const ServiceSongSelector = ({
                   </div>
                   <div className="space-y-1">
                     {serviceDetails ? (
-                      getReadingSections(serviceDetails).map((section) => (
+                      readings.map((section) => (
                         <p
                           key={section.id}
                           className={`text-black ${section.isSermon ? "mt-2 pt-1 border-t text-purple-700" : ""}`}
