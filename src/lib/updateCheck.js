@@ -19,6 +19,11 @@ export function setUnsavedWork(key, isUnsaved) {
   else unsaved.delete(key);
 }
 
+/** True while a song card has picks that are not saved yet. */
+export function hasUnsavedWork() {
+  return unsaved.size > 0;
+}
+
 /** True while reloading would interrupt or lose someone's work. */
 export function pageIsBusy() {
   if (unsaved.size) return true;

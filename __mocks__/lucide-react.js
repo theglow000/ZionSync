@@ -31,3 +31,4 @@ export const Tag = mockIcon;
 
 // Default export for any other icons
 export default mockIcon;
+export const AlertTriangle = mockIcon;
