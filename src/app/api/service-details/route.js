@@ -39,7 +39,11 @@ export async function GET(request) {
     return NextResponse.json(details);
   } catch (e) {
     console.error("GET Error:", e);
-    return NextResponse.json([]);
+    // An error, not an empty list: a refreshing screen keeps what it shows
+    return NextResponse.json(
+      { error: "Could not load services" },
+      { status: 500 },
+    );
   }
 }
 

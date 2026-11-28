@@ -1,4 +1,8 @@
-import { pollWhileVisible, serviceDetailsUrl } from "./servicePolling";
+import {
+  pollWhileVisible,
+  serviceDetailsUrl,
+  serviceDetailsByDate,
+} from "./servicePolling";
 
 describe("pollWhileVisible", () => {
   beforeEach(() => jest.useFakeTimers());
@@ -40,5 +44,24 @@ describe("serviceDetailsUrl", () => {
       "/api/service-details?years=2026,2027",
     );
     expect(serviceDetailsUrl(null)).toBe("/api/service-details");
+  });
+});
+
+describe("serviceDetailsByDate", () => {
+  const prev = {
+    "1/4/26": { date: "1/4/26", type: "old" },
+    "1/11/26": { date: "1/11/26" },
+  };
+
+  test("the server's list replaces what is on screen, keyed by date", () => {
+    const next = serviceDetailsByDate(
+      [{ date: "1/4/26", type: "new" }, { _id: "modification-tracker" }],
+      prev,
+    );
+    expect(next).toEqual({ "1/4/26": { date: "1/4/26", type: "new" } });
+  });
+
+  test("an error answer (not a list) keeps what is on screen", () => {
+    expect(serviceDetailsByDate({ error: "x" }, prev)).toBe(prev);
   });
 });

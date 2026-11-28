@@ -41,7 +41,6 @@ import {
   createSuccessHandler,
 } from "../../utils/errorHandler";
 import { API_ENDPOINTS } from "../../lib/constants";
-import { serviceDetailsUrl, pollWhileVisible } from "../../lib/servicePolling";
 import { fetchWithTimeout, apiPost, apiDelete } from "../../lib/api-utils";
 import { postOrderOfWorship } from "@/lib/orderSave";
 import "./table.css";
@@ -292,78 +291,7 @@ const SignupSheet = ({
     return () => controller.abort();
   }, [isFutureDate]); // Include isFutureDate in dependencies since it's used
 
-  // Service details polling - critical for syncing Worship Team song selections
-  // Runs on mount and every 30 seconds to keep data fresh
-  useEffect(() => {
-    let isSubscribed = true;
-
-    const fetchServiceDetails = async () => {
-      try {
-        const response = await fetchWithTimeout(
-          serviceDetailsUrl(selectedYear),
-        );
-        if (!response.ok) throw new Error("Failed to fetch service details");
-        const data = await response.json();
-
-        if (isSubscribed) {
-          setServiceDetails((prev) => {
-            const merged = { ...prev };
-
-            // Convert array to object if needed
-            let dataObj = data;
-            if (Array.isArray(data)) {
-              dataObj = {};
-              data.forEach((detail) => {
-                if (detail.date) {
-                  dataObj[detail.date] = detail;
-                }
-              });
-            }
-
-            // Defensive check: ensure dataObj is an object
-            if (dataObj && typeof dataObj === "object") {
-              Object.keys(dataObj).forEach((date) => {
-                const existingElements = prev[date]?.elements || [];
-                const newElements = dataObj[date]?.elements || [];
-
-                // Lines match by their permanent id. The server's line wins:
-                // song lines' selection and content are written there from
-                // the worship team's picks.
-                const existingById = new Map(
-                  existingElements
-                    .filter((element) => element?.id)
-                    .map((element) => [element.id, element]),
-                );
-                const mergedElements = newElements.map((newElement) => {
-                  const existing =
-                    newElement?.id && existingById.get(newElement.id);
-                  return existing ? { ...existing, ...newElement } : newElement;
-                });
-
-                merged[date] = {
-                  ...prev[date],
-                  ...dataObj[date],
-                  elements: mergedElements,
-                };
-              });
-            }
-            return merged;
-          });
-        }
-      } catch (error) {
-        console.error("Error fetching service details:", error);
-        // Don't show alert for polling errors to avoid annoying users
-      }
-    };
-
-    if (!selectedYear) return;
-    const stopPolling = pollWhileVisible(fetchServiceDetails);
-
-    return () => {
-      isSubscribed = false;
-      stopPolling();
-    };
-  }, [selectedYear]);
+  // Service details are refreshed once, by MainLayout, for every tab.
 
   // Sprint 4.2: Fetch dates dynamically based on selected year
   useEffect(() => {
@@ -1029,14 +957,15 @@ const SignupSheet = ({
                         }}
                         onDeleteService={async (date) => {
                           try {
-                            await fetchWithTimeout(
-                              API_ENDPOINTS.SERVICE_DETAILS,
-                              {
-                                method: "DELETE",
-                                headers: { "Content-Type": "application/json" },
-                                body: JSON.stringify({ date }),
-                              },
+                            // The server reads the date from the address
+                            const response = await fetchWithTimeout(
+                              `${API_ENDPOINTS.SERVICE_DETAILS}?date=${encodeURIComponent(date)}`,
+                              { method: "DELETE" },
                             );
+                            if (!response.ok)
+                              throw new Error(
+                                "Failed to delete service details",
+                              );
 
                             // Update local state
                             setServiceDetails((prev) => {

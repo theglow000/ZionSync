@@ -75,3 +75,15 @@ export function pollWhileVisible(
     }
   };
 }
+
+/**
+ * The refreshed list as date-keyed state. The server's copy wins outright
+ * (a service deleted or a line removed elsewhere disappears here too); a
+ * response that is not a list keeps what is on screen.
+ */
+export function serviceDetailsByDate(data, previous) {
+  if (!Array.isArray(data)) return previous;
+  const byDate = {};
+  for (const detail of data) if (detail?.date) byDate[detail.date] = detail;
+  return byDate;
+}

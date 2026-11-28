@@ -133,6 +133,14 @@ describe("GET /api/service-details never writes", () => {
   });
 });
 
+test("a database error answers 500, not an empty list", async () => {
+  mockFind.mockRejectedValue(new Error("Atlas timeout"));
+  jest.spyOn(console, "error").mockImplementation(() => {});
+  const res = await GET(new Request("http://localhost/api/service-details"));
+  expect(res.status).toBe(500);
+  console.error.mockRestore();
+});
+
 describe("POST /api/service-details dates", () => {
   test("an unreadable date answers 400 without saving", async () => {
     mockSaveOrder.mockReset();

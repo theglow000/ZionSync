@@ -32,7 +32,6 @@ import {
   createSuccessHandler,
 } from "../../utils/errorHandler";
 import { API_ENDPOINTS } from "../../lib/constants";
-import { serviceDetailsUrl, pollWhileVisible } from "../../lib/servicePolling";
 import { fetchWithTimeout, apiPost, apiDelete } from "../../lib/api-utils";
 import Link from "next/link";
 import "../../styles/liturgical-themes.css";
@@ -43,7 +42,6 @@ import {
   formatServiceTitle,
 } from "../liturgical/LiturgicalStyling";
 import { YearSelector } from "../shared";
-import { mergeServiceDetails } from "@/lib/serviceDetailsMerge";
 import { isOnOrAfter, todayServiceDate } from "@/lib/serviceDate";
 
 const WorshipTeam = ({
@@ -255,33 +253,7 @@ const WorshipTeam = ({
     return () => controller.abort();
   }, []); // Empty dependency array
 
-  useEffect(() => {
-    let isSubscribed = true;
-
-    const fetchServiceDetails = async () => {
-      try {
-        const response = await fetchWithTimeout(
-          serviceDetailsUrl(selectedYear),
-        );
-        if (!response.ok) throw new Error("Failed to fetch service details");
-        const data = await response.json();
-
-        if (isSubscribed) {
-          setServiceDetails((prev) => mergeServiceDetails(prev, data));
-        }
-      } catch (error) {
-        console.error("Error fetching service details:", error);
-      }
-    };
-
-    if (!selectedYear) return;
-    const stopPolling = pollWhileVisible(fetchServiceDetails);
-
-    return () => {
-      isSubscribed = false;
-      stopPolling();
-    };
-  }, [selectedYear]);
+  // Service details are refreshed once, by MainLayout, for every tab.
 
   // Add this effect to initialize assignments
   useEffect(() => {

@@ -12,7 +12,11 @@ import { IoSettingsOutline } from "react-icons/io5";
 import useResponsive from "../hooks/useResponsive";
 import { useSearchParams } from "next/navigation";
 import { fetchWithTimeout } from "../lib/api-utils";
-import { serviceDetailsUrl, pollWhileVisible } from "../lib/servicePolling";
+import {
+  serviceDetailsUrl,
+  pollWhileVisible,
+  serviceDetailsByDate,
+} from "../lib/servicePolling";
 
 // Desktop tab button component
 const TabButton = ({ active, label, onClick, colors, isHome, isSettings }) => (
@@ -219,18 +223,7 @@ const MainLayout = () => {
         // Only proceed if component is still mounted
         if (!isMounted) return;
 
-        // Convert array to object with date keys
-        const detailsObj = {};
-        // Defensive check: ensure data is an array
-        if (Array.isArray(data)) {
-          data.forEach((detail) => {
-            if (detail.date) {
-              detailsObj[detail.date] = detail;
-            }
-          });
-        }
-
-        setServiceDetails(detailsObj);
+        setServiceDetails((prev) => serviceDetailsByDate(data, prev));
         setIsLoading(false);
       } catch (error) {
         // Only handle errors if component is still mounted
