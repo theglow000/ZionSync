@@ -13,7 +13,6 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   UserCircle,
-  Calendar,
   Check,
   ChevronDown,
   ChevronUp,
@@ -44,11 +43,7 @@ import { API_ENDPOINTS } from "../../lib/constants";
 import { fetchWithTimeout, apiPost, apiDelete } from "../../lib/api-utils";
 import { postOrderOfWorship } from "@/lib/orderSave";
 import "./table.css";
-import {
-  isOnOrAfter,
-  parseServiceDate,
-  todayServiceDate,
-} from "@/lib/serviceDate";
+import { isOnOrAfter, todayServiceDate } from "@/lib/serviceDate";
 import PastorServiceInput from "./PastorServiceInput"; // Add this import
 import {
   getSpecialServiceType,
@@ -82,7 +77,6 @@ const SignupSheet = ({
   const [expanded, setExpanded] = useState({});
   const [signups, setSignups] = useState({});
   const [completed, setCompleted] = useState({});
-  const [selectedDates, setSelectedDates] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [signupDetails, setSignupDetails] = useState({}); // Add this near other state declarations
   const [availableUsers, setAvailableUsers] = useState([]);
@@ -131,10 +125,6 @@ const SignupSheet = ({
     },
     [serviceDetails],
   );
-
-  const isFutureDate = useCallback((dateStr) => {
-    return isOnOrAfter(dateStr, todayServiceDate());
-  }, []);
 
   // Handler functions wrapped in useCallback for performance
   const handleAddUser = useCallback(() => {
@@ -254,19 +244,14 @@ const SignupSheet = ({
         // Process signups
         const signupsObj = {};
         const detailsObj = {};
-        const userFutureDates = [];
 
         signupsData.forEach((signup) => {
           signupsObj[signup.date] = signup.name;
           detailsObj[signup.date] = { name: signup.name };
-          if (isFutureDate(signup.date)) {
-            userFutureDates.push(signup.date);
-          }
         });
 
         setSignups(signupsObj);
         setSignupDetails(detailsObj);
-        setSelectedDates(userFutureDates);
 
         // Process completed status
         const completedObj = {};
@@ -289,7 +274,7 @@ const SignupSheet = ({
     fetchInitialData();
 
     return () => controller.abort();
-  }, [isFutureDate]); // Include isFutureDate in dependencies since it's used
+  }, []);
 
   // Service details are refreshed once, by MainLayout, for every tab.
 
@@ -398,7 +383,6 @@ const SignupSheet = ({
             return newDetails;
           });
 
-          setSelectedDates((prev) => prev.filter((d) => d !== date));
           handleSuccess("Reservation removed successfully");
         } catch (error) {
           handleError(error, "Error removing reservation");
@@ -536,68 +520,6 @@ const SignupSheet = ({
     }
   }, [usersToDelete, handleRemoveUser, confirm]);
 
-  const handleCalendarDownload = useCallback(async () => {
-    try {
-      // Use selected dates directly without filtering by currentUser
-      const eventsToDownload = dates.filter((date) =>
-        selectedDates.includes(date.date),
-      );
-
-      // Create events array for ICS
-      const events = eventsToDownload.map((event) => {
-        const when = parseServiceDate(event.date);
-        const year = when.getFullYear();
-        const month = when.getMonth() + 1;
-        const day = when.getDate();
-
-        // Get the assigned user for this date
-        const assignedUser = signups[event.date] || "Unassigned";
-
-        return {
-          uid: `proclaim-presentation-${event.date}`,
-          start: [year, month, day, 9, 0],
-          duration: { hours: 1, minutes: 0 },
-          title: `Proclaim Presentation - ${event.title}`,
-          description: `Assigned to: ${assignedUser}\n\nService: ${event.title}`,
-          url: "https://zionsync.vercel.app/",
-          alarms: [
-            {
-              trigger: { hours: 72, before: true },
-              description: "Proclaim Presentation Reminder",
-              action: "display",
-            },
-          ],
-          status: "CONFIRMED",
-          busyStatus: "BUSY",
-          sequence: 0,
-        };
-      });
-
-      // Create and download ICS file
-      const { createEvents } = await import("ics");
-
-      const { error: icsError, value: icsContent } = createEvents(events);
-      if (icsError) throw icsError;
-
-      // Create a blob and trigger download
-      const blob = new Blob([icsContent], {
-        type: "text/calendar;charset=utf-8",
-      });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.setAttribute("download", "proclaim-presentation-schedule.ics");
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      handleSuccess("Calendar file downloaded successfully");
-    } catch (error) {
-      console.error("Error creating calendar file:", error);
-      handleError(error, "Error creating calendar file");
-    }
-  }, [dates, selectedDates, signups]);
-
   const checkForSelectedSongs = useCallback(
     (date) => {
       const elements = serviceDetails[date]?.elements;
@@ -619,7 +541,6 @@ const SignupSheet = ({
       // Store previous state for rollback
       const previousSignups = signups[date];
       const previousDetails = signupDetails[date];
-      const previousSelectedDates = selectedDates;
 
       // OPTIMISTIC UPDATE: Update UI immediately
       setSignups((prev) => ({
@@ -633,11 +554,6 @@ const SignupSheet = ({
           name: userName,
         },
       }));
-
-      // Add to selected dates for future dates
-      if (isOnOrAfter(date, todayServiceDate())) {
-        setSelectedDates((prev) => [...prev, date]);
-      }
 
       try {
         const response = await fetchWithTimeout(API_ENDPOINTS.SIGNUPS, {
@@ -666,8 +582,6 @@ const SignupSheet = ({
           [date]: previousDetails,
         }));
 
-        setSelectedDates(previousSelectedDates);
-
         handleError(
           error,
           { operation: "assignUser", date, userName },
@@ -682,7 +596,7 @@ const SignupSheet = ({
         });
       }
     },
-    [signups, signupDetails, selectedDates, handleSuccess, handleError],
+    [signups, signupDetails, handleSuccess, handleError],
   ); // Add error handlers
 
   // Debounced version of handleAssignUser
@@ -817,63 +731,7 @@ const SignupSheet = ({
           {/* User Management Section */}
           <div className="p-4 border-b border-gray-200">
             <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
-              <div className="flex items-center gap-2 w-full sm:w-auto">
-                {selectedDates.length > 0 && (
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={handleCalendarDownload}
-                      className="flex items-center px-3 py-1.5 text-sm bg-[#6B8E23] text-white rounded hover:bg-[#556B2F] transition-colors"
-                    >
-                      <Calendar className="w-4 h-4 mr-1" />
-                      <span className="hidden sm:inline">
-                        Download Calendar Events
-                      </span>
-                      <span className="sm:hidden">
-                        Calendar ({selectedDates.length})
-                      </span>
-                    </button>
-                    <div className="relative group">
-                      <button className="w-6 h-6 rounded-full bg-[#6B8E23] bg-opacity-20 text-[#6B8E23] flex items-center justify-center font-bold hover:bg-opacity-30">
-                        ?
-                      </button>
-                      <div className="absolute left-0 top-full mt-2 w-72 bg-white p-3 rounded-lg shadow-lg invisible group-hover:visible z-50 text-sm border border-gray-200 text-slate-900">
-                        <p className="font-bold mb-2 text-slate-900">
-                          How to import events:
-                        </p>
-                        <p className="font-bold mt-2 text-slate-900">
-                          Google Calendar:
-                        </p>
-                        <ol className="list-decimal ml-4 mb-2">
-                          <li className="text-slate-900">
-                            Open Google Calendar
-                          </li>
-                          <li className="text-slate-900">
-                            Click + next to "Other Calendars"
-                          </li>
-                          <li className="text-slate-900">Select "Import"</li>
-                          <li className="text-slate-900">
-                            Upload the downloaded file
-                          </li>
-                        </ol>
-                        <p className="font-bold mt-2 text-slate-900">
-                          Outlook:
-                        </p>
-                        <ol className="list-decimal ml-4">
-                          <li className="text-slate-900">
-                            Double-click downloaded file
-                          </li>
-                          <li className="text-slate-900">
-                            Outlook will open automatically
-                          </li>
-                          <li className="text-slate-900">
-                            Click "Save & Close"
-                          </li>
-                        </ol>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
+              <div className="flex items-center gap-2 w-full sm:w-auto"></div>
 
               <button
                 onClick={() => setShowUserManagement(true)}
@@ -929,9 +787,7 @@ const SignupSheet = ({
                         completed={completed}
                         signups={signups}
                         availableUsers={availableUsers}
-                        selectedDates={selectedDates}
                         serviceDetails={serviceDetails}
-                        setSelectedDates={setSelectedDates}
                         showAlertWithTimeout={showAlertWithTimeout}
                         setAlertPosition={setAlertPosition}
                         customServices={customServices}
@@ -944,13 +800,6 @@ const SignupSheet = ({
                         onAssignUser={handleAssignUser}
                         onRemoveAssignment={handleRemoveReservation}
                         onComplete={handleCompleted}
-                        onSelectDate={(date) => {
-                          setSelectedDates((prev) =>
-                            prev.includes(date)
-                              ? prev.filter((d) => d !== date)
-                              : [...prev, date],
-                          );
-                        }}
                         onEditService={(date) => {
                           setEditingDate(date);
                           setShowPastorInput(true);
@@ -1000,12 +849,6 @@ const SignupSheet = ({
                         <thead className="sticky top-0 z-10">
                           <tr className="bg-[#FFF8DC]">
                             <th
-                              style={{ width: "64px" }}
-                              className="p-2 text-left font-bold text-[#6B8E23]"
-                            >
-                              Add to Calendar
-                            </th>
-                            <th
                               style={{ width: "80px" }}
                               className="p-2 text-left font-bold text-[#6B8E23]"
                             >
@@ -1051,29 +894,6 @@ const SignupSheet = ({
                                 style={{ scrollMarginTop: "60px" }}
                                 className={`${getHeaderClass(item.date)} ${index % 2 === 0 ? "bg-gray-50" : ""}`}
                               >
-                                <td
-                                  style={{ width: "64px" }}
-                                  className="p-2 border-r border-gray-300 text-center"
-                                >
-                                  {signups[item.date] && (
-                                    <input
-                                      type="checkbox"
-                                      checked={selectedDates.includes(
-                                        item.date,
-                                      )}
-                                      onChange={() => {
-                                        setSelectedDates((prev) =>
-                                          prev.includes(item.date)
-                                            ? prev.filter(
-                                                (d) => d !== item.date,
-                                              )
-                                            : [...prev, item.date],
-                                        );
-                                      }}
-                                      className="w-4 h-4 rounded border-gray-300 mx-auto"
-                                    />
-                                  )}
-                                </td>
                                 <td
                                   style={{ width: "80px" }}
                                   className="p-2 border-r border-gray-300"

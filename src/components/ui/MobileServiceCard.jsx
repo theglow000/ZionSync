@@ -27,7 +27,6 @@ const MobileServiceCard = ({
   item,
   signups,
   completed,
-  selectedDates,
   serviceDetails,
   availableUsers,
   checkForSelectedSongs,
@@ -36,7 +35,6 @@ const MobileServiceCard = ({
   onAssignUser,
   onRemoveAssignment,
   onComplete,
-  onSelectDate,
   customServices,
   onEditService,
   onDeleteService,
@@ -54,9 +52,6 @@ const MobileServiceCard = ({
 
   // Check if there's a user assigned to this date
   const assignedUser = signups[date];
-
-  // Check if this date is selected for calendar
-  const isDateSelected = selectedDates.includes(date);
 
   // Check for order of worship and songs
   const hasOrderOfWorship = checkForOrderOfWorship
@@ -91,14 +86,6 @@ const MobileServiceCard = ({
     e.stopPropagation(); // Prevent card expansion
     if (onComplete) {
       onComplete(date);
-    }
-  };
-
-  // Handle calendar selection
-  const handleCalendarSelection = (e) => {
-    e.stopPropagation(); // Prevent card expansion
-    if (onSelectDate) {
-      onSelectDate(date);
     }
   };
 
@@ -289,19 +276,6 @@ const MobileServiceCard = ({
                 </div>
               )}
             </div>
-
-            {/* Calendar Selection - Only show when assigned */}
-            {assignedUser && (
-              <div className="flex items-center mr-3 ml-2">
-                <input
-                  type="checkbox"
-                  checked={isDateSelected}
-                  onChange={handleCalendarSelection}
-                  className="w-4 h-4 rounded border-gray-300"
-                />
-                <span className="text-sm text-black ml-1">Calendar</span>
-              </div>
-            )}
 
             {/* Completed Checkbox */}
             <div className="flex items-center ml-auto">
