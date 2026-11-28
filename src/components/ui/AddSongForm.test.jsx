@@ -126,3 +126,75 @@ it("clears the exists panel when a field changes", async () => {
   });
   expect(screen.queryByText(/already in the database/)).toBeNull();
 });
+
+describe("same contemporary title, different artist", () => {
+  const wayMaker = {
+    _id: "w1",
+    title: "Way Maker",
+    type: "contemporary",
+    author: "Sinach",
+  };
+  const typeContemporary = (title, artist) => {
+    const fns = setup({ initialTitle: title });
+    fireEvent.click(screen.getByLabelText("Contemporary"));
+    if (artist)
+      fireEvent.change(screen.getByLabelText("Artist"), {
+        target: { value: artist },
+      });
+    fireEvent.click(screen.getByText("Save song"));
+    return fns;
+  };
+
+  it("shows the existing song's artist and offers a different version", async () => {
+    respond({ status: "exists", song: wayMaker });
+    typeContemporary("Way Maker", "Leeland");
+    expect(await screen.findByText("Way Maker — Sinach")).toBeInTheDocument();
+    expect(
+      screen.getByText("No, this is a different version"),
+    ).toBeInTheDocument();
+  });
+
+  it("saves the different version with the artist in its title", async () => {
+    respond({ status: "exists", song: wayMaker });
+    const { onCreated } = typeContemporary("Way Maker", "Leeland");
+    const created = {
+      _id: "w2",
+      title: "Way Maker (Leeland)",
+      type: "contemporary",
+      author: "Leeland",
+    };
+    respond({ status: "created", song: created });
+    fireEvent.click(await screen.findByText("No, this is a different version"));
+    await waitFor(() => expect(onCreated).toHaveBeenCalledWith(created));
+    expect(JSON.parse(global.fetch.mock.calls[0][1].body)).toEqual({
+      title: "Way Maker (Leeland)",
+      type: "contemporary",
+      author: "Leeland",
+    });
+  });
+
+  it("no different-version button when the artist matches (ignoring case/spaces)", async () => {
+    respond({ status: "exists", song: wayMaker });
+    typeContemporary("Way Maker", " sinach ");
+    await screen.findByText("Use this one");
+    expect(screen.queryByText("No, this is a different version")).toBeNull();
+  });
+
+  it("no different-version button without a typed artist", async () => {
+    respond({ status: "exists", song: wayMaker });
+    typeContemporary("Way Maker");
+    await screen.findByText("Use this one");
+    expect(screen.queryByText("No, this is a different version")).toBeNull();
+  });
+
+  it("no different-version button for hymns", async () => {
+    respond({ status: "exists", song: songs[0] });
+    setup({ initialTitle: "Amazing Grace" });
+    fireEvent.change(screen.getByLabelText("Number"), {
+      target: { value: "779" },
+    });
+    fireEvent.click(screen.getByText("Save song"));
+    await screen.findByText("Use this one");
+    expect(screen.queryByText("No, this is a different version")).toBeNull();
+  });
+});

@@ -68,13 +68,23 @@ const AddSongForm = ({ initialTitle = "", songs, onCreated, onCancel }) => {
   else if (type === "contemporary" && matchesHymn && !author.trim())
     missing = "Add the artist — a hymn has this title";
 
-  const submit = async (e) => {
-    e.preventDefault();
+  // Same contemporary title, different artist: the keeper decides whether it
+  // is a separate version (saved with the artist in its title), never automatic,
+  // so artist spelling differences can't quietly create duplicates.
+  const typedArtist = author.trim();
+  const isOtherVersion =
+    existing &&
+    type === "contemporary" &&
+    existing.type !== "hymn" &&
+    typedArtist &&
+    titleKey(existing.author) !== titleKey(typedArtist);
+
+  const save = async (saveTitle) => {
     if (missing || busy) return;
     setBusy(true);
     setErrors([]);
     setExisting(null);
-    const body = { title: cleaned, type };
+    const body = { title: saveTitle, type };
     if (type === "hymn") {
       body.hymnal = hymnalValue;
       if (number.trim()) body.number = String(number).trim();
@@ -96,6 +106,11 @@ const AddSongForm = ({ initialTitle = "", songs, onCreated, onCancel }) => {
     } finally {
       setBusy(false);
     }
+  };
+
+  const submit = (e) => {
+    e.preventDefault();
+    save(cleaned);
   };
 
   return (
@@ -258,6 +273,16 @@ const AddSongForm = ({ initialTitle = "", songs, onCreated, onCancel }) => {
               Use this one
             </button>
           </div>
+          {isOtherVersion && (
+            <button
+              type="button"
+              className="mt-1 text-blue-700 underline"
+              disabled={busy}
+              onClick={() => save(withArtistSuffix(cleaned, typedArtist))}
+            >
+              No, this is a different version
+            </button>
+          )}
         </div>
       )}
 
