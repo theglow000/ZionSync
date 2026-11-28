@@ -9,6 +9,7 @@ jest.mock("../../lib/api-utils", () => ({
   apiPost: jest.fn(),
 }));
 import { fetchWithTimeout } from "../../lib/api-utils";
+import { pageIsBusy } from "../../lib/updateCheck";
 
 const ok = (data, status = 200) => ({
   ok: status < 400,
@@ -186,6 +187,17 @@ describe("ServiceSongSelector on picks", () => {
     expect(
       global.fetch.mock.calls.some(([url]) => url !== "/api/songs/catalog"),
     ).toBe(false);
+  });
+
+  test("unsaved picks hold off an update reload until they are saved", async () => {
+    renderCard();
+    await screen.findByText("Amazing Grace #779 (Cranberry)");
+    expect(pageIsBusy()).toBe(false);
+    fireEvent.click(screen.getAllByLabelText("Clear song")[0]);
+    expect(pageIsBusy()).toBe(true);
+    fireEvent.click(screen.getByText("Save Songs"));
+    await screen.findByText("Songs saved successfully");
+    await waitFor(() => expect(pageIsBusy()).toBe(false));
   });
 
   test("clearing a line leaves it out of the saved set", async () => {

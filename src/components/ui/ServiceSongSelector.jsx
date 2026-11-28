@@ -23,6 +23,7 @@ import {
   SELECTABLE_SONG_TYPE,
 } from "@/lib/serviceElements";
 import { useSongCatalog } from "../../hooks/useSongCatalog";
+import { setUnsavedWork } from "../../lib/updateCheck";
 import { formatServiceDate } from "@/lib/avRotation";
 
 // Songs on this card already sung in the 4 weeks before the service.
@@ -131,6 +132,15 @@ const cardPicksFrom = (picks) => {
   return out;
 };
 
+// Same songs and notes on the same lines
+const samePicks = (a, b) => {
+  const keys = Object.keys(a);
+  if (keys.length !== Object.keys(b).length) return false;
+  return keys.every(
+    (k) => b[k]?.songId === a[k].songId && b[k]?.notes === a[k].notes,
+  );
+};
+
 // Song facts copied on the server's picks, by song id: shown until the
 // catalog has loaded.
 const factsFrom = (picks) => {
@@ -168,6 +178,8 @@ const ServiceSongSelector = ({
   // This card's unsaved picks. Only loaded on open/date change and after a
   // save, so a background refresh never replaces someone's edits.
   const [cardPicks, setCardPicks] = useState({});
+  // The picks as last loaded or saved, to tell when the card has unsaved ones
+  const [savedPicks, setSavedPicks] = useState({});
   const [pickFacts, setPickFacts] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -192,7 +204,9 @@ const ServiceSongSelector = ({
   }, []);
 
   const applyServerPicks = useCallback((picks) => {
-    setCardPicks(cardPicksFrom(picks));
+    const fromServer = cardPicksFrom(picks);
+    setCardPicks(fromServer);
+    setSavedPicks(fromServer);
     setPickFacts(factsFrom(picks));
   }, []);
 
@@ -212,6 +226,13 @@ const ServiceSongSelector = ({
       setIsLoading(false);
     }
   }, [date, applyServerPicks]);
+
+  // Unsaved picks hold off an update reload (src/lib/updateCheck.js)
+  useEffect(() => {
+    const key = `song-card-${date}`;
+    setUnsavedWork(key, expanded && !samePicks(cardPicks, savedPicks));
+    return () => setUnsavedWork(key, false);
+  }, [date, expanded, cardPicks, savedPicks]);
 
   useEffect(() => {
     if (!expanded) return;
