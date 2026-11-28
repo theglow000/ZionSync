@@ -101,8 +101,10 @@ describe("formatServiceDate / todayServiceDate", () => {
     expect(formatServiceDate(parseServiceDate("3/8/26"))).toBe("3/8/26");
   });
 
-  it("today is formatted the same way", () => {
-    expect(todayServiceDate(new Date(2026, 10, 28, 15, 30))).toBe("11/28/26");
+  it("today is the church's (Central) day, not the UTC day", () => {
+    // 7 PM Central on Christmas Eve is already Dec 25 in UTC
+    expect(todayServiceDate(new Date("2026-12-25T01:00:00Z"))).toBe("12/24/26");
+    expect(todayServiceDate(new Date("2027-01-03T15:00:00Z"))).toBe("1/3/27");
   });
 });
 

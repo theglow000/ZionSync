@@ -20,7 +20,11 @@ import { fetchWithTimeout, apiPost, apiDelete } from "../../lib/api-utils";
 import UserSelectionModal from "./UserSelectionModal";
 import { getRotationCrew, parseServiceDate } from "../../lib/avRotation";
 import AddUserModal from "./AddUserModal";
-import { isOnOrAfter, todayServiceDate } from "@/lib/serviceDate";
+import {
+  isOnOrAfter,
+  serviceDateKey,
+  todayServiceDate,
+} from "@/lib/serviceDate";
 import ServiceTimeModal from "./ServiceTimeModal";
 import {
   getSpecialServiceType,
@@ -580,7 +584,10 @@ const AVTeam = ({ selectedYear, setSelectedYear, availableYears }) => {
 
   // Check if date is in the past with useCallback optimization
   const isPastDate = useCallback((dateStr) => {
-    return !isOnOrAfter(dateStr, todayServiceDate());
+    // An unreadable date is not treated as past (that would lock editing)
+    return (
+      !!serviceDateKey(dateStr) && !isOnOrAfter(dateStr, todayServiceDate())
+    );
   }, []);
 
   // Handle user selection from modal with useCallback optimization

@@ -21,3 +21,8 @@ describe("pastor editor dates use the service's real year", () => {
     expect(getDefaultServiceType("12/24/26")).toBe("no_communion");
   });
 });
+
+test("an unreadable date does not crash the editor header", () => {
+  expect(getSundayInfo("bad").isSunday).toBe(false);
+  expect(getDefaultServiceType("bad")).toBe("no_communion");
+});

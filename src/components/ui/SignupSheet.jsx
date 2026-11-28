@@ -562,7 +562,7 @@ const SignupSheet = ({
           url: "https://zion-presentation-sign-up.vercel.app/",
           alarms: [
             {
-              trigger: { days: 3, before: true },
+              trigger: { hours: 72, before: true },
               description: "Proclaim Presentation Reminder",
               action: "display",
             },

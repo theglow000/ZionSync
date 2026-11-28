@@ -21,6 +21,13 @@ import { parseServiceDate } from "@/lib/serviceDate";
 // Helper functions
 export const getSundayInfo = (dateStr) => {
   const fullDate = parseServiceDate(dateStr);
+  if (!fullDate)
+    return {
+      sundayNumber: 0,
+      isSunday: false,
+      formattedDate: String(dateStr ?? ""),
+      sundayInfo: "",
+    };
   const day = fullDate.getDate();
   const months = [
     "January",

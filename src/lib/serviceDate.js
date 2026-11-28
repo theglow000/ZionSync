@@ -65,9 +65,24 @@ export function formatServiceDate(date) {
   return `${date.getMonth() + 1}/${date.getDate()}/${date.getFullYear() % 100}`;
 }
 
-/** Today as "M/D/YY". */
+// The church's time zone. "Today" is the church's calendar day wherever the
+// code runs: Vercel runs in UTC, which turns over at 6 PM Central and would
+// drop that evening's service (e.g. Christmas Eve) from upcoming lists.
+export const CHURCH_TIME_ZONE = "America/Chicago";
+
+/** Today in the church's time zone, as "M/D/YY". */
 export function todayServiceDate(now = new Date()) {
-  return formatServiceDate(now);
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: CHURCH_TIME_ZONE,
+      year: "2-digit",
+      month: "numeric",
+      day: "numeric",
+    })
+      .formatToParts(now)
+      .map((p) => [p.type, p.value]),
+  );
+  return `${Number(parts.month)}/${Number(parts.day)}/${Number(parts.year)}`;
 }
 
 /** True when date `a` falls on or after date `b` (false if either is unreadable). */

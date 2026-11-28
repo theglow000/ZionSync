@@ -444,7 +444,8 @@ const ServiceSongSelector = ({
 
     // If we couldn't get season info from other sources, get it from the date
     try {
-      const info = getLiturgicalInfo(parseServiceDate(dateString));
+      const when = parseServiceDate(dateString);
+      const info = when ? getLiturgicalInfo(when) : null;
       if (info?.season) {
         return {
           seasonName: info.season.name,
