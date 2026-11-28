@@ -77,6 +77,8 @@ async function dryRun(snap, hymnals, decisions) {
 async function main() {
   const hymnals = loadHymnals();
   const decisions = loadDecisions(DECISIONS);
+  if (!process.env.MONGODB_URI)
+    throw new Error("MONGODB_URI is not set (run with --env-file=.env.local)");
   const client = new MongoClient(process.env.MONGODB_URI);
   try {
     await client.connect();
@@ -141,7 +143,12 @@ async function main() {
   }
 }
 
-if (require.main === module)
+// require.main is jiti's own bin under `node .../jiti script.js`, so detect
+// "this file is the script being run" from argv instead.
+const isEntry = process.argv
+  .slice(1)
+  .some((a) => path.resolve(a) === __filename);
+if (isEntry)
   main().catch((e) => {
     console.error(e.message);
     process.exit(1);
