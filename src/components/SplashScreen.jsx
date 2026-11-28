@@ -3,6 +3,8 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import RotatingSlogan from "./RotatingSlogan";
 import DotMatrix from "./DotMatrix";
+// The one place the version lives; bump it with every release
+import pkg from "../../package.json";
 
 const SplashScreen = ({ onEnter, setActiveTab }) => {
   const teamButtons = [
@@ -143,7 +145,9 @@ const SplashScreen = ({ onEnter, setActiveTab }) => {
         transition={{ delay: 1 }}
         className="absolute bottom-4 left-0 right-0 text-center z-20"
       >
-        <p className="text-white/70 text-sm md:text-2xl font-medium">v2.4.0</p>
+        <p className="text-white/70 text-sm md:text-2xl font-medium">
+          v{pkg.version}
+        </p>
       </motion.div>
     </motion.div>
   );
