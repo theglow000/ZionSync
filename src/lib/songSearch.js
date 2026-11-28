@@ -96,6 +96,17 @@ export function searchSongs(catalog, query, limit = 8) {
   return [];
 }
 
+/**
+ * Hymns whose FIRST LINE matches the query (a few words are enough). Used by
+ * the add-song form: people often know a hymn by its opening words.
+ */
+export function firstLineMatches(catalog, query, limit = 5) {
+  const byLine = catalog
+    .filter((s) => s.firstLine)
+    .map((s) => ({ ...s, title: s.firstLine, firstLine: undefined, song: s }));
+  return searchSongs(byLine, query, limit).map((x) => x.song);
+}
+
 export function similarSongs(catalog, title, limit = 5) {
   const key = titleKey(title);
   if (!key) return [];

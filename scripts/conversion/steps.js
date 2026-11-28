@@ -435,7 +435,10 @@ async function stepHymnals(ctx) {
       }
       Object.assign($set, { title: s.title, source: s.source });
       if (s.tune) $set.tune = s.tune;
-      if (firstLineOf(m.row)) $set.firstLine = firstLineOf(m.row);
+      if (firstLineOf(m.row)) {
+        $set.firstLine = firstLineOf(m.row);
+        $set.firstLineKey = titleKey(firstLineOf(m.row));
+      }
     }
     for (const k of ["hymnal", "number"]) {
       if (s[k] === before[k]) continue;
@@ -467,7 +470,10 @@ async function stepHymnals(ctx) {
         hymnal: book,
         number: r.number,
         ...(str(r.tune) && { tune: r.tune }),
-        ...(firstLineOf(r) && { firstLine: firstLineOf(r) }),
+        ...(firstLineOf(r) && {
+          firstLine: firstLineOf(r),
+          firstLineKey: titleKey(firstLineOf(r)),
+        }),
         source: BOOK[book],
         notes: "",
         songOrder: "",

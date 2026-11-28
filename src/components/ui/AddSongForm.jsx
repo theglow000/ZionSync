@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { similarSongs } from "../../lib/songSearch";
+import { similarSongs, firstLineMatches } from "../../lib/songSearch";
 import {
   cleanTitle,
   titleKey,
@@ -34,6 +34,10 @@ const AddSongForm = ({ initialTitle = "", songs, onCreated, onCancel }) => {
   const cleaned = cleanTitle(title);
   const key = titleKey(cleaned);
   const similar = key ? similarSongs(list, cleaned) : [];
+  // Hymns known by their opening words: shown with the line they begin with.
+  const byFirstLine = key
+    ? firstLineMatches(list, cleaned).filter((s) => !similar.includes(s))
+    : [];
   const isMain = type === "hymn" && hymnal !== OTHER;
   const otherNames = [
     ...new Set(
@@ -201,16 +205,24 @@ const AddSongForm = ({ initialTitle = "", songs, onCreated, onCancel }) => {
         </label>
       )}
 
-      {similar.length > 0 && (
+      {similar.length + byFirstLine.length > 0 && (
         <div className="rounded bg-yellow-50 p-2 text-sm">
           <div>Did you mean…?</div>
           <ul>
-            {similar.map((s) => (
+            {[...similar, ...byFirstLine].map((s) => (
               <li
                 key={s._id}
                 className="flex items-center justify-between gap-2"
               >
-                <span>{pickLabel(s)}</span>
+                <span>
+                  {pickLabel(s)}
+                  {byFirstLine.includes(s) && (
+                    <span className="text-gray-600">
+                      {" "}
+                      — begins &quot;{s.firstLine}&quot;
+                    </span>
+                  )}
+                </span>
                 <button
                   type="button"
                   className="text-blue-700 underline"

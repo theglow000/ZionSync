@@ -35,6 +35,59 @@ const grace = {
   number: "779",
 };
 
+describe("createSong with a hymn's first line", () => {
+  test("a title equal to a hymn's first line is that hymn, not a new song", async () => {
+    const { insertedId } = await db.collection("songs").insertOne({
+      title: "How Great Thou Art",
+      firstLine: "O Lord My God, When I in Awesome Wonder",
+      firstLineKey: "olordmygodwheniinawesomewonder",
+      type: "hymn",
+      hymnal: "cranberry",
+      number: "856",
+      identity: ["h|cranberry|t|howgreatthouart", "h|cranberry|n|856"],
+    });
+    const r = await createSong(db, {
+      title: "O Lord My God, When I in Awesome Wonder",
+      type: "contemporary",
+    });
+    expect(r.status).toBe("exists");
+    expect(String(r.song._id)).toBe(String(insertedId));
+    expect(await db.collection("songs").countDocuments()).toBe(1);
+  });
+
+  test("a title that is one hymn's title and another's first line goes to the titled one", async () => {
+    await db.collection("songs").insertOne({
+      title: "Holy, Holy, Holy",
+      firstLine: "Holy, Holy, Holy, Lord God Almighty!",
+      firstLineKey: "holyholyholylordgodalmighty",
+      titleKey: "holyholyholy",
+      type: "hymn",
+      hymnal: "green",
+      number: "165",
+      identity: ["h|green|t|holyholyholy", "h|green|n|165"],
+    });
+    const { insertedId } = await db.collection("songs").insertOne({
+      title: "Holy, Holy, Holy, Lord God Almighty!",
+      titleKey: "holyholyholylordgodalmighty",
+      type: "hymn",
+      hymnal: "cranberry",
+      number: "413",
+      identity: [
+        "h|cranberry|t|holyholyholylordgodalmighty",
+        "h|cranberry|n|413",
+      ],
+    });
+    const r = await createSong(db, {
+      title: "Holy, Holy, Holy, Lord God Almighty",
+      type: "hymn",
+      hymnal: "cranberry",
+      number: "413",
+    });
+    expect(r.status).toBe("exists");
+    expect(String(r.song._id)).toBe(String(insertedId));
+  });
+});
+
 describe("createSong", () => {
   test("cleans the title and fills defaults", async () => {
     const r = await createSong(db, grace);

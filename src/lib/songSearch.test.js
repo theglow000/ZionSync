@@ -125,6 +125,30 @@ describe("searchSongs", () => {
   });
 });
 
+describe("firstLineMatches", () => {
+  const { firstLineMatches } = require("./songSearch");
+  const list = [
+    { _id: "a", title: "Lord, I Need You", type: "contemporary" },
+    {
+      _id: "b",
+      title: "How Great Thou Art",
+      firstLine: "O Lord My God, When I in Awesome Wonder",
+      type: "hymn",
+      hymnal: "cranberry",
+      number: "856",
+    },
+  ];
+  it("finds hymns by a few words of the first line, never by title", () => {
+    expect(firstLineMatches(list, "lord my god").map((s) => s._id)).toEqual([
+      "b",
+    ]);
+    expect(firstLineMatches(list, "awesome wonder").map((s) => s._id)).toEqual([
+      "b",
+    ]);
+    expect(firstLineMatches(list, "lord i need")).toEqual([]);
+  });
+});
+
 describe("similarSongs", () => {
   it("suggests close titles", () => {
     expect(similarSongs(cat, "Blesed Assurance")[0].title).toBe(

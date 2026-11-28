@@ -72,6 +72,26 @@ describe("AddSongForm", () => {
     expect(onCreated).toHaveBeenCalledWith(songs[0]);
   });
 
+  it("offers a hymn whose first line contains the typed words", () => {
+    const hymn = {
+      _id: "856",
+      title: "How Great Thou Art",
+      firstLine: "O Lord My God, When I in Awesome Wonder",
+      type: "hymn",
+      hymnal: "cranberry",
+      number: "856",
+    };
+    const { onCreated } = setup({
+      initialTitle: "Lord my God",
+      songs: [...songs, hymn],
+    });
+    expect(
+      screen.getByText(/begins "O Lord My God, When I in Awesome Wonder"/),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByText("Use this one"));
+    expect(onCreated).toHaveBeenCalledWith(hymn);
+  });
+
   it("shows server errors for invalid", async () => {
     respond({ errors: ["Nope"] });
     setup({ initialTitle: "Some Hymn" });

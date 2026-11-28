@@ -71,6 +71,18 @@ const toId = (id) => (ObjectId.isValid(id) ? new ObjectId(id) : null);
 export async function createSong(db, input) {
   const prep = await prepareWithHymnRule(db, only(input, EDITABLE));
   if (prep.errors) return { status: "invalid", errors: prep.errors };
+  // Typed a hymn's exact first line: that hymn, never a duplicate of it.
+  // A song already carrying this as its title wins (one hymn's first line can
+  // be another hymn's title); the identity check below handles that case.
+  const songs = db.collection("songs");
+  const key = prep.song.titleKey;
+  if (!(await songs.findOne({ titleKey: key }, { projection: { _id: 1 } }))) {
+    const byLine = await songs.find({ firstLineKey: key }).toArray();
+    const best =
+      byLine.find((s) => prep.song.hymnal && s.hymnal === prep.song.hymnal) ||
+      byLine[0];
+    if (best) return { status: "exists", song: best };
+  }
   const now = new Date();
   const doc = {
     notes: "",

@@ -34,6 +34,7 @@ const post = (body) =>
 beforeEach(() => {
   jest.clearAllMocks();
   mockFindOne.mockResolvedValue(null);
+  mockFind.mockResolvedValue([]);
   mockInsertOne.mockResolvedValue({ insertedId: "abc" });
 });
 

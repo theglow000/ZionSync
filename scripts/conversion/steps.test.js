@@ -759,11 +759,13 @@ describe("keeper decisions", () => {
     const s = await db.collection("songs").findOne({ _id });
     expect(s.title).toBe("How Great Thou Art");
     expect(s.firstLine).toBe("O Lord My God, When I in Awesome Wonder");
+    expect(s.firstLineKey).toBe("olordmygodwheniinawesomewonder");
     const loaded = await db
       .collection("songs")
       .findOne({ hymnal: "cranberry", number: "857" });
     expect(loaded.title).toBe("Test Printed Title");
     expect(loaded.firstLine).toBe("Test First Line of the Hymn");
+    expect(loaded.firstLineKey).toBe("testfirstlineofthehymn");
   });
 
   it("hymn-not-in-books: the keeper's hymnal is recorded", async () => {
