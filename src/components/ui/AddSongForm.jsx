@@ -11,6 +11,20 @@ import { pickLabel } from "./SongPicker";
 
 const OTHER = "other";
 const NEW_NAME = "__new__";
+const SAVE_FAILED = "Could not save the song";
+
+// What the add sends: hymns carry their book and number, contemporary songs
+// their artist.
+function songBody(title, type, hymnal, number, author) {
+  const body = { title, type };
+  if (type === "hymn") {
+    body.hymnal = hymnal;
+    if (number.trim()) body.number = String(number).trim();
+  } else if (author.trim()) {
+    body.author = author.trim();
+  }
+  return body;
+}
 
 const AddSongForm = ({ initialTitle = "", songs, onCreated, onCancel }) => {
   const [title, setTitle] = useState(initialTitle);
@@ -79,30 +93,27 @@ const AddSongForm = ({ initialTitle = "", songs, onCreated, onCancel }) => {
     typedArtist &&
     titleKey(existing.author) !== titleKey(typedArtist);
 
+  const showResult = (data) => {
+    if (data.status === "created") onCreated(data.song);
+    else if (data.status === "exists") setExisting(data.song);
+    else setErrors(data.errors || [data.error || SAVE_FAILED]);
+  };
+
   const save = async (saveTitle) => {
     if (missing || busy) return;
     setBusy(true);
     setErrors([]);
     setExisting(null);
-    const body = { title: saveTitle, type };
-    if (type === "hymn") {
-      body.hymnal = hymnalValue;
-      if (number.trim()) body.number = String(number).trim();
-    } else if (author.trim()) {
-      body.author = author.trim();
-    }
+    const body = songBody(saveTitle, type, hymnalValue, number, author);
     try {
       const res = await fetch("/api/songs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      const data = await res.json().catch(() => ({}));
-      if (data.status === "created") onCreated(data.song);
-      else if (data.status === "exists") setExisting(data.song);
-      else setErrors(data.errors || [data.error || "Could not save the song"]);
+      showResult(await res.json().catch(() => ({})));
     } catch (err) {
-      setErrors([err.message || "Could not save the song"]);
+      setErrors([err.message || SAVE_FAILED]);
     } finally {
       setBusy(false);
     }
