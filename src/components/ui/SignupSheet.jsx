@@ -784,15 +784,15 @@ const SignupSheet = ({
             <div className="flex md:hidden flex-col gap-4">
               <div className="flex justify-center gap-4 mb-2">
                 <div className="flex gap-2 items-center">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- src filename case does not match a /public file; left unchanged */}
+                  {/* eslint-disable-next-line @next/next/no-img-element -- plain img keeps the existing mobile header layout */}
                   <img
-                    src="/church-Logo.png"
+                    src="/church-logo.png"
                     alt="Zion Church Sync Logo"
                     className="h-10 object-contain"
                   />
-                  {/* eslint-disable-next-line @next/next/no-img-element -- src filename case does not match a /public file; left unchanged */}
+                  {/* eslint-disable-next-line @next/next/no-img-element -- plain img keeps the existing mobile header layout */}
                   <img
-                    src="/ZionSynclogo.png"
+                    src="/ZionSyncLogo.png"
                     alt="ZionSync Logo"
                     className="h-10 object-contain"
                   />
