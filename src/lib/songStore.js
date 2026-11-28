@@ -389,6 +389,34 @@ export async function mergeSongs(client, db, sourceId, targetId) {
   return { status: "merged" };
 }
 
+// Service dates (M/D/YY, in date order) whose picks use this song.
+export async function songPickDates(db, songId) {
+  const docs = await db
+    .collection("service_songs")
+    .find(
+      {
+        $expr: {
+          $in: [
+            String(songId),
+            {
+              $map: {
+                input: { $objectToArray: { $ifNull: ["$picks", {}] } },
+                in: "$$this.v.songId",
+              },
+            },
+          ],
+        },
+      },
+      { projection: { _id: 0, date: 1 } },
+    )
+    .toArray();
+  const when = (d) => {
+    const [m, day, y] = d.split("/").map(Number);
+    return Date.UTC(2000 + y, m - 1, day);
+  };
+  return docs.map((d) => d.date).sort((a, b) => when(a) - when(b));
+}
+
 export async function catalogSongs(db) {
   const projection = Object.fromEntries(CATALOG_FIELDS.map((k) => [k, 1]));
   const docs = await db.collection("songs").find({}, { projection }).toArray();

@@ -11,6 +11,7 @@ import {
   setSongLinks,
   catalogSongs,
   mergeSongs,
+  songPickDates,
 } from "./songStore";
 
 let mongo;
@@ -708,5 +709,34 @@ describe("mergeSongs", () => {
     ).toBe("missing");
     expect(await db.collection("songs").countDocuments()).toBe(2);
     expect(await db.collection("song_usage").countDocuments()).toBe(2);
+  });
+});
+
+describe("songPickDates", () => {
+  test("lists the service dates that pick the song, in date order", async () => {
+    const id = new ObjectId();
+    const other = new ObjectId();
+    await db
+      .collection("service_songs")
+      .insertMany([
+        { date: "12/6/26", picks: { ln_a: { songId: String(id) } } },
+        {
+          date: "11/29/26",
+          picks: {
+            ln_b: { songId: String(other) },
+            ln_c: { songId: String(id) },
+          },
+        },
+        { date: "1/3/27", picks: { ln_d: { songId: String(other) } } },
+        { date: "1/10/27" },
+      ]);
+    expect(await songPickDates(db, String(id))).toEqual([
+      "11/29/26",
+      "12/6/26",
+    ]);
+  });
+
+  test("a song nobody picked has no dates", async () => {
+    expect(await songPickDates(db, String(new ObjectId()))).toEqual([]);
   });
 });

@@ -8,7 +8,7 @@ import {
   createValidationResponse,
 } from "@/lib/validation";
 import { readJsonBody } from "@/lib/apiSchemas";
-import { createSong } from "@/lib/songStore";
+import { createSong, songPickDates } from "@/lib/songStore";
 
 export const maxDuration = 60;
 
@@ -114,6 +114,18 @@ export async function DELETE(request) {
 
     if (!songToDelete) {
       return NextResponse.json({ error: "Song not found" }, { status: 404 });
+    }
+
+    // A picked song can't be deleted: its services would point at nothing
+    const pickedOn = await songPickDates(db, id);
+    if (pickedOn.length) {
+      return NextResponse.json(
+        {
+          error: `"${songToDelete.title}" is picked on ${pickedOn.join(", ")}. Take it off those services, or merge it into another song, before deleting it.`,
+          pickedOn,
+        },
+        { status: 409 },
+      );
     }
 
     // Check if this song has usage history

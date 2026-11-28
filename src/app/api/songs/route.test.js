@@ -8,6 +8,13 @@ const mockFindOne = jest.fn();
 const mockFind = jest.fn();
 const mockUpdateOne = jest.fn().mockResolvedValue({ modifiedCount: 1 });
 
+const mockPickDates = jest.fn();
+jest.mock("@/lib/songStore", () => ({
+  ...jest.requireActual("@/lib/songStore"),
+  songPickDates: (...args) => mockPickDates(...args),
+}));
+const mockDeleteOne = jest.fn();
+
 jest.mock("@/lib/mongodb", () => ({
   __esModule: true,
   default: Promise.resolve({
@@ -17,7 +24,7 @@ jest.mock("@/lib/mongodb", () => ({
         find: () => ({ toArray: mockFind }),
         insertOne: mockInsertOne,
         updateOne: mockUpdateOne,
-        deleteOne: jest.fn().mockResolvedValue({ deletedCount: 1 }),
+        deleteOne: mockDeleteOne,
       }),
     }),
   }),
@@ -36,6 +43,8 @@ beforeEach(() => {
   mockFindOne.mockResolvedValue(null);
   mockFind.mockResolvedValue([]);
   mockInsertOne.mockResolvedValue({ insertedId: "abc" });
+  mockDeleteOne.mockResolvedValue({ deletedCount: 1 });
+  mockPickDates.mockResolvedValue([]);
 });
 
 describe("POST /api/songs", () => {
@@ -87,5 +96,19 @@ describe("DELETE /api/songs", () => {
     expect(res.status).toBe(200);
     const [filter] = mockUpdateOne.mock.calls[0];
     expect(Object.keys(filter)).toEqual(["songId"]);
+  });
+
+  test("refuses to delete a song that is picked on a service", async () => {
+    mockFindOne.mockResolvedValue({ _id: "x", title: "Way Maker" });
+    mockPickDates.mockResolvedValue(["11/29/26", "12/6/26"]);
+    const res = await DELETE(
+      new Request("http://localhost/api/songs?id=65f000000000000000000000", {
+        method: "DELETE",
+      }),
+    );
+    expect(res.status).toBe(409);
+    const body = await res.json();
+    expect(body.error).toMatch(/11\/29\/26, 12\/6\/26/);
+    expect(mockDeleteOne).not.toHaveBeenCalled();
   });
 });
