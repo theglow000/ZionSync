@@ -316,18 +316,28 @@ function stepLines(ctx, details, services) {
 
 // ---------------------------------------------------------- step 3: hymnals
 
+// A hymnal row is named by its printed title; its first line also counts.
+const rowNamed = (title, r) =>
+  sameTitle(title, r.title) ||
+  (!!str(r.firstLine) && sameTitle(title, r.firstLine));
+// Kept on the song so the picker finds the hymn by its first line too.
+const firstLineOf = (r) =>
+  str(r.firstLine) && titleKey(r.firstLine) !== titleKey(r.title)
+    ? str(r.firstLine)
+    : "";
+
 function matchRow(s, rowsBy) {
   const book = rowsBy.get(s.hymnal);
   if (!book) return { none: true, cands: [] };
   if (s.number) {
     const r = book.byNumber.get(s.number);
-    if (r) return sameTitle(s.title, r.title) ? { row: r } : { conflict: r };
+    if (r) return rowNamed(s.title, r) ? { row: r } : { conflict: r };
     return {
       none: true,
-      cands: book.rows.filter((x) => sameTitle(s.title, x.title)),
+      cands: book.rows.filter((x) => rowNamed(s.title, x)),
     };
   }
-  const cands = book.rows.filter((x) => sameTitle(s.title, x.title));
+  const cands = book.rows.filter((x) => rowNamed(s.title, x));
   return cands.length === 1 ? { row: cands[0] } : { none: true, cands };
 }
 
@@ -425,6 +435,7 @@ async function stepHymnals(ctx) {
       }
       Object.assign($set, { title: s.title, source: s.source });
       if (s.tune) $set.tune = s.tune;
+      if (firstLineOf(m.row)) $set.firstLine = firstLineOf(m.row);
     }
     for (const k of ["hymnal", "number"]) {
       if (s[k] === before[k]) continue;
@@ -456,6 +467,7 @@ async function stepHymnals(ctx) {
         hymnal: book,
         number: r.number,
         ...(str(r.tune) && { tune: r.tune }),
+        ...(firstLineOf(r) && { firstLine: firstLineOf(r) }),
         source: BOOK[book],
         notes: "",
         songOrder: "",

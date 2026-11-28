@@ -69,11 +69,13 @@ export function searchSongs(catalog, query, limit = 8) {
     if (hits.length) return mainFirst(hits).slice(0, limit);
   }
 
-  const rows = catalog.map((s) => ({
-    s,
-    key: titleKey(s.title),
-    w: words(s.title),
-  }));
+  // A hymn's first line is searched as a second name.
+  const rows = catalog.flatMap((s) => [
+    { s, key: titleKey(s.title), w: words(s.title) },
+    ...(s.firstLine
+      ? [{ s, key: titleKey(s.firstLine), w: words(s.firstLine) }]
+      : []),
+  ]);
   const memo = new Map();
   const tiers = [
     (r) => r.key.startsWith(qKey),
@@ -88,7 +90,7 @@ export function searchSongs(catalog, query, limit = 8) {
       ),
   ];
   for (const test of tiers) {
-    const hits = rows.filter(test).map((r) => r.s);
+    const hits = [...new Set(rows.filter(test).map((r) => r.s))];
     if (hits.length) return mainFirst(hits).slice(0, limit);
   }
   return [];

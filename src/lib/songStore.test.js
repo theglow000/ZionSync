@@ -434,6 +434,19 @@ describe("catalogSongs", () => {
       },
     ]);
   });
+
+  test("carries a hymn's first line for searching", async () => {
+    const { insertedId } = await db.collection("songs").insertOne({
+      title: "How Great Thou Art",
+      firstLine: "O Lord My God, When I in Awesome Wonder",
+      type: "hymn",
+      hymnal: "cranberry",
+      number: "856",
+    });
+    const [only] = await catalogSongs(db);
+    expect(only._id).toBe(String(insertedId));
+    expect(only.firstLine).toBe("O Lord My God, When I in Awesome Wonder");
+  });
 });
 
 describe("mergeSongs", () => {

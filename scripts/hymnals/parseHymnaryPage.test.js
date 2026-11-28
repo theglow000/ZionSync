@@ -29,3 +29,32 @@ describe("parseHymnaryPage", () => {
     );
   });
 });
+
+describe("parseHymnPage", () => {
+  const { parseHymnPage } = require("./parseHymnaryPage");
+  const page = (f) =>
+    require("fs").readFileSync(
+      require("path").join(__dirname, "__fixtures__", f),
+      "utf8",
+    );
+
+  it("reads the printed title and the first line of a hymn page", () => {
+    expect(parseHymnPage(page("elw-856.html"))).toEqual({
+      title: "How Great Thou Art",
+      firstLine: "O Lord my God, when I in awesome wonder",
+    });
+    expect(parseHymnPage(page("wov-626.html"))).toEqual({
+      title: "People, Look East",
+      firstLine: "People, look east. The time is near",
+    });
+  });
+
+  it("gives empty fields when the page has no info table", () => {
+    expect(
+      parseHymnPage("<html>Establishing a secure connection</html>"),
+    ).toEqual({
+      title: "",
+      firstLine: "",
+    });
+  });
+});

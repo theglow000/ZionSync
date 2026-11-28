@@ -62,6 +62,26 @@ describe("searchSongs", () => {
     );
     expect(searchSongs(cat, "thou vis")[0].title).toBe("Be Thou My Vision");
   });
+  it("finds a hymn by its first line", () => {
+    const withFirst = [
+      ...cat,
+      {
+        _id: "fl",
+        title: "How Great Thou Art",
+        firstLine: "O Lord My God, When I in Awesome Wonder",
+        type: "hymn",
+        hymnal: "cranberry",
+        number: "856",
+      },
+    ];
+    expect(searchSongs(withFirst, "awesome wonder").map((s) => s._id)).toEqual([
+      "fl",
+    ]);
+    expect(searchSongs(withFirst, "o lord my god").map((s) => s._id)).toEqual([
+      "fl",
+    ]);
+  });
+
   it("tolerates typos", () => {
     expect(searchSongs(cat, "be thou my vison")[0].title).toBe(
       "Be Thou My Vision",

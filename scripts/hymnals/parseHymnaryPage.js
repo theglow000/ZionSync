@@ -33,4 +33,21 @@ function parseHymnaryPage(html) {
   return rows;
 }
 
-module.exports = { parseHymnaryPage };
+/** First value after an info label ("Title:", "First Line:") on a hymn page. */
+function infoItem(html, label) {
+  const re = new RegExp(
+    `hy_infoLabel">${label}:</span>[\\s\\S]*?<span class="hy_infoItem">([\\s\\S]*?)</span>`,
+  );
+  const m = String(html).match(re);
+  return m ? decode(m[1]) : "";
+}
+
+/** Parse one hymnary.org hymn page into its printed title and first line. */
+function parseHymnPage(html) {
+  return {
+    title: infoItem(html, "Title"),
+    firstLine: infoItem(html, "First Line"),
+  };
+}
+
+module.exports = { parseHymnaryPage, parseHymnPage };

@@ -724,6 +724,48 @@ describe("keeper decisions", () => {
     expect(created.number).toBeUndefined();
   });
 
+  it("matches a hymn typed by its first line and keeps the first line", async () => {
+    const _id = new ObjectId();
+    await db.collection("songs").insertOne(
+      song(_id, {
+        title: "O Lord My God, When I in Awesome Wonder",
+        type: "hymn",
+        hymnal: "cranberry",
+        number: "856",
+      }),
+    );
+    const rows = [
+      ...HYMNALS,
+      {
+        number: "856",
+        title: "How Great Thou Art",
+        firstLine: "O Lord My God, When I in Awesome Wonder",
+        book: "cranberry",
+      },
+      {
+        number: "857",
+        title: "Test Printed Title",
+        firstLine: "Test First Line of the Hymn",
+        book: "cranberry",
+      },
+    ];
+    const result = await runConversion(db, {
+      client: mongo.client,
+      hymnals: rows,
+      decisions: DECIDED,
+    });
+    expect(result.failures).toEqual([]);
+    expect(result.keeperList.find((i) => i.id === `hymn|${_id}`)).toBeFalsy();
+    const s = await db.collection("songs").findOne({ _id });
+    expect(s.title).toBe("How Great Thou Art");
+    expect(s.firstLine).toBe("O Lord My God, When I in Awesome Wonder");
+    const loaded = await db
+      .collection("songs")
+      .findOne({ hymnal: "cranberry", number: "857" });
+    expect(loaded.title).toBe("Test Printed Title");
+    expect(loaded.firstLine).toBe("Test First Line of the Hymn");
+  });
+
   it("hymn-not-in-books: the keeper's hymnal is recorded", async () => {
     const _id = new ObjectId();
     await db

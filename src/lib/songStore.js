@@ -14,6 +14,7 @@ const EDITABLE = [
   "hymnal",
   "number",
   "tune",
+  "firstLine",
   "author",
   "hymnaryLink",
   "songSelectLink",
@@ -31,6 +32,7 @@ const CATALOG_FIELDS = [
   "hymnal",
   "number",
   "tune",
+  "firstLine",
   "author",
   ...LINKS,
 ];
