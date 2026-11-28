@@ -559,7 +559,7 @@ const SignupSheet = ({
           duration: { hours: 1, minutes: 0 },
           title: `Proclaim Presentation - ${event.title}`,
           description: `Assigned to: ${assignedUser}\n\nService: ${event.title}`,
-          url: "https://zion-presentation-sign-up.vercel.app/",
+          url: "https://zionsync.vercel.app/",
           alarms: [
             {
               trigger: { hours: 72, before: true },
