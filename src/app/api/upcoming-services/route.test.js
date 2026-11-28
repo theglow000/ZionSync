@@ -1,111 +1,88 @@
-import { GET } from "./route";
-import { NextResponse } from "next/server";
+/**
+ * @jest-environment node
+ */
+import { startMemoryMongo } from "@/tests/helpers/memoryMongo";
 
-// Mock dependencies
-jest.mock("next/server", () => ({
-  NextResponse: {
-    json: jest.fn((data, options) => ({ data, options })),
+let mockMongo;
+jest.mock("@/lib/mongodb", () => ({
+  __esModule: true,
+  // a thenable read at await time, after beforeAll has started the database
+  default: {
+    then: (ok, fail) => Promise.resolve(mockMongo.client).then(ok, fail),
   },
 }));
 
-// We need to use a factory function for the MongoDB mock
-// to avoid reference errors with Jest's hoisting
-jest.mock("@/lib/mongodb", () => {
-  // Create the mock structure inside the factory
-  const mockDb = {
-    collection: jest.fn().mockReturnValue({
-      find: jest.fn().mockReturnValue({
-        toArray: jest.fn().mockResolvedValue([
-          {
-            _id: "service1",
-            date: "3/15/25",
-            type: "sunday",
-            elements: [
-              {
-                type: "song_hymn",
-                position: "opening",
-                title: "Amazing Grace",
-              },
-            ],
-          },
-          {
-            _id: "service2",
-            date: "3/22/25",
-            type: "sunday",
-            elements: [],
-          },
-        ]),
-      }),
-      findOne: jest.fn(),
-    }),
-  };
+import { GET } from "./route";
+import { serviceDateKey } from "@/lib/serviceDate";
 
-  const mockClient = {
-    db: jest.fn().mockReturnValue(mockDb),
-  };
-
-  // Export both the clientPromise mock and the internals for testing
-  return {
-    __esModule: true,
-    default: Promise.resolve(mockClient),
-    _mockClient: mockClient,
-    _mockDb: mockDb,
-  };
+beforeAll(async () => {
+  mockMongo = await startMemoryMongo();
+}, 120000);
+afterAll(async () => {
+  await mockMongo.stop();
 });
 
-jest.mock("@/lib/LiturgicalCalendarService", () => ({
-  getLiturgicalInfo: jest.fn().mockReturnValue({
-    season: "ORDINARY_TIME",
-    seasonName: "Ordinary Time",
-    color: "#00AA00",
-  }),
-}));
+const service = (date) => ({
+  date,
+  sortDate: serviceDateKey(date),
+  type: "communion",
+  elements: [],
+});
 
-// Retrieve the mock objects for testing
-const { _mockClient: mockClient, _mockDb: mockDb } = require("@/lib/mongodb");
+beforeEach(async () => {
+  jest.useFakeTimers({
+    now: new Date(2026, 11, 20, 10),
+    doNotFake: [
+      "nextTick",
+      "setImmediate",
+      "setTimeout",
+      "setInterval",
+      "clearTimeout",
+      "clearInterval",
+      "queueMicrotask",
+    ],
+  });
+  await mockMongo.db.collection("serviceDetails").deleteMany({});
+  await mockMongo.db
+    .collection("serviceDetails")
+    .insertMany([
+      service("1/10/27"),
+      service("12/13/26"),
+      service("1/3/27"),
+      service("12/27/26"),
+      service("12/24/26"),
+      service("12/20/26"),
+      { _id: "modification-tracker" },
+    ]);
+});
+afterEach(() => jest.useRealTimers());
 
-// Mock console methods to reduce test noise
-jest.spyOn(console, "log").mockImplementation(() => {});
-jest.spyOn(console, "error").mockImplementation(() => {});
+const get = async (qs = "") =>
+  (
+    await GET(new Request(`http://localhost/api/upcoming-services${qs}`))
+  ).json();
 
 describe("GET /api/upcoming-services", () => {
-  // Reset all mocks before each test
-  beforeEach(() => {
-    jest.clearAllMocks();
+  test("lists today and later in date order across the new year", async () => {
+    const list = await get();
+    expect(list.map((s) => s.date)).toEqual([
+      "12/20/26",
+      "12/24/26",
+      "12/27/26",
+      "1/3/27",
+      "1/10/27",
+    ]);
   });
 
-  test("returns formatted services", async () => {
-    const mockRequest = {
-      url: "http://localhost:3000/api/upcoming-services?limit=2",
-    };
-
-    const response = await GET(mockRequest);
-
-    // Verify that the DB was queried correctly
-    expect(mockClient.db).toHaveBeenCalledWith("church");
-    expect(mockDb.collection).toHaveBeenCalledWith("serviceDetails");
-
-    // Verify the response format
-    expect(NextResponse.json).toHaveBeenCalled();
-    expect(response).toBeDefined();
+  test("limit keeps the soonest services", async () => {
+    const list = await get("?limit=2");
+    expect(list.map((s) => s.date)).toEqual(["12/20/26", "12/24/26"]);
   });
 
-  test("handles errors gracefully", async () => {
-    // Force an error in the database operation
-    mockClient.db.mockImplementationOnce(() => {
-      throw new Error("Database error");
-    });
-
-    const mockRequest = {
-      url: "http://localhost:3000/api/upcoming-services",
-    };
-
-    await GET(mockRequest);
-
-    // Verify error is handled correctly
-    expect(NextResponse.json).toHaveBeenCalledWith(
-      { error: "Database error" },
-      { status: 500 },
+  test("a bad limit answers 400", async () => {
+    const res = await GET(
+      new Request("http://localhost/api/upcoming-services?limit=500"),
     );
+    expect(res.status).toBe(400);
   });
 });

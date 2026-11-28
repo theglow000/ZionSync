@@ -6,6 +6,7 @@ import { createValidationResponse } from "@/lib/validation";
 import { z } from "zod";
 import { readJsonBody } from "@/lib/apiSchemas";
 import { refreshSongStats } from "@/lib/songUsageSync";
+import { parseServiceDate } from "@/lib/serviceDate";
 
 const toId = (hex) =>
   typeof hex === "string" && /^[0-9a-f]{24}$/i.test(hex)
@@ -95,9 +96,19 @@ export async function POST(request) {
     const songId = new ObjectId(validatedData.songId);
 
     // Noon UTC, the convention the server writes everywhere else
-    const [month, day, year] = validatedData.date.split("/").map(Number);
-    const dateUsed = new Date(Date.UTC(2000 + year, month - 1, day, 12));
-    const dayStart = new Date(Date.UTC(2000 + year, month - 1, day, 6));
+    const serviceDay = parseServiceDate(validatedData.date);
+    if (!serviceDay)
+      return NextResponse.json(
+        { error: "date must be a M/D/YY service date" },
+        { status: 400 },
+      );
+    const [year, month, day] = [
+      serviceDay.getFullYear(),
+      serviceDay.getMonth(),
+      serviceDay.getDate(),
+    ];
+    const dateUsed = new Date(Date.UTC(year, month, day, 12));
+    const dayStart = new Date(Date.UTC(year, month, day, 6));
     const window = {
       $gte: dayStart,
       $lt: new Date(dayStart.getTime() + 24 * 3600000),

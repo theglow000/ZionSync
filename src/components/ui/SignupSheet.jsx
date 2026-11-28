@@ -45,6 +45,11 @@ import { serviceDetailsUrl, pollWhileVisible } from "../../lib/servicePolling";
 import { fetchWithTimeout, apiPost, apiDelete } from "../../lib/api-utils";
 import { postOrderOfWorship } from "@/lib/orderSave";
 import "./table.css";
+import {
+  isOnOrAfter,
+  parseServiceDate,
+  todayServiceDate,
+} from "@/lib/serviceDate";
 import PastorServiceInput from "./PastorServiceInput"; // Add this import
 import {
   getSpecialServiceType,
@@ -129,17 +134,7 @@ const SignupSheet = ({
   );
 
   const isFutureDate = useCallback((dateStr) => {
-    const [month, day, year] = dateStr
-      .split("/")
-      .map((num) => parseInt(num, 10));
-    // Set time to start of day for accurate comparison
-    const dateToCheck = new Date(year, month - 1, day);
-    dateToCheck.setHours(0, 0, 0, 0);
-
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    return dateToCheck >= today;
+    return isOnOrAfter(dateStr, todayServiceDate());
   }, []);
 
   // Handler functions wrapped in useCallback for performance
@@ -418,19 +413,11 @@ const SignupSheet = ({
 
     // Small delay to ensure DOM is fully rendered
     const timer = setTimeout(() => {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-
       // Find the first date that is today or in the future
-      const currentDateIndex = dates.findIndex((item) => {
-        const [month, day, year] = item.date
-          .split("/")
-          .map((num) => parseInt(num, 10));
-        // Use 2000 + year to match existing codebase pattern
-        const itemDate = new Date(2000 + year, month - 1, day);
-        itemDate.setHours(0, 0, 0, 0);
-        return itemDate >= today;
-      });
+      const today = todayServiceDate();
+      const currentDateIndex = dates.findIndex((item) =>
+        isOnOrAfter(item.date, today),
+      );
 
       if (currentDateIndex !== -1) {
         const currentDate = dates[currentDateIndex].date;
@@ -630,10 +617,10 @@ const SignupSheet = ({
 
       // Create events array for ICS
       const events = eventsToDownload.map((event) => {
-        const [month, day, parsedYear] = event.date
-          .split("/")
-          .map((num) => parseInt(num, 10));
-        const year = 2000 + parsedYear;
+        const when = parseServiceDate(event.date);
+        const year = when.getFullYear();
+        const month = when.getMonth() + 1;
+        const day = when.getDate();
 
         // Get the assigned user for this date
         const assignedUser = signups[event.date] || "Unassigned";
@@ -647,7 +634,7 @@ const SignupSheet = ({
           url: "https://zion-presentation-sign-up.vercel.app/",
           alarms: [
             {
-              trigger: "-P3D",
+              trigger: { days: 3, before: true },
               description: "Proclaim Presentation Reminder",
               action: "display",
             },
@@ -659,9 +646,10 @@ const SignupSheet = ({
       });
 
       // Create and download ICS file
-      const { createEvents } = await import("@/lib/ics-generator");
+      const { createEvents } = await import("ics");
 
-      const icsContent = createEvents(events);
+      const { error: icsError, value: icsContent } = createEvents(events);
+      if (icsError) throw icsError;
 
       // Create a blob and trigger download
       const blob = new Blob([icsContent], {
@@ -719,15 +707,7 @@ const SignupSheet = ({
       }));
 
       // Add to selected dates for future dates
-      const [month, day, shortYear] = date
-        .split("/")
-        .map((num) => parseInt(num, 10));
-      const year = 2000 + shortYear;
-      const dateObj = new Date(year, month - 1, day);
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-
-      if (dateObj >= today) {
+      if (isOnOrAfter(date, todayServiceDate())) {
         setSelectedDates((prev) => [...prev, date]);
       }
 

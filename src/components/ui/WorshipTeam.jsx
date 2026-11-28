@@ -44,6 +44,7 @@ import {
 } from "../liturgical/LiturgicalStyling";
 import { YearSelector } from "../shared";
 import { mergeServiceDetails } from "@/lib/serviceDetailsMerge";
+import { isOnOrAfter, todayServiceDate } from "@/lib/serviceDate";
 
 const WorshipTeam = ({
   serviceDetails,
@@ -161,19 +162,11 @@ const WorshipTeam = ({
 
     // Small delay to ensure DOM is fully rendered
     const timer = setTimeout(() => {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-
       // Find the first date that is today or in the future
-      const currentDateIndex = dates.findIndex((item) => {
-        const [month, day, year] = item.date
-          .split("/")
-          .map((num) => parseInt(num, 10));
-        // Use 2000 + year to match existing codebase pattern
-        const itemDate = new Date(2000 + year, month - 1, day);
-        itemDate.setHours(0, 0, 0, 0);
-        return itemDate >= today;
-      });
+      const today = todayServiceDate();
+      const currentDateIndex = dates.findIndex((item) =>
+        isOnOrAfter(item.date, today),
+      );
 
       if (currentDateIndex !== -1) {
         const currentDate = dates[currentDateIndex].date;

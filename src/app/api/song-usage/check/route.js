@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import clientPromise from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
+import { parseServiceDate } from "@/lib/serviceDate";
 
 export async function GET(request) {
   try {
@@ -16,13 +17,14 @@ export async function GET(request) {
     }
 
     // Parse the date parts
-    let dateToCheck;
-    if (dateStr.includes("/")) {
-      const [month, day, year] = dateStr.split("/").map(Number);
-      dateToCheck = new Date(2000 + year, month - 1, day);
-    } else {
-      dateToCheck = new Date(dateStr);
-    }
+    const dateToCheck = dateStr.includes("/")
+      ? parseServiceDate(dateStr)
+      : new Date(dateStr);
+    if (!dateToCheck || isNaN(dateToCheck))
+      return NextResponse.json(
+        { error: "date is not readable" },
+        { status: 400 },
+      );
 
     // Set to start and end of day for range query
     const startOfDay = new Date(dateToCheck);

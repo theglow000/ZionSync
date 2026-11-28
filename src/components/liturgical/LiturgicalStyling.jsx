@@ -6,6 +6,7 @@ import {
   calculateAshWednesday,
   calculateAdventStart,
 } from "../../lib/LiturgicalCalendarService.js";
+import { parseServiceDate } from "../../lib/serviceDate";
 
 // Add this helper function after the imports
 function isSameDate(date1, date2) {
@@ -22,11 +23,8 @@ export const getSeasonClass = (dateStr) => {
 
   try {
     // Parse MM/DD/YY format
-    const [month, day, year] = dateStr.split("/").map(Number);
-    const fullYear = 2000 + year;
-
-    // Create a proper Date object - NOTE: Month is 0-indexed in JavaScript!
-    const date = new Date(fullYear, month - 1, day);
+    const date = parseServiceDate(dateStr);
+    if (!date) throw new Error(`Unreadable service date: ${dateStr}`);
 
     // Get season - NO MORE LOWERCASE CONVERSION
     const season = getCurrentSeason(date);
@@ -41,10 +39,8 @@ export const getSpecialServiceType = (dateStr) => {
   if (!dateStr) return null;
 
   try {
-    const [month, day, year] = dateStr.split("/").map(Number);
-    const fullYear = 2000 + year;
-    // Use Date constructor to avoid timezone issues (month is 0-indexed)
-    const date = new Date(fullYear, month - 1, day);
+    const date = parseServiceDate(dateStr);
+    if (!date) throw new Error(`Unreadable service date: ${dateStr}`);
     const specialDay = getSpecialDay(date);
 
     // Check if this is an Advent Sunday (even if not the first one)
@@ -120,10 +116,9 @@ export const SpecialServiceIndicator = ({ date }) => {
   const specialType = getSpecialServiceType(date);
   if (!specialType) return null;
 
-  const [month, day, year] = date.split("/").map(Number);
-  const fullYear = 2000 + year;
-  // Use Date constructor to avoid timezone issues (month is 0-indexed)
-  const dateObj = new Date(fullYear, month - 1, day);
+  // getSpecialServiceType above already returned null for an unreadable date
+  const dateObj = parseServiceDate(date);
+  const fullYear = dateObj.getFullYear();
   const specialDayId = getSpecialDay(dateObj);
 
   // Check if this is an Advent Sunday (even if not detected as ADVENT_1)
@@ -277,9 +272,9 @@ export const isTransitionDate = (dateStr) => {
   if (!dateStr) return false;
 
   try {
-    const [month, day, year] = dateStr.split("/").map(Number);
-    const fullYear = 2000 + year;
-    const date = new Date(fullYear, month - 1, day);
+    const date = parseServiceDate(dateStr);
+    if (!date) throw new Error(`Unreadable service date: ${dateStr}`);
+    const fullYear = date.getFullYear();
 
     // Key transition dates
     const easter = calculateEaster(fullYear);
@@ -294,7 +289,7 @@ export const isTransitionDate = (dateStr) => {
       isSameDate(date, palmSunday) ||
       isSameDate(date, easter) ||
       isSameDate(date, adventStart) ||
-      (month === 11 && day === 24) // Christmas Eve
+      (date.getMonth() === 11 && date.getDate() === 24) // Christmas Eve
     );
   } catch (error) {
     console.error("Error checking transition date:", error);
@@ -360,9 +355,9 @@ function calculateWeekInSeason(dateStr, season) {
   if (!dateStr || !season) return 0;
 
   try {
-    const [month, day, year] = dateStr.split("/").map(Number);
-    const fullYear = 2000 + year;
-    const currentDate = new Date(fullYear, month - 1, day);
+    const currentDate = parseServiceDate(dateStr);
+    if (!currentDate) throw new Error(`Unreadable service date: ${dateStr}`);
+    const fullYear = currentDate.getFullYear();
 
     let seasonStart;
 
@@ -374,7 +369,7 @@ function calculateWeekInSeason(dateStr, season) {
         // Christmas season starts Dec 24
         seasonStart = new Date(fullYear, 11, 24);
         // If we're in early January, check if we're still in Christmas from previous year
-        if (month === 0 && day <= 6) {
+        if (currentDate.getMonth() === 0 && currentDate.getDate() <= 6) {
           // Still in Christmas season from Dec 24 of previous year
           seasonStart = new Date(fullYear - 1, 11, 24);
         }

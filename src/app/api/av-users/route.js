@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import clientPromise from "@/lib/mongodb";
+import { isOnOrAfter, todayServiceDate } from "@/lib/serviceDate";
 import { recordRotationChange } from "@/lib/avRotationStore";
 import { coreToggleSchema, nameOnlySchema, parseBody } from "@/lib/apiSchemas";
 
@@ -126,10 +127,6 @@ export async function DELETE(request) {
       },
     );
 
-    // Get current date for comparison (set to start of day)
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
     // Clean up any assignments for this user - only remove from FUTURE service dates
     // We preserve past assignments for historical record keeping
     const assignments = await db
@@ -147,13 +144,8 @@ export async function DELETE(request) {
 
     // Update each assignment individually to only clear the specific position
     for (const assignment of assignments) {
-      // Parse the date string (format: "MM/DD/YY")
-      const [month, day, year] = assignment.date.split("/").map(Number);
-      const assignmentDate = new Date(2000 + year, month - 1, day);
-      assignmentDate.setHours(0, 0, 0, 0);
-
       // Only clear if this is a future date (today or later)
-      if (assignmentDate >= today) {
+      if (isOnOrAfter(assignment.date, todayServiceDate())) {
         const updateFields = { lastUpdated: new Date() };
 
         if (assignment.team_member_1 === body.name) {

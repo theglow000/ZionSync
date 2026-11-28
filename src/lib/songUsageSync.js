@@ -7,6 +7,7 @@
  * date's history match its selections exactly.
  */
 import { ObjectId } from "mongodb";
+import { parseServiceDate } from "@/lib/serviceDate";
 
 const HOUR = 3600000;
 
@@ -22,14 +23,16 @@ export const usageDateKey = (dateUsed) => {
 
 // Noon UTC: the convention the server has written since it ran on Vercel
 const storedDate = (dateStr) => {
-  const [m, d, y] = dateStr.split("/").map(Number);
-  return new Date(Date.UTC(2000 + y, m - 1, d, 12));
+  const d = parseServiceDate(dateStr);
+  return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), 12));
 };
 
 // The stored-date window that usageDateKey maps to this service date
 const dayWindow = (dateStr) => {
-  const [m, d, y] = dateStr.split("/").map(Number);
-  const start = new Date(Date.UTC(2000 + y, m - 1, d, 6));
+  const d = parseServiceDate(dateStr);
+  const start = new Date(
+    Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), 6),
+  );
   return { $gte: start, $lt: new Date(start.getTime() + 24 * HOUR) };
 };
 

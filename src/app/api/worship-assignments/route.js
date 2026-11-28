@@ -3,6 +3,7 @@
 import { NextResponse } from "next/server";
 import clientPromise from "@/lib/mongodb";
 import { readJsonBody } from "@/lib/apiSchemas";
+import { byServiceDate, isOnOrAfter } from "@/lib/serviceDate";
 
 // Single formatDate function for consistency
 function formatDate(dateStr) {
@@ -54,15 +55,18 @@ export async function GET(request) {
 
     // Date range query
     if (startDate || endDate) {
-      const query = {};
-      if (startDate) query.date = { $gte: formatDate(startDate) };
-      if (endDate) query.date = { ...query.date, $lte: formatDate(endDate) };
-
-      const assignments = await db
-        .collection("worship_assignments")
-        .find(query)
-        .sort({ date: 1 })
-        .toArray();
+      // M/D/YY strings do not compare as text, so the range is applied here
+      const from = startDate && formatDate(startDate);
+      const to = endDate && formatDate(endDate);
+      const assignments = (
+        await db.collection("worship_assignments").find({}).toArray()
+      )
+        .filter(
+          (a) =>
+            (!from || isOnOrAfter(a.date, from)) &&
+            (!to || isOnOrAfter(to, a.date)),
+        )
+        .sort(byServiceDate());
 
       // Deduplicate assignments by date
       const uniqueAssignments = Array.from(
@@ -83,11 +87,9 @@ export async function GET(request) {
     }
 
     // Get all assignments
-    const assignments = await db
-      .collection("worship_assignments")
-      .find({})
-      .sort({ date: 1 })
-      .toArray();
+    const assignments = (
+      await db.collection("worship_assignments").find({}).toArray()
+    ).sort(byServiceDate());
 
     // Deduplicate assignments by date while preserving all fields
     const uniqueAssignments = Array.from(

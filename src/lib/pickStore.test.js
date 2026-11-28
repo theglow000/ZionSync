@@ -97,6 +97,12 @@ describe("savePicks", () => {
     expect(Object.keys(ss.picks)).toEqual([LINE_B]);
   });
 
+  test("the picks record carries a sortable date", async () => {
+    await save({ [LINE_A]: { songId: String(grace._id) } });
+    const doc = await db.collection("service_songs").findOne({ date: DATE });
+    expect(doc.sortDate).toBe("2026-01-04");
+  });
+
   test("a request claiming another title stores the song's real facts", async () => {
     const r = await save({
       [LINE_A]: {
@@ -362,6 +368,19 @@ describe("saveOrder", () => {
     expect((await details()).elements).toHaveLength(3);
   });
 
+  test("an unreadable date is refused and nothing is written", async () => {
+    const r = await saveOrder(mongo.client, db, {
+      date: "2026-01-11",
+      elements: [{ id: LINE_A, type: "song_hymn", content: "Opening Hymn:" }],
+    });
+    expect(r.status).toBe("invalid");
+    expect(
+      await db
+        .collection("serviceDetails")
+        .countDocuments({ date: "2026-01-11" }),
+    ).toBe(0);
+  });
+
   test("an element without an id is refused", async () => {
     const r = await order([{ type: "liturgy", content: "Greeting" }]);
     expect(r.status).toBe("invalid");
@@ -384,6 +403,7 @@ describe("saveOrder", () => {
       "Opening Hymn: <Awaiting Song Selection>",
     );
     expect(sd.liturgical).toEqual({ season: "epiphany" });
+    expect(sd.sortDate).toBe("2026-01-11");
     expect(
       await db.collection("service_songs").countDocuments({ date: "1/11/26" }),
     ).toBe(0);

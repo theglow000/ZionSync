@@ -1,5 +1,6 @@
 import clientPromise from "@/lib/mongodb";
 import { NextResponse } from "next/server";
+import { isOnOrAfter, todayServiceDate } from "@/lib/serviceDate";
 
 /**
  * GET /api/service-dates?year={year}&upcomingOnly={true|false}
@@ -55,29 +56,10 @@ export async function GET(request) {
 
     // Optional: Filter for upcoming services only
     if (upcomingOnly && services.length > 0) {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-
-      services = services.filter((service) => {
-        try {
-          // Parse date string (format: M/D/YY)
-          const [month, day, yearShort] = service.dateString
-            .split("/")
-            .map((num) => parseInt(num, 10));
-          const fullYear = yearShort < 50 ? 2000 + yearShort : 1900 + yearShort;
-          const serviceDate = new Date(fullYear, month - 1, day);
-          serviceDate.setHours(0, 0, 0, 0);
-
-          return serviceDate >= today;
-        } catch (error) {
-          console.error(
-            "Error parsing service date:",
-            service.dateString,
-            error,
-          );
-          return false;
-        }
-      });
+      const today = todayServiceDate();
+      services = services.filter((service) =>
+        isOnOrAfter(service.dateString, today),
+      );
     }
 
     // Format response for compatibility with components

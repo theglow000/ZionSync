@@ -16,11 +16,12 @@ import { fetchWithTimeout } from "../../lib/api-utils";
 import { classifyLine } from "@/lib/elementClassifier";
 import { assignLineIds, picksWithoutLine } from "@/lib/lineIds";
 import { labelForElement } from "@/lib/serviceElements";
+import { parseServiceDate } from "@/lib/serviceDate";
 
 // Helper functions
-const getSundayInfo = (dateStr) => {
-  const [month, day] = dateStr.split("/");
-  const fullDate = new Date(2025, month - 1, parseInt(day));
+export const getSundayInfo = (dateStr) => {
+  const fullDate = parseServiceDate(dateStr);
+  const day = fullDate.getDate();
   const months = [
     "January",
     "February",
@@ -57,7 +58,7 @@ const getSundayInfo = (dateStr) => {
   return {
     sundayNumber,
     isSunday,
-    formattedDate: `${months[fullDate.getMonth()]} ${day}${nthDay(parseInt(day))}, 2025`,
+    formattedDate: `${months[fullDate.getMonth()]} ${day}${nthDay(day)}, ${fullDate.getFullYear()}`,
     sundayInfo: `${sundayNumber}${nthDay(sundayNumber)} Sunday of the Month`,
   };
 };
@@ -102,7 +103,7 @@ export const songsComingOff = (elements, picks, previousElements = []) => {
   }));
 };
 
-const getDefaultServiceType = (dateStr) => {
+export const getDefaultServiceType = (dateStr) => {
   const { sundayNumber, isSunday } = getSundayInfo(dateStr);
   if (!isSunday) return "no_communion";
   if (sundayNumber === 3) return "communion_potluck";

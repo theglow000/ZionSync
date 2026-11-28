@@ -1,14 +1,26 @@
 /**
  * @jest-environment node
  */
-import { POST } from "./route";
+import { GET, POST } from "./route";
 
 const mockSaveOrder = jest.fn();
 jest.mock("@/lib/pickStore", () => ({
   saveOrder: (...args) => mockSaveOrder(...args),
 }));
 
-const mockClient = { db: () => ({}) };
+const mockFindOne = jest.fn();
+const mockFind = jest.fn();
+const mockWrite = jest.fn();
+const mockCollection = {
+  findOne: (...a) => mockFindOne(...a),
+  find: (...a) => ({ toArray: async () => mockFind(...a) }),
+  updateOne: mockWrite,
+  insertOne: mockWrite,
+  replaceOne: mockWrite,
+  updateMany: mockWrite,
+  bulkWrite: mockWrite,
+};
+const mockClient = { db: () => ({ collection: () => mockCollection }) };
 jest.mock("@/lib/mongodb", () => ({
   __esModule: true,
   // read after this file's top level has run
@@ -87,6 +99,44 @@ describe("POST /api/service-details", () => {
 
   test("a missing date answers 400 without saving", async () => {
     const res = await post({ elements });
+    expect(res.status).toBe(400);
+    expect(mockSaveOrder).not.toHaveBeenCalled();
+  });
+});
+
+describe("GET /api/service-details never writes", () => {
+  beforeEach(() => {
+    mockFindOne.mockReset();
+    mockFind.mockReset();
+    mockWrite.mockReset();
+  });
+  const get = (qs) =>
+    GET(new Request(`http://localhost/api/service-details${qs}`));
+
+  test("one service missing liturgical info is returned as stored", async () => {
+    const stored = { date: "1/4/26", elements: [] };
+    mockFindOne.mockResolvedValue(stored);
+    const res = await get("?date=1/4/26");
+    expect(await res.json()).toEqual(stored);
+    expect(mockWrite).not.toHaveBeenCalled();
+  });
+
+  test("a list with old-style records is returned as stored", async () => {
+    const stored = [{ date: "1/4/26", content: "Opening Hymn:" }];
+    mockFind.mockResolvedValue(stored);
+    const res = await get("?years=2026");
+    expect(await res.json()).toEqual(stored);
+    expect(mockFind.mock.calls[0][0]).toEqual({
+      date: { $regex: "/(26)$" },
+    });
+    expect(mockWrite).not.toHaveBeenCalled();
+  });
+});
+
+describe("POST /api/service-details dates", () => {
+  test("an unreadable date answers 400 without saving", async () => {
+    mockSaveOrder.mockReset();
+    const res = await post({ date: "2026-01-04", elements });
     expect(res.status).toBe(400);
     expect(mockSaveOrder).not.toHaveBeenCalled();
   });

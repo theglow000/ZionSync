@@ -1,3 +1,4 @@
+import { parseServiceDate } from "./serviceDate";
 /**
  * Application-wide Constants
  * Single source of truth for all constant values across the application
@@ -224,9 +225,8 @@ export const getTeamTheme = (team) => {
  * @returns {string} Formatted date
  */
 export const formatServiceDate = (dateStr) => {
-  const [month, day, year] = dateStr.split("/");
-  const fullYear = 2000 + parseInt(year);
-  const date = new Date(fullYear, parseInt(month) - 1, parseInt(day));
+  const date = parseServiceDate(dateStr);
+  if (!date) return dateStr;
   return date.toLocaleDateString("en-US", {
     weekday: "long",
     year: "numeric",

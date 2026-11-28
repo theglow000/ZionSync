@@ -11,13 +11,9 @@ import { AV_LEGACY_ROTATION_MEMBERS, AV_LEGACY_SLOT_1 } from "./constants";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-export const parseServiceDate = (str) => {
-  const [month, day, year] = str.split("/").map(Number);
-  return new Date(2000 + year, month - 1, day);
-};
+import { parseServiceDate, formatServiceDate } from "./serviceDate";
 
-export const formatServiceDate = (date) =>
-  `${date.getMonth() + 1}/${date.getDate()}/${date.getFullYear() % 100}`;
+export { parseServiceDate, formatServiceDate };
 
 // Whole calendar days between two local dates; rounding absorbs DST hours.
 const daysBetween = (from, to) => Math.round((to - from) / DAY_MS);

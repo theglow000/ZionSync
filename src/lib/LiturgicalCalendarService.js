@@ -7,8 +7,15 @@
 
 import { LITURGICAL_SEASONS, MAJOR_FEAST_DAYS } from "./LiturgicalSeasons.js";
 import { validateDate, validateYear } from "./liturgical-validation.js";
+import { parseServiceDate, serviceDateKey } from "./serviceDate.js";
 
 // Cache for expensive calculations
+// Cache key for a date's calendar day where the code runs. toISOString()
+// gives the UTC day, which differs from the local day in the evening in US
+// time and let one day's season be cached under the next day's key.
+const localDayKey = (date) =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+
 const calculationCache = {
   easter: {}, // Cache for Easter dates by year
   seasons: {}, // Cache for season calculations by date
@@ -259,7 +266,7 @@ export function isLentenMidweek(date, ashWednesday, palmSunday) {
  * @returns {string|null} The special day ID or null if not a special day
  */
 export function getSpecialDay(date) {
-  const dateStr = date.toISOString().split("T")[0];
+  const dateStr = localDayKey(date);
 
   // Check cache first
   if (calculationCache.specialDays[dateStr]) {
@@ -455,7 +462,7 @@ export function getCurrentSeason(inputDate) {
   }
 
   // For cache and debug purposes
-  const dateStr = date.toISOString().split("T")[0];
+  const dateStr = localDayKey(date);
   const year = date.getFullYear();
   const month = date.getMonth();
   const day = date.getDate();
@@ -624,16 +631,11 @@ export function clearCache() {
 export function getLiturgicalInfoForService(dateString) {
   try {
     // Parse date string (MM/DD/YY)
-    const [month, day, year] = dateString.split("/").map(Number);
-    const fullYear = 2000 + year; // Convert 2-digit to 4-digit year
-
-    // Create date object
-    const date = new Date(fullYear, month - 1, day);
+    const date = parseServiceDate(dateString);
+    if (!date) throw new Error(`Unreadable service date: ${dateString}`);
 
     // Get date-specific liturgical season and special days
-    const season = getSeasonForDate(
-      `${fullYear}-${month.toString().padStart(2, "0")}-${day.toString().padStart(2, "0")}`,
-    );
+    const season = getSeasonForDate(serviceDateKey(dateString));
     const specialDay = getSpecialDay(date);
 
     // Determine color based on season or special day
@@ -676,8 +678,12 @@ export function getLiturgicalInfoForService(dateString) {
  */
 export function getSeasonForDate(dateString) {
   try {
-    // Convert string date to Date object
-    const date = new Date(dateString);
+    // "YYYY-MM-DD" is read as that calendar day here, not as UTC midnight
+    // (which is the evening before in US time)
+    const ymd = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateString);
+    const date = ymd
+      ? new Date(Number(ymd[1]), Number(ymd[2]) - 1, Number(ymd[3]))
+      : new Date(dateString);
     if (isNaN(date.getTime())) {
       console.error("Invalid date string:", dateString);
       return "UNKNOWN";

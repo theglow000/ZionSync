@@ -17,6 +17,7 @@ import {
   songLineFields,
 } from "@/lib/serviceElements";
 import { syncSongUsageForDate } from "@/lib/songUsageSync";
+import { serviceDateKey } from "@/lib/serviceDate";
 
 const isHexId = (v) =>
   typeof v === "string" && v.length === 24 && ObjectId.isValid(v);
@@ -84,6 +85,7 @@ export async function savePicks(client, db, { date, picks, updatedBy }) {
       {
         $set: {
           date,
+          sortDate: serviceDateKey(date),
           picks: full,
           updatedBy: updatedBy || "",
           timestamp: new Date(),
@@ -138,6 +140,7 @@ export async function savePicks(client, db, { date, picks, updatedBy }) {
 /** The reasons an order of worship cannot be saved, or [] if it can. */
 function orderErrors({ date, elements, loadedLineIds }) {
   if (typeof date !== "string" || !date) return ["Date is required"];
+  if (!serviceDateKey(date)) return [`"${date}" is not a M/D/YY date`];
   if (!Array.isArray(elements)) return ["Elements must be a list"];
   if (
     loadedLineIds !== undefined &&
@@ -219,6 +222,7 @@ export async function saveOrder(
 
     const $set = {
       date,
+      sortDate: serviceDateKey(date),
       content,
       type,
       setting,

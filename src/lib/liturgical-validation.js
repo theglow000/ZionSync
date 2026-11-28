@@ -6,6 +6,7 @@
  */
 
 import { z } from "zod";
+import { parseServiceDate } from "./serviceDate.js";
 
 // Valid liturgical season IDs
 export const VALID_SEASONS = [
@@ -61,10 +62,7 @@ export const dateSchema = z
 
     // Handle MM/DD/YY format
     if (val.includes("/")) {
-      const [month, day, year] = val.split("/").map(Number);
-      const fullYear =
-        year < 50 ? 2000 + year : year < 100 ? 1900 + year : year;
-      return new Date(fullYear, month - 1, day);
+      return parseServiceDate(val) ?? new Date(NaN);
     }
 
     // Handle YYYY-MM-DD format

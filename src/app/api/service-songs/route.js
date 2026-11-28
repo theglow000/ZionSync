@@ -6,6 +6,7 @@ import {
 } from "@/lib/liturgical-validation";
 import { readJsonBody } from "@/lib/apiSchemas";
 import { savePicks } from "@/lib/pickStore";
+import { serviceDateKey } from "@/lib/serviceDate";
 
 // Song history sync and Atlas reads can run past Vercel's 10s default
 export const maxDuration = 60;
@@ -58,13 +59,10 @@ export async function GET(request) {
 const LINE_GONE_MESSAGE =
   "This line was removed by the pastor — your card will reload.";
 
-const SERVICE_DATE = /^\d{1,2}\/\d{1,2}\/\d{2}$/;
-
 // Body: { date, picks: { [lineId]: { songId, notes } }, updatedBy }
 function validatePicksBody(body) {
   // Service identifiers are M/D/YY
-  if (typeof body?.date !== "string" || !SERVICE_DATE.test(body.date))
-    return "date must be a M/D/YY service date";
+  if (!serviceDateKey(body?.date)) return "date must be a M/D/YY service date";
   const picks = body.picks;
   if (!picks || typeof picks !== "object" || Array.isArray(picks))
     return "picks must be an object keyed by line id";

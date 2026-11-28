@@ -1,9 +1,7 @@
 import { NextResponse } from "next/server";
 import clientPromise from "@/lib/mongodb";
-import {
-  liturgicalRequestSchema,
-  createValidationResponse,
-} from "@/lib/liturgical-validation";
+import { createValidationResponse } from "@/lib/liturgical-validation";
+import { serviceDateKey, todayServiceDate } from "@/lib/serviceDate";
 
 export async function GET(request) {
   try {
@@ -23,82 +21,15 @@ export async function GET(request) {
     const client = await clientPromise;
     const db = client.db("church");
 
-    // Get current date with validation
-    const today = new Date();
-    today.setHours(0, 0, 0, 0); // Start of day
-
-    // Parse today's date to MM/DD/YY format for string comparison
-    const todayFormatted = `${today.getMonth() + 1}/${today.getDate()}/${today.getFullYear() % 100}`;
-
-    // Query the serviceDetails collection for upcoming services
-    // This matches your actual collection name from the investigation
-    const allServices = await db
+    // sortDate ("YYYY-MM-DD") sorts correctly, so the database picks the
+    // next services itself instead of the route reading every service.
+    const todayKey = serviceDateKey(todayServiceDate());
+    const upcomingServices = await db
       .collection("serviceDetails")
-      .find({})
+      .find({ sortDate: { $gte: todayKey } })
+      .sort({ sortDate: 1 })
+      .limit(limit)
       .toArray();
-
-    // Filter for dates on or after today - we need to manually compare date strings
-    // because MongoDB can't do proper date comparison when they're stored as strings
-    let upcomingServices = allServices
-      .filter((service) => {
-        // Ensure we have a date
-        if (!service.date) return false;
-
-        // Validate date format using Zod before processing
-        try {
-          liturgicalRequestSchema.shape.date.parse(service.date);
-          // If validation passes, continue with comparison logic
-        } catch (error) {
-          console.warn(
-            `Invalid date format for service: ${service.date} - ${error.message}`,
-          );
-          return false; // Skip services with invalid dates
-        }
-
-        // Parse date strings and convert to comparable format
-        try {
-          const serviceParts = service.date
-            .split("/")
-            .map((p) => parseInt(p, 10));
-          const todayParts = todayFormatted
-            .split("/")
-            .map((p) => parseInt(p, 10));
-
-          // Format: [month, day, year]
-          if (serviceParts.length !== 3 || todayParts.length !== 3)
-            return false;
-
-          // Compare years first
-          if (serviceParts[2] > todayParts[2]) return true;
-          if (serviceParts[2] < todayParts[2]) return false;
-
-          // Years are equal, compare months
-          if (serviceParts[0] > todayParts[0]) return true;
-          if (serviceParts[0] < todayParts[0]) return false;
-
-          // Months are equal, compare days
-          return serviceParts[1] >= todayParts[1];
-        } catch {
-          return false;
-        }
-      })
-      .sort((a, b) => {
-        // Sort by date, converting string dates to comparable values
-        try {
-          const aParts = a.date.split("/").map((p) => parseInt(p, 10));
-          const bParts = b.date.split("/").map((p) => parseInt(p, 10));
-
-          // Compare years first
-          if (aParts[2] !== bParts[2]) return aParts[2] - bParts[2];
-          // Then months
-          if (aParts[0] !== bParts[0]) return aParts[0] - bParts[0];
-          // Then days
-          return aParts[1] - bParts[1];
-        } catch {
-          return 0;
-        }
-      })
-      .slice(0, limit);
 
     // Format the services for the frontend
     const formattedServices = upcomingServices.map((service) => {

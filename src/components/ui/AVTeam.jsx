@@ -20,6 +20,7 @@ import { fetchWithTimeout, apiPost, apiDelete } from "../../lib/api-utils";
 import UserSelectionModal from "./UserSelectionModal";
 import { getRotationCrew, parseServiceDate } from "../../lib/avRotation";
 import AddUserModal from "./AddUserModal";
+import { isOnOrAfter, todayServiceDate } from "@/lib/serviceDate";
 import ServiceTimeModal from "./ServiceTimeModal";
 import {
   getSpecialServiceType,
@@ -173,19 +174,11 @@ const AVTeam = ({ selectedYear, setSelectedYear, availableYears }) => {
 
     // Small delay to ensure DOM is fully rendered
     const timer = setTimeout(() => {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-
       // Find the first date that is today or in the future
-      const currentDateIndex = dates.findIndex((item) => {
-        const [month, day, year] = item.date
-          .split("/")
-          .map((num) => parseInt(num, 10));
-        // Use 2000 + year to match existing codebase pattern
-        const itemDate = new Date(2000 + year, month - 1, day);
-        itemDate.setHours(0, 0, 0, 0);
-        return itemDate >= today;
-      });
+      const today = todayServiceDate();
+      const currentDateIndex = dates.findIndex((item) =>
+        isOnOrAfter(item.date, today),
+      );
 
       if (currentDateIndex !== -1) {
         const currentDate = dates[currentDateIndex].date;
@@ -587,11 +580,7 @@ const AVTeam = ({ selectedYear, setSelectedYear, availableYears }) => {
 
   // Check if date is in the past with useCallback optimization
   const isPastDate = useCallback((dateStr) => {
-    const [month, day, year] = dateStr.split("/").map(Number);
-    const dateToCheck = new Date(2000 + year, month - 1, day);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    return dateToCheck < today;
+    return !isOnOrAfter(dateStr, todayServiceDate());
   }, []);
 
   // Handle user selection from modal with useCallback optimization

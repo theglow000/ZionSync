@@ -24,12 +24,13 @@ import {
 } from "@/lib/serviceElements";
 import { useSongCatalog } from "../../hooks/useSongCatalog";
 import { setUnsavedWork } from "../../lib/updateCheck";
-import { formatServiceDate } from "@/lib/avRotation";
+import { formatServiceDate, parseServiceDate } from "@/lib/serviceDate";
 
 // Songs on this card already sung in the 4 weeks before the service.
 const checkForDuplicateSongs = async (songs, currentDate) => {
   const duplicates = [];
-  const currentServiceDate = new Date(currentDate); // This might be the issue
+  const currentServiceDate = parseServiceDate(currentDate);
+  if (!currentServiceDate) return duplicates;
   for (const song of songs) {
     if (!song?.songId) continue;
 
@@ -486,8 +487,7 @@ const ServiceSongSelector = ({
 
     // If we couldn't get season info from other sources, get it from the date
     try {
-      const [month, day, year] = dateString.split("/").map(Number);
-      const info = getLiturgicalInfo(new Date(2000 + year, month - 1, day));
+      const info = getLiturgicalInfo(parseServiceDate(dateString));
       if (info?.season) {
         return {
           seasonName: info.season.name,
