@@ -4,6 +4,7 @@
 import { ObjectId } from "mongodb";
 import { startMemoryMongo } from "@/tests/helpers/memoryMongo";
 import { ensureIndexes } from "@/lib/dbIndexes";
+import { prepareSong } from "@/lib/songIdentity";
 import {
   createSong,
   updateSong,
@@ -242,6 +243,87 @@ describe("updateSong", () => {
     });
     expect(r.status).toBe("invalid");
   });
+});
+
+describe("updateSong hymn-title rule scope", () => {
+  // A contemporary song sharing a bare title with a hymn (inserted directly:
+  // createSong would have refused or suffixed it).
+  async function seed(author) {
+    await createSong(db, grace);
+    const p = prepareSong({
+      title: "Amazing Grace",
+      type: "contemporary",
+      ...(author && { author }),
+    });
+    const doc = { ...p.song, notes: "", seasonalTags: [], usageCount: 0 };
+    const { insertedId } = await db.collection("songs").insertOne(doc);
+    const id = String(insertedId);
+    await db.collection("song_usage").insertOne({
+      songId: insertedId,
+      title: "Amazing Grace",
+      type: "contemporary",
+      uses: [],
+    });
+    await db.collection("service_songs").insertOne({
+      date: "1/5/26",
+      picks: { ln_aaaaaaaaaaaa: { songId: id, title: "Amazing Grace" } },
+      unplaced: [],
+    });
+    return id;
+  }
+
+  test("tags-only update with an author keeps the bare title everywhere", async () => {
+    const id = await seed("Test Artist");
+    const r = await updateSong(mongo.client, db, id, {
+      seasonalTags: ["advent"],
+    });
+    expect(r.status).toBe("updated");
+    expect(r.song.title).toBe("Amazing Grace");
+    expect(r.song.seasonalTags).toEqual(["advent"]);
+    const ss = await db.collection("service_songs").findOne({});
+    expect(ss.picks.ln_aaaaaaaaaaaa.title).toBe("Amazing Grace");
+    const u = await db
+      .collection("song_usage")
+      .findOne({ type: "contemporary" });
+    expect(u.title).toBe("Amazing Grace");
+  });
+
+  test("tags-only update without an author is saved, not refused", async () => {
+    const id = await seed(null);
+    const r = await updateSong(mongo.client, db, id, {
+      seasonalTags: ["easter"],
+    });
+    expect(r.status).toBe("updated");
+    expect(r.song.title).toBe("Amazing Grace");
+  });
+
+  test("changing the title to a hymn-clashing title still applies the rule", async () => {
+    await createSong(db, {
+      title: "Be Thou My Vision",
+      type: "hymn",
+      hymnal: "cranberry",
+      number: "793",
+    });
+    const id = await seed("Test Artist");
+    const r = await updateSong(mongo.client, db, id, {
+      title: "Be Thou My Vision",
+    });
+    expect(r.status).toBe("updated");
+    expect(r.song.title).toBe("Be Thou My Vision (Test Artist)");
+    const noAuthor = await seedOther();
+    const r2 = await updateSong(mongo.client, db, noAuthor, {
+      title: "Amazing Grace",
+    });
+    expect(r2.status).toBe("invalid");
+  });
+
+  async function seedOther() {
+    const p = prepareSong({ title: "Other Song", type: "contemporary" });
+    const { insertedId } = await db
+      .collection("songs")
+      .insertOne({ ...p.song, notes: "", seasonalTags: [], usageCount: 0 });
+    return String(insertedId);
+  }
 });
 
 describe("setSongLinks", () => {

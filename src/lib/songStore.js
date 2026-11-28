@@ -256,7 +256,19 @@ export async function updateSong(client, db, id, fields) {
     delete merged.number;
     delete merged.tune;
   }
-  const prep = await prepareWithHymnRule(db, merged, _id);
+  // The hymn-title rule is about song identity: skip it unless title, type
+  // or author is actually changing, so unrelated edits never rename/refuse.
+  const incoming = only(fields, ["title", "type", "author"]);
+  const identityChanging = Object.keys(incoming).some(
+    (k) => String(incoming[k] ?? "") !== String(existing[k] ?? ""),
+  );
+  let prep;
+  if (identityChanging) {
+    prep = await prepareWithHymnRule(db, merged, _id);
+  } else {
+    const plain = prepareSong(merged);
+    prep = plain.ok ? { song: plain.song } : { errors: plain.errors };
+  }
   if (prep.errors) return { status: "invalid", errors: prep.errors };
 
   const clash = await db.collection("songs").findOne({
