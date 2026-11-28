@@ -2,6 +2,8 @@ import {
   labelForElement,
   formatSongDetails,
   applyPicksToElements,
+  songLineState,
+  AWAITING_SELECTION,
 } from "./serviceElements.js";
 
 const elements = [
@@ -153,5 +155,33 @@ describe("applyPicksToElements", () => {
 
   test("returns an empty array when elements is missing", () => {
     expect(applyPicksToElements(null, {})).toEqual([]);
+  });
+});
+
+describe("songLineState", () => {
+  test("an unpicked song line waits for the worship team", () => {
+    expect(
+      songLineState({
+        type: "song_hymn",
+        content: `Gathering Song: ${AWAITING_SELECTION}`,
+      }),
+    ).toBe("needs-selection");
+    expect(
+      songLineState({ type: "song_hymn", content: "Gathering Song:" }),
+    ).toBe("needs-selection");
+  });
+
+  test("a picked song line is ready", () => {
+    expect(
+      songLineState({
+        type: "song_hymn",
+        content: "Hymn of the Day: Amazing Grace",
+        selection: { title: "Amazing Grace" },
+      }),
+    ).toBe(true);
+  });
+
+  test("non-song lines are always ready", () => {
+    expect(songLineState({ type: "liturgy", content: "Blessing" })).toBe(true);
   });
 });

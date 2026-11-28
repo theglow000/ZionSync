@@ -16,6 +16,7 @@ import {
   Pencil,
 } from "lucide-react";
 import UserSelectionModal from "./UserSelectionModal";
+import { songLineState } from "@/lib/serviceElements";
 import { useConfirm } from "../../hooks/useConfirm";
 import {
   getSpecialServiceType,
@@ -123,33 +124,7 @@ const MobileServiceCard = ({
     setShowUserSelection(true);
   };
 
-  // Add this helper function near the top of the file
-  const isSongElementFullyLoaded = (element) => {
-    if (element.type !== "song_hymn") return true;
-
-    // If it has selection with title, it's fully loaded
-    if (element.selection?.title) return true;
-
-    // If the content includes only a label with colon and nothing more,
-    // or it shows the placeholder text for Awaiting Song Selection,
-    // then it needs worship team selection
-    const contentParts = element.content?.split(":") || [];
-    if (contentParts.length > 1) {
-      const textAfterColon = contentParts.slice(1).join(":").trim();
-      if (
-        textAfterColon === "" ||
-        textAfterColon === " <Awaiting Song Selection>"
-      ) {
-        return "needs-selection";
-      }
-      // If there's some content after colon but no selection, it might be mid-loading
-      if (textAfterColon && !element.selection?.title) {
-        return false; // Still loading
-      }
-    }
-
-    return true; // Default to fully loaded if we can't determine
-  };
+  const isSongElementFullyLoaded = songLineState;
 
   return (
     <div

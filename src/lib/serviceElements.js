@@ -25,6 +25,24 @@ export function labelForElement(element) {
   return (element?.content || "").split(":")[0].split(" - ")[0].trim();
 }
 
+/**
+ * How the presentation tab shows a song line:
+ *   true              - a song is picked (or the line isn't a song line)
+ *   "needs-selection" - no song picked yet ("Waiting for Worship Team...")
+ *   false             - text after the label but no pick ("Loading...")
+ */
+export function songLineState(element) {
+  if (element?.type !== SELECTABLE_SONG_TYPE) return true;
+  if (element.selection?.title) return true;
+  const parts = (element.content || "").split(":");
+  if (parts.length > 1) {
+    const after = parts.slice(1).join(":").trim();
+    if (after === "" || after === AWAITING_SELECTION) return "needs-selection";
+    return false;
+  }
+  return true;
+}
+
 /** The song text shown after a line's label. */
 export function formatSongDetails(pick) {
   if (pick?.type === "hymn") {
