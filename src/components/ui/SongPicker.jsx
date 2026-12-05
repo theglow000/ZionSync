@@ -93,7 +93,22 @@ const SongPicker = ({ pick, songs, onPick, onClear, onAddNew }) => {
   }
 
   const q = query.trim();
-  const matches = searchSongs(songs || [], q, 8);
+  // Versions of one hymn sit together, lowest number first.
+  const found = searchSongs(songs || [], q, 8);
+  const firstAt = new Map();
+  found.forEach((s, i) => {
+    if (!firstAt.has(versionKey(s))) firstAt.set(versionKey(s), i);
+  });
+  const matches = found
+    .map((s, i) => ({ s, i }))
+    .sort(
+      (a, b) =>
+        firstAt.get(versionKey(a.s)) - firstAt.get(versionKey(b.s)) ||
+        (versionOf(a.s) && versionOf(b.s)
+          ? parseInt(a.s.number, 10) - parseInt(b.s.number, 10)
+          : a.i - b.i),
+    )
+    .map(({ s }) => s);
   const qKey = titleKey(q);
   const showAdd =
     q.length >= 3 && !matches.some((s) => titleKey(s.title) === qKey);

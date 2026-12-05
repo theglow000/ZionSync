@@ -129,6 +129,9 @@ describe("SongPicker", () => {
       expect(row(884)).toHaveTextContent("version 1/2");
       expect(row(885)).toHaveTextContent("version 2/2");
       expect(row(564)).not.toHaveTextContent("version");
+      const order = rows.map((r) => r.textContent.match(/#(\d+)/)?.[1]);
+      expect(order.indexOf("884")).toBeLessThan(order.indexOf("885"));
+      expect(order.indexOf("885") - order.indexOf("884")).toBe(1);
     });
 
     it("labels the picked line too", () => {
