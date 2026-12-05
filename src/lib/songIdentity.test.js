@@ -61,7 +61,7 @@ describe("identity helpers", () => {
         hymnal: "cranberry",
         number: "779",
       }),
-    ).toEqual(["h|cranberry|t|amazinggrace", "h|cranberry|n|779"]);
+    ).toEqual(["h|cranberry|n|779"]);
     expect(
       identityKeys({
         type: "hymn",
@@ -117,7 +117,6 @@ describe("prepareSong", () => {
     expect(song).toMatchObject({
       number: "779",
       author: "J",
-      identity: ["h|cranberry|t|amazinggrace", "h|cranberry|n|779"],
     });
   });
 });

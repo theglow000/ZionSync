@@ -95,4 +95,50 @@ describe("SongPicker", () => {
     fireEvent.change(box(), { target: { value: "way" } });
     expect(screen.getAllByRole("option")[0]).toHaveTextContent(/^Contemporary/);
   });
+
+  describe("two settings of one hymn in a hymnal", () => {
+    const twice = [
+      {
+        _id: "a",
+        title: "Praise God, from Whom All Blessings Flow",
+        type: "hymn",
+        hymnal: "cranberry",
+        number: "885",
+      },
+      {
+        _id: "b",
+        title: "Praise God, from Whom All Blessings Flow",
+        type: "hymn",
+        hymnal: "cranberry",
+        number: "884",
+      },
+      {
+        _id: "c",
+        title: "Praise God, from Whom All Blessings Flow",
+        type: "hymn",
+        hymnal: "green",
+        number: "564",
+      },
+    ];
+
+    it("labels each search result version 1/2, 2/2 by number", () => {
+      render(<SongPicker pick={null} songs={twice} onPick={jest.fn()} />);
+      fireEvent.change(box(), { target: { value: "praise god" } });
+      const rows = screen.getAllByRole("option");
+      const row = (n) => rows.find((r) => r.textContent.includes(`#${n}`));
+      expect(row(884)).toHaveTextContent("version 1/2");
+      expect(row(885)).toHaveTextContent("version 2/2");
+      expect(row(564)).not.toHaveTextContent("version");
+    });
+
+    it("labels the picked line too", () => {
+      render(<SongPicker pick={twice[0]} songs={twice} onPick={jest.fn()} />);
+      expect(screen.getByText("version 2/2")).toBeInTheDocument();
+    });
+
+    it("a hymn printed once has no label", () => {
+      render(<SongPicker pick={twice[2]} songs={twice} onPick={jest.fn()} />);
+      expect(screen.queryByText(/version/)).toBeNull();
+    });
+  });
 });

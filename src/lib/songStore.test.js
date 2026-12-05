@@ -163,7 +163,7 @@ describe("updateSong", () => {
     ).toEqual({ status: "missing" });
   });
 
-  test("renaming to another song's title clashes", async () => {
+  test("two numbers in one hymnal may share a title; a taken number clashes", async () => {
     await createSong(db, grace);
     const b = await createSong(db, {
       title: "Be Thou My Vision",
@@ -171,8 +171,12 @@ describe("updateSong", () => {
       hymnal: "cranberry",
       number: "793",
     });
-    const r = await updateSong(mongo.client, db, String(b.song._id), {
+    const same = await updateSong(mongo.client, db, String(b.song._id), {
       title: "Amazing Grace",
+    });
+    expect(same.status).toBe("updated");
+    const r = await updateSong(mongo.client, db, String(b.song._id), {
+      number: "779",
     });
     expect(r.status).toBe("clash");
     expect(r.song.title).toBe("Amazing Grace!");
@@ -450,7 +454,7 @@ describe("type and field validation", () => {
 });
 
 describe("exists picks the best match", () => {
-  test("two songs match by identity: the one matching most keys wins", async () => {
+  test("a numbered hymn is the song at that hymnal and number", async () => {
     const songs = db.collection("songs");
     await songs.insertMany([
       {
@@ -468,9 +472,8 @@ describe("exists picks the best match", () => {
     ]);
     const r = await createSong(db, grace);
     expect(r.status).toBe("exists");
-    // Tie at one key each? Other matches 1 (number), the title one matches 1:
-    // the title-key match wins the tie.
-    expect(r.song.titleKey).toBe("amazinggrace");
+    // Same title elsewhere in the hymnal is not a match: number 779 is.
+    expect(r.song.titleKey).toBe("other");
   });
 });
 
@@ -716,20 +719,18 @@ describe("songPickDates", () => {
   test("lists the service dates that pick the song, in date order", async () => {
     const id = new ObjectId();
     const other = new ObjectId();
-    await db
-      .collection("service_songs")
-      .insertMany([
-        { date: "12/6/26", picks: { ln_a: { songId: String(id) } } },
-        {
-          date: "11/29/26",
-          picks: {
-            ln_b: { songId: String(other) },
-            ln_c: { songId: String(id) },
-          },
+    await db.collection("service_songs").insertMany([
+      { date: "12/6/26", picks: { ln_a: { songId: String(id) } } },
+      {
+        date: "11/29/26",
+        picks: {
+          ln_b: { songId: String(other) },
+          ln_c: { songId: String(id) },
         },
-        { date: "1/3/27", picks: { ln_d: { songId: String(other) } } },
-        { date: "1/10/27" },
-      ]);
+      },
+      { date: "1/3/27", picks: { ln_d: { songId: String(other) } } },
+      { date: "1/10/27" },
+    ]);
     expect(await songPickDates(db, String(id))).toEqual([
       "11/29/26",
       "12/6/26",

@@ -74,10 +74,12 @@ export function identityKeys(song) {
   const tk = titleKey(song?.title);
   if (song?.type !== "hymn") return [`c|t|${tk}`];
   const hk = titleKey(song.hymnal);
-  const keys = [`h|${hk}|t|${tk}`];
+  // A numbered hymn is its hymnal + number: a hymnal can print the same
+  // title twice (two settings), and those share the title, told apart by
+  // number and "version 1/2" in the picker. Unnumbered hymns go by title.
   const number = normalizeHymnNumber(song.number);
-  if (number) keys.push(`h|${hk}|n|${number}`);
-  return keys;
+  if (number) return [`h|${hk}|n|${number}`];
+  return [`h|${hk}|t|${tk}`];
 }
 
 const trimmed = (v) => (typeof v === "string" ? v.trim() : v);

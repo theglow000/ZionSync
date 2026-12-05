@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { X as XIcon } from "lucide-react";
 import { searchSongs } from "../../lib/songSearch";
 import { titleKey, hymnalLabel } from "../../lib/songIdentity";
@@ -14,6 +14,46 @@ export const pickLabel = (s) =>
     : s.author
       ? `${s.title} — ${s.author}`
       : s.title;
+
+const versionKey = (s) => `${s.hymnal}|${titleKey(s.title)}`;
+
+/**
+ * A hymnal can print one hymn twice (two settings, two numbers, same title).
+ * Returns song -> "version 1/2" (lowest number first), or "" when the
+ * hymnal prints it once.
+ */
+export function versionLabeler(songs) {
+  const groups = new Map();
+  for (const s of songs || []) {
+    if (s.type !== "hymn" || !s.number) continue;
+    const k = versionKey(s);
+    const nums = groups.get(k) || new Set();
+    nums.add(String(s.number));
+    groups.set(k, nums);
+  }
+  const order = new Map();
+  for (const [k, nums] of groups) {
+    if (nums.size < 2) continue;
+    const sorted = [...nums].sort(
+      (a, b) => parseInt(a, 10) - parseInt(b, 10) || a.localeCompare(b),
+    );
+    order.set(k, sorted);
+  }
+  return (s) => {
+    if (!s || s.type !== "hymn" || !s.number) return "";
+    const sorted = order.get(versionKey(s));
+    if (!sorted) return "";
+    const i = sorted.indexOf(String(s.number));
+    return i < 0 ? "" : `version ${i + 1}/${sorted.length}`;
+  };
+}
+
+const VersionNote = ({ label, className = "" }) =>
+  label ? (
+    <span className={`whitespace-nowrap text-sm text-amber-700 ${className}`}>
+      {label}
+    </span>
+  ) : null;
 
 // Same blue/green as the Song Database's type badges. Fixed width so titles
 // line up; on the highlighted (blue) search row the hymn tag turns white so
@@ -35,6 +75,7 @@ export const TypeTag = ({ type, onBlue = false }) => {
 const SongPicker = ({ pick, songs, onPick, onClear, onAddNew }) => {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
+  const versionOf = useMemo(() => versionLabeler(songs), [songs]);
 
   if (pick) {
     return (
@@ -43,6 +84,7 @@ const SongPicker = ({ pick, songs, onPick, onClear, onAddNew }) => {
           <TypeTag type={pick.type} />
         </span>
         <span className="flex-1">{pickLabel(pick)}</span>
+        <VersionNote label={versionOf(pick)} className="mt-0.5" />
         <button type="button" aria-label="Clear song" onClick={onClear}>
           <XIcon size={16} />
         </button>
@@ -114,6 +156,7 @@ const SongPicker = ({ pick, songs, onPick, onClear, onAddNew }) => {
                 <span className="ml-2 text-sm text-gray-500">
                   {songDetail(s)}
                 </span>
+                <VersionNote label={versionOf(s)} className="ml-2" />
               </span>
             </li>
           ))}
