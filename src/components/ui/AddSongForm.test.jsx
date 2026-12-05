@@ -113,6 +113,39 @@ describe("AddSongForm", () => {
   });
 });
 
+describe("contemporary artist", () => {
+  it("needs an artist or 'any version' before saving", () => {
+    setup({ initialTitle: "Silent Night Medley" });
+    fireEvent.click(screen.getByLabelText("Contemporary"));
+    expect(screen.getByText("Save song")).toBeDisabled();
+    fireEvent.change(screen.getByLabelText("Artist"), {
+      target: { value: "Chris Tomlin" },
+    });
+    expect(screen.getByText("Save song")).toBeEnabled();
+  });
+
+  it("saves 'any version' as the artist when the box is ticked", async () => {
+    respond({ status: "created", song: { _id: "9", title: "Go Tell It" } });
+    setup({ initialTitle: "Go Tell It Medley" });
+    fireEvent.click(screen.getByLabelText("Contemporary"));
+    fireEvent.click(screen.getByLabelText(/No specific artist/));
+    expect(screen.getByLabelText("Artist")).toBeDisabled();
+    fireEvent.click(screen.getByText("Save song"));
+    await waitFor(() => expect(global.fetch).toHaveBeenCalled());
+    expect(JSON.parse(global.fetch.mock.calls[0][1].body)).toEqual({
+      title: "Go Tell It Medley",
+      type: "contemporary",
+      author: "any version",
+    });
+  });
+
+  it("a hymn's title still needs a real artist", () => {
+    setup({ initialTitle: "Amazing Grace" });
+    fireEvent.click(screen.getByLabelText("Contemporary"));
+    expect(screen.queryByLabelText(/No specific artist/)).toBeNull();
+  });
+});
+
 it("clears the exists panel when a field changes", async () => {
   respond({ status: "exists", song: songs[0] });
   setup({ initialTitle: "Some Hymn" });
@@ -180,9 +213,12 @@ describe("same contemporary title, different artist", () => {
     expect(screen.queryByText("No, this is a different version")).toBeNull();
   });
 
-  it("no different-version button without a typed artist", async () => {
+  it("no different-version button for 'any version'", async () => {
     respond({ status: "exists", song: wayMaker });
-    typeContemporary("Way Maker");
+    setup({ initialTitle: "Way Maker" });
+    fireEvent.click(screen.getByLabelText("Contemporary"));
+    fireEvent.click(screen.getByLabelText(/No specific artist/));
+    fireEvent.click(screen.getByText("Save song"));
     await screen.findByText("Use this one");
     expect(screen.queryByText("No, this is a different version")).toBeNull();
   });

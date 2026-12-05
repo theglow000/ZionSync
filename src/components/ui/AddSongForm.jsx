@@ -15,6 +15,9 @@ const SAVE_FAILED = "Could not save the song";
 
 // What the add sends: hymns carry their book and number, contemporary songs
 // their artist.
+// Songs many artists sing: the card reads "Silent Night — any version".
+export const ANY_VERSION = "any version";
+
 function songBody(title, type, hymnal, number, author) {
   const body = { title, type };
   if (type === "hymn") {
@@ -34,15 +37,18 @@ const AddSongForm = ({ initialTitle = "", songs, onCreated, onCancel }) => {
   const [otherName, setOtherName] = useState("");
   const [number, setNumber] = useState("");
   const [author, setAuthor] = useState("");
+  const [anyVersion, setAnyVersion] = useState(false);
   const [busy, setBusy] = useState(false);
   const [errors, setErrors] = useState([]);
   const [existing, setExisting] = useState(null);
 
-  const edit = (setter) => (e) => {
-    setter(e.target.value);
-    setErrors([]);
-    setExisting(null);
-  };
+  const edit =
+    (setter, read = (e) => e.target.value) =>
+    (e) => {
+      setter(read(e));
+      setErrors([]);
+      setExisting(null);
+    };
 
   const list = songs || [];
   const cleaned = cleanTitle(title);
@@ -81,16 +87,19 @@ const AddSongForm = ({ initialTitle = "", songs, onCreated, onCancel }) => {
   else if (isMain && !number.trim()) missing = "This hymnal needs a number";
   else if (type === "contemporary" && matchesHymn && !author.trim())
     missing = "Add the artist — a hymn has this title";
+  else if (type === "contemporary" && !author.trim() && !anyVersion)
+    missing = "Add the artist, or tick “any version”";
 
   // Same contemporary title, different artist: the keeper decides whether it
   // is a separate version (saved with the artist in its title), never automatic,
   // so artist spelling differences can't quietly create duplicates.
-  const typedArtist = author.trim();
+  const typedArtist = anyVersion && !matchesHymn ? ANY_VERSION : author.trim();
   const isOtherVersion =
     existing &&
     type === "contemporary" &&
     existing.type !== "hymn" &&
     typedArtist &&
+    typedArtist !== ANY_VERSION &&
     titleKey(existing.author) !== titleKey(typedArtist);
 
   const showResult = (data) => {
@@ -104,7 +113,7 @@ const AddSongForm = ({ initialTitle = "", songs, onCreated, onCancel }) => {
     setBusy(true);
     setErrors([]);
     setExisting(null);
-    const body = songBody(saveTitle, type, hymnalValue, number, author);
+    const body = songBody(saveTitle, type, hymnalValue, number, typedArtist);
     try {
       const res = await fetch("/api/songs", {
         method: "POST",
@@ -218,17 +227,28 @@ const AddSongForm = ({ initialTitle = "", songs, onCreated, onCancel }) => {
       )}
 
       {type === "contemporary" && (
-        <label className="block">
+        <div className="block">
           <span className="text-sm">
             Artist{matchesHymn ? " (required)" : ""}
           </span>
           <input
             aria-label="Artist"
-            className="w-full rounded border px-2 py-1"
-            value={author}
+            className="w-full rounded border px-2 py-1 disabled:bg-gray-100"
+            value={anyVersion && !matchesHymn ? "" : author}
+            disabled={anyVersion && !matchesHymn}
             onChange={edit(setAuthor)}
           />
-        </label>
+          {!matchesHymn && (
+            <label className="mt-1 flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={anyVersion}
+                onChange={edit(setAnyVersion, (e) => e.target.checked)}
+              />
+              No specific artist — any version is fine
+            </label>
+          )}
+        </div>
       )}
 
       {similar.length + byFirstLine.length > 0 && (
