@@ -74,4 +74,25 @@ describe("SongPicker", () => {
     fireEvent.click(screen.getByLabelText("Clear song"));
     expect(onClear).toHaveBeenCalled();
   });
+
+  it("tags a picked song as Hymn or Contemporary", () => {
+    const { unmount } = render(
+      <SongPicker pick={songs[0]} songs={songs} onPick={jest.fn()} />,
+    );
+    expect(screen.getByText("Hymn")).toBeInTheDocument();
+    unmount();
+    render(<SongPicker pick={songs[2]} songs={songs} onPick={jest.fn()} />);
+    expect(screen.getByText("Contemporary")).toBeInTheDocument();
+  });
+
+  it("tags every search result with its type", () => {
+    setup();
+    fireEvent.change(box(), { target: { value: "a" } });
+    fireEvent.change(box(), { target: { value: "am" } });
+    const rows = screen.getAllByRole("option");
+    expect(rows[0]).toHaveTextContent(/^Hymn/);
+    expect(rows[1]).toHaveTextContent(/^Hymn/);
+    fireEvent.change(box(), { target: { value: "way" } });
+    expect(screen.getAllByRole("option")[0]).toHaveTextContent(/^Contemporary/);
+  });
 });

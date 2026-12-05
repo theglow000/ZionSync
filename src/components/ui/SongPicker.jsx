@@ -15,14 +15,34 @@ export const pickLabel = (s) =>
       ? `${s.title} — ${s.author}`
       : s.title;
 
+// Same blue/green as the Song Database's type badges. Fixed width so titles
+// line up; on the highlighted (blue) search row the hymn tag turns white so
+// it stays visible.
+export const TypeTag = ({ type, onBlue = false }) => {
+  const isHymn = type === "hymn";
+  const color = isHymn
+    ? `${onBlue ? "bg-white" : "bg-blue-100"} text-blue-700`
+    : "bg-green-100 text-green-700";
+  return (
+    <span
+      className={`inline-block w-24 flex-shrink-0 rounded-full py-0.5 text-center text-xs font-semibold ${color}`}
+    >
+      {isHymn ? "Hymn" : "Contemporary"}
+    </span>
+  );
+};
+
 const SongPicker = ({ pick, songs, onPick, onClear, onAddNew }) => {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
 
   if (pick) {
     return (
-      <div className="flex items-center justify-between gap-2 rounded border px-2 py-1">
-        <span>{pickLabel(pick)}</span>
+      <div className="flex items-start gap-2 rounded border px-2 py-1">
+        <span className="mt-0.5 flex">
+          <TypeTag type={pick.type} />
+        </span>
+        <span className="flex-1">{pickLabel(pick)}</span>
         <button type="button" aria-label="Clear song" onClick={onClear}>
           <XIcon size={16} />
         </button>
@@ -80,15 +100,20 @@ const SongPicker = ({ pick, songs, onPick, onClear, onAddNew }) => {
               key={s._id || `${s.title}-${i}`}
               role="option"
               aria-selected={i === active}
-              className={`cursor-pointer px-2 py-1 ${i === active ? "bg-blue-100" : ""}`}
+              className={`flex cursor-pointer items-start gap-2 px-2 py-1 ${i === active ? "bg-blue-100" : ""}`}
               onMouseDown={(e) => {
                 e.preventDefault();
                 choose(i);
               }}
             >
-              <span className="font-medium">{s.title}</span>
-              <span className="ml-2 text-sm text-gray-500">
-                {songDetail(s)}
+              <span className="mt-0.5 flex">
+                <TypeTag type={s.type} onBlue={i === active} />
+              </span>
+              <span>
+                <span className="font-medium">{s.title}</span>
+                <span className="ml-2 text-sm text-gray-500">
+                  {songDetail(s)}
+                </span>
               </span>
             </li>
           ))}
