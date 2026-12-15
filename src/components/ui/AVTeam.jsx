@@ -47,6 +47,10 @@ const AVTeam = ({ selectedYear, setSelectedYear, availableYears }) => {
   const [showServiceTimeModal, setShowServiceTimeModal] = useState(false);
   const [serviceTimeForDate, setServiceTimeForDate] = useState({}); // Stores service times for dates: { "12/24/25": ["3:00 PM", "7:00 PM"] }
   const [rotationEpochs, setRotationEpochs] = useState([]); // Core rotation history, see lib/avRotation.js
+  // Without the rotation, every Sunday would show the old fixed rotation as
+  // if it were real, so a failed load shows an error instead.
+  const [loadError, setLoadError] = useState(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
 
   // Refs for auto-scrolling to current date (consolidated for both views)
   const dateRefs = React.useRef({});
@@ -136,6 +140,8 @@ const AVTeam = ({ selectedYear, setSelectedYear, availableYears }) => {
   useEffect(() => {
     if (!selectedYear) return;
 
+    // A slow answer for the previous year must not replace this year's
+    let cancelled = false;
     const fetchDates = async () => {
       setDatesLoading(true);
       try {
@@ -143,6 +149,7 @@ const AVTeam = ({ selectedYear, setSelectedYear, availableYears }) => {
           `/api/service-dates?year=${selectedYear}&upcomingOnly=false`,
         );
 
+        if (cancelled) return;
         if (!response.ok) {
           if (response.status === 404) {
             handleError(
@@ -159,17 +166,22 @@ const AVTeam = ({ selectedYear, setSelectedYear, availableYears }) => {
         }
 
         const fetchedDates = await response.json();
+        if (cancelled) return;
         setDates(fetchedDates);
       } catch (error) {
+        if (cancelled) return;
         console.error("Error fetching dates for year:", selectedYear, error);
         handleError(error, "Error loading service dates");
         setDates([]);
       } finally {
-        setDatesLoading(false);
+        if (!cancelled) setDatesLoading(false);
       }
     };
 
     fetchDates();
+    return () => {
+      cancelled = true;
+    };
   }, [selectedYear, handleError]);
 
   // Auto-scroll to current date when dates are loaded
@@ -213,6 +225,7 @@ const AVTeam = ({ selectedYear, setSelectedYear, availableYears }) => {
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true);
+      setLoadError(null);
       try {
         // Fetch assignments first: this request seeds the rotation and core
         // flags on first run, so users fetched before it would be stale
@@ -269,14 +282,16 @@ const AVTeam = ({ selectedYear, setSelectedYear, availableYears }) => {
         }
       } catch (error) {
         console.error("Error fetching data:", error);
-        handleError(error, "Error loading data");
+        setLoadError(
+          "The A/V schedule didn't load, so the rotation can't be shown.",
+        );
       } finally {
         setIsLoading(false);
       }
     };
 
     fetchData();
-  }, []);
+  }, [loadAttempt]);
 
   // Handle user signup with useCallback optimization
   const handleSignup = useCallback(
@@ -472,6 +487,7 @@ const AVTeam = ({ selectedYear, setSelectedYear, availableYears }) => {
   const handleRemoveServiceTime = useCallback(
     async (date, serviceTime) => {
       const key = getAssignmentKey(date, serviceTime);
+      const previousAssignment = assignments[key];
 
       // Remove from state
       setServiceTimeForDate((prev) => {
@@ -489,21 +505,30 @@ const AVTeam = ({ selectedYear, setSelectedYear, availableYears }) => {
         return rest;
       });
 
-      // Delete from database if assignment exists
+      // Delete from the database (answers 200 even when nothing was saved
+      // for that time yet). On failure, put the time and its crew back.
       try {
-        await fetchWithTimeout(API_ENDPOINTS.AV_TEAM, {
+        const response = await fetchWithTimeout(API_ENDPOINTS.AV_TEAM, {
           method: "DELETE",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ date, serviceTime }),
         });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
       } catch (error) {
         console.error("Error deleting service time assignment:", error);
-        // Non-critical error - assignment may not exist in DB yet
+        setServiceTimeForDate((prev) => ({
+          ...prev,
+          [date]: [...new Set([...(prev[date] || []), serviceTime])].sort(),
+        }));
+        if (previousAssignment)
+          setAssignments((prev) => ({ ...prev, [key]: previousAssignment }));
+        handleError(error, `Couldn't remove ${serviceTime} — try again.`);
+        return;
       }
 
       handleSuccess(`Service time ${serviceTime} removed from ${date}`);
     },
-    [getAssignmentKey, handleSuccess],
+    [assignments, getAssignmentKey, handleSuccess, handleError],
   );
 
   // Handle assignment updates with useCallback optimization
@@ -955,7 +980,21 @@ const AVTeam = ({ selectedYear, setSelectedYear, availableYears }) => {
         {/* Scrollable Content Section */}
         <div className="flex-1 overflow-hidden">
           <CardContent className="h-full p-0">
-            {isLoading || datesLoading ? (
+            {loadError ? (
+              <div
+                role="alert"
+                className="flex flex-col items-center justify-center h-64 gap-3 text-center"
+              >
+                <p className="text-gray-800">{loadError}</p>
+                <button
+                  type="button"
+                  onClick={() => setLoadAttempt((n) => n + 1)}
+                  className="px-4 py-2 rounded bg-red-700 text-white"
+                >
+                  Retry
+                </button>
+              </div>
+            ) : isLoading || datesLoading ? (
               <LoadingSpinner
                 message={
                   datesLoading

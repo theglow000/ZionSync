@@ -284,6 +284,8 @@ const SignupSheet = ({
     // Don't fetch if no year selected yet
     if (!selectedYear) return;
 
+    // A slow answer for the previous year must not replace this year's
+    let cancelled = false;
     const fetchDates = async () => {
       setDatesLoading(true);
       try {
@@ -291,6 +293,7 @@ const SignupSheet = ({
           `/api/service-dates?year=${selectedYear}&upcomingOnly=false`,
         );
 
+        if (cancelled) return;
         if (!response.ok) {
           if (response.status === 404) {
             // Year not generated yet
@@ -308,17 +311,22 @@ const SignupSheet = ({
         }
 
         const fetchedDates = await response.json();
+        if (cancelled) return;
         setDates(fetchedDates);
       } catch (error) {
+        if (cancelled) return;
         console.error("Error fetching dates for year:", selectedYear, error);
         handleError(error, "Error loading service dates");
         setDates([]);
       } finally {
-        setDatesLoading(false);
+        if (!cancelled) setDatesLoading(false);
       }
     };
 
     fetchDates();
+    return () => {
+      cancelled = true;
+    };
   }, [selectedYear, handleError]);
 
   // Auto-scroll to current date when dates are loaded
