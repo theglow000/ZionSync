@@ -4,7 +4,13 @@
  * This script generates service dates algorithmically and stores them
  * in the serviceCalendar collection. Run this to replace hardcoded DATES_2025.
  *
- * Usage: node src/scripts/seed-service-calendar.js
+ * Writes to the "zionsync" database (the app reads "church"), and replaces
+ * any stored 2025 calendar, so it never writes without being asked:
+ *
+ *   Dry run (default, writes nothing):
+ *     node src/scripts/seed-service-calendar.js
+ *   Apply (a stored 2025 calendar is first saved to <dir> and read back):
+ *     node src/scripts/seed-service-calendar.js --apply --backup-dir <dir>
  */
 
 import dotenv from "dotenv";
@@ -17,11 +23,39 @@ const __dirname = dirname(__filename);
 const envPath = join(__dirname, "../../.env.local");
 dotenv.config({ path: envPath });
 
+import fs from "fs";
+import { BSON } from "mongodb";
 import clientPromise from "../lib/mongodb.js";
 import { generateServicesForYear } from "../lib/ServiceGenerator.js";
 
+const argv = process.argv.slice(2);
+const APPLY = argv.includes("--apply");
+const backupDirArg = argv.includes("--backup-dir")
+  ? argv[argv.indexOf("--backup-dir") + 1]
+  : null;
+
+// Saves the stored calendar as canonical EJSON and checks it reads back
+// identically before anything is deleted.
+function backUp(doc, dir) {
+  fs.mkdirSync(dir, { recursive: true });
+  const file = join(
+    dir,
+    `serviceCalendar-2025-${new Date().toISOString().replace(/[:.]/g, "-")}.json`,
+  );
+  const text = BSON.EJSON.stringify(doc, { relaxed: false });
+  fs.writeFileSync(file, text);
+  const back = BSON.EJSON.parse(fs.readFileSync(file, "utf8"), {
+    relaxed: false,
+  });
+  if (BSON.EJSON.stringify(back, { relaxed: false }) !== text)
+    throw new Error(`Backup ${file} did not read back identically`);
+  return file;
+}
+
 async function seedServiceCalendar() {
-  console.log("🌱 Seeding Service Calendar Database...\n");
+  console.log(
+    `🌱 Seeding Service Calendar Database (${APPLY ? "APPLY" : "dry run"})...\n`,
+  );
 
   try {
     // Connect to database
@@ -59,8 +93,24 @@ async function seedServiceCalendar() {
     // Check if 2025 already exists
     const existing = await serviceCalendarCollection.findOne({ year: 2025 });
 
+    if (!APPLY) {
+      console.log(
+        `\nDry run: would ${existing ? "replace the stored" : "insert a"} 2025 calendar (${yearData.services.length} services). Nothing was written.`,
+      );
+      console.log("Re-run with --apply --backup-dir <dir> to write.");
+      return;
+    }
+
     if (existing) {
-      console.log("\n⚠️  2025 already exists in database");
+      if (!backupDirArg) {
+        console.error(
+          "\n❌ 2025 already exists: --backup-dir <dir> is required to replace it.",
+        );
+        process.exitCode = 1;
+        return;
+      }
+      const file = backUp(existing, backupDirArg);
+      console.log(`\n⚠️  2025 already exists; backed up to ${file}`);
       console.log("   Deleting old data...");
       await serviceCalendarCollection.deleteOne({ year: 2025 });
     }
@@ -179,7 +229,7 @@ async function seedServiceCalendar() {
     process.exit(1);
   } finally {
     // Close connection
-    process.exit(0);
+    process.exit(process.exitCode || 0);
   }
 }
 
