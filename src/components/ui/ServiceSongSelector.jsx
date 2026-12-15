@@ -184,6 +184,11 @@ const ServiceSongSelector = ({
   const [savedPicks, setSavedPicks] = useState({});
   const [pickFacts, setPickFacts] = useState({});
   const [isLoading, setIsLoading] = useState(false);
+  // Save stays off until this date's picks have loaded: saving an empty,
+  // unloaded card would clear the date's other songs.
+  const [picksLoaded, setPicksLoaded] = useState(false);
+  const [loadError, setLoadError] = useState(null);
+  const loadRequest = useRef(0);
   const [isSaving, setIsSaving] = useState(false);
   // Every service's current picks, for each card's "Last sung" line.
   // null until loaded, so cards don't flash "No earlier record".
@@ -213,19 +218,28 @@ const ServiceSongSelector = ({
   }, []);
 
   const loadCardPicks = useCallback(async () => {
+    const request = ++loadRequest.current;
     setIsLoading(true);
+    setPicksLoaded(false);
+    setLoadError(null);
     try {
       const response = await fetchWithTimeout(
         `/api/service-songs?date=${date}`,
       );
       if (!response.ok) throw new Error("Failed to fetch selections");
       const data = await response.json();
+      if (request !== loadRequest.current) return; // a newer load is running
       // `unplaced` is never shown on the card
       applyServerPicks(data?.picks);
+      setPicksLoaded(true);
     } catch (error) {
+      if (request !== loadRequest.current) return;
       Logger.error("Failed to fetch selections:", error);
+      setLoadError(
+        "This service's songs didn't load, so they can't be changed yet.",
+      );
     } finally {
-      setIsLoading(false);
+      if (request === loadRequest.current) setIsLoading(false);
     }
   }, [date, applyServerPicks]);
 
@@ -318,6 +332,13 @@ const ServiceSongSelector = ({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!picksLoaded) {
+      showAlertMessage(
+        "This service's songs haven't loaded yet — nothing was saved.",
+        "error",
+      );
+      return;
+    }
     setIsSaving(true);
 
     try {
@@ -365,7 +386,14 @@ const ServiceSongSelector = ({
       const response = await fetchWithTimeout("/api/service-songs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ date, picks, updatedBy: currentUser?.name }),
+        body: JSON.stringify({
+          date,
+          picks,
+          // What this card loaded: the server refuses the save if someone
+          // else has changed the date's songs since.
+          expectedPicks: savedPicks,
+          updatedBy: currentUser?.name,
+        }),
       });
       const result = await response.json().catch(() => ({}));
 
@@ -730,6 +758,20 @@ const ServiceSongSelector = ({
                 <div className="flex justify-center py-4">
                   <LoadingSpinner size="md" className="border-purple-700" />
                 </div>
+              ) : loadError ? (
+                <div
+                  role="alert"
+                  className="flex items-center gap-2 rounded border border-red-200 bg-red-50 p-2 text-sm text-red-800"
+                >
+                  <span>{loadError}</span>
+                  <button
+                    type="button"
+                    onClick={loadCardPicks}
+                    className="font-medium underline"
+                  >
+                    Retry
+                  </button>
+                </div>
               ) : (
                 <>
                   {catalogError && (
@@ -776,9 +818,9 @@ const ServiceSongSelector = ({
                   <div className="flex justify-end">
                     <button
                       type="submit"
-                      disabled={isSaving}
+                      disabled={isSaving || !picksLoaded}
                       className={`px-3 py-1 text-sm bg-purple-700 text-white rounded hover:bg-purple-800 
-                      ${isSaving ? "opacity-50 cursor-not-allowed" : ""}`}
+                      ${isSaving || !picksLoaded ? "opacity-50 cursor-not-allowed" : ""}`}
                     >
                       {isSaving ? "Saving..." : "Save Songs"}
                     </button>

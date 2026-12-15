@@ -53,8 +53,16 @@ beforeEach(async () => {
   });
 });
 
-const save = (picks) =>
-  savePicks(mongo.client, db, { date: DATE, picks, updatedBy: "Tester" });
+// Saves from a card that loaded the date's current picks
+const storedPicks = async () =>
+  (await db.collection("service_songs").findOne({ date: DATE }))?.picks || {};
+const save = async (picks) =>
+  savePicks(mongo.client, db, {
+    date: DATE,
+    picks,
+    expectedPicks: await storedPicks(),
+    updatedBy: "Tester",
+  });
 const details = () => db.collection("serviceDetails").findOne({ date: DATE });
 const lineById = async (id) =>
   (await details()).elements.find((el) => el.id === id);
@@ -205,6 +213,7 @@ describe("savePicks", () => {
     const r = await savePicks(mongo.client, brokenDb, {
       date: DATE,
       picks: { [LINE_A]: { songId: String(grace._id) } },
+      expectedPicks: {},
       updatedBy: "Tester",
     });
     expect(r.status).toBe("saved");
@@ -213,6 +222,75 @@ describe("savePicks", () => {
     );
     expect(spy).toHaveBeenCalled();
     spy.mockRestore();
+  });
+});
+
+describe("savePicks stale-card check", () => {
+  test("a card that loaded before someone else saved is refused and nothing is written", async () => {
+    const loaded = await storedPicks(); // both cards open on an empty date
+    await savePicks(mongo.client, db, {
+      date: DATE,
+      picks: { [LINE_A]: { songId: String(grace._id), notes: "v1-3" } },
+      expectedPicks: loaded,
+      updatedBy: "Ann",
+    });
+    const r = await savePicks(mongo.client, db, {
+      date: DATE,
+      picks: { [LINE_B]: { songId: String(shine._id) } },
+      expectedPicks: loaded,
+      updatedBy: "Bob",
+    });
+    expect(r).toEqual({ status: "stale" });
+    const stored = await storedPicks();
+    expect(Object.keys(stored)).toEqual([LINE_A]);
+    expect(stored[LINE_A].notes).toBe("v1-3");
+    expect((await lineById(LINE_B)).selection ?? null).toBeNull();
+  });
+
+  test("a notes-only change by someone else also counts", async () => {
+    await save({ [LINE_A]: { songId: String(grace._id), notes: "" } });
+    const loaded = await storedPicks();
+    await save({ [LINE_A]: { songId: String(grace._id), notes: "v1" } });
+    const r = await savePicks(mongo.client, db, {
+      date: DATE,
+      picks: { [LINE_A]: { songId: String(shine._id) } },
+      expectedPicks: loaded,
+      updatedBy: "Bob",
+    });
+    expect(r.status).toBe("stale");
+  });
+
+  test("an empty, never-loaded card cannot wipe the date's picks", async () => {
+    await save({ [LINE_A]: { songId: String(grace._id) } });
+    const r = await savePicks(mongo.client, db, {
+      date: DATE,
+      picks: {},
+      expectedPicks: {},
+      updatedBy: "Bob",
+    });
+    expect(r.status).toBe("stale");
+    expect(Object.keys(await storedPicks())).toEqual([LINE_A]);
+  });
+
+  test("a save without expectedPicks (a tab from before this check) is refused", async () => {
+    const r = await savePicks(mongo.client, db, {
+      date: DATE,
+      picks: { [LINE_A]: { songId: String(grace._id) } },
+      updatedBy: "Old tab",
+    });
+    expect(r.status).toBe("stale");
+    expect(await storedPicks()).toEqual({});
+  });
+
+  test("an unchanged date saves; notes compare trimmed", async () => {
+    await save({ [LINE_A]: { songId: String(grace._id), notes: "v1 " } });
+    const r = await savePicks(mongo.client, db, {
+      date: DATE,
+      picks: { [LINE_A]: { songId: String(grace._id), notes: "v2" } },
+      expectedPicks: { [LINE_A]: { songId: String(grace._id), notes: " v1" } },
+      updatedBy: "Ann",
+    });
+    expect(r.status).toBe("saved");
   });
 });
 

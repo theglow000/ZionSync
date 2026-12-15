@@ -82,13 +82,26 @@ export async function POST(request) {
         { songId: p.songId, notes: p.notes || "" },
       ]),
     );
+    // What was just read is what this save expects: a save by someone else
+    // in between makes savePicks refuse instead of undoing theirs.
+    const expectedPicks = { ...picks };
     picks[lineId] = { songId, notes: "" };
 
     const result = await savePicks(client, db, {
       date: serviceDate,
       picks,
+      expectedPicks,
       updatedBy: typeof updatedBy === "string" ? updatedBy : "",
     });
+    if (result.status === "stale") {
+      return NextResponse.json(
+        {
+          message:
+            "Someone else changed this service's songs at the same moment — please try again.",
+        },
+        { status: 409 },
+      );
+    }
     if (result.status === "line-gone") {
       return NextResponse.json({ message: LINE_GONE_MESSAGE }, { status: 409 });
     }

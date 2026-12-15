@@ -58,14 +58,23 @@ export async function GET(request) {
 
 const LINE_GONE_MESSAGE =
   "This line was removed by the pastor — your card will reload.";
+const STALE_PICKS_MESSAGE =
+  "Someone else changed this service's songs since you opened it — your card will reload with their changes.";
 
-// Body: { date, picks: { [lineId]: { songId, notes } }, updatedBy }
+// Body: { date, picks: { [lineId]: { songId, notes } },
+//   expectedPicks: (the picks the card loaded, same shape), updatedBy }
 function validatePicksBody(body) {
   // Service identifiers are M/D/YY
   if (!serviceDateKey(body?.date)) return "date must be a M/D/YY service date";
   const picks = body.picks;
   if (!picks || typeof picks !== "object" || Array.isArray(picks))
     return "picks must be an object keyed by line id";
+  const expected = body.expectedPicks;
+  if (
+    expected != null &&
+    (typeof expected !== "object" || Array.isArray(expected))
+  )
+    return "expectedPicks must be an object keyed by line id";
   for (const [lineId, pick] of Object.entries(picks)) {
     if (typeof pick?.songId !== "string" || !pick.songId)
       return `The pick for line ${lineId} needs a songId`;
@@ -92,9 +101,15 @@ export async function POST(request) {
     const result = await savePicks(client, db, {
       date: body.date,
       picks: body.picks,
+      expectedPicks: body.expectedPicks,
       updatedBy: typeof body.updatedBy === "string" ? body.updatedBy : "",
     });
 
+    if (result.status === "stale")
+      return NextResponse.json(
+        { error: STALE_PICKS_MESSAGE, stale: true },
+        { status: 409 },
+      );
     if (result.status === "line-gone")
       return NextResponse.json(
         { error: LINE_GONE_MESSAGE, lineIds: result.lineIds },

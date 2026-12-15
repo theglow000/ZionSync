@@ -44,7 +44,12 @@ describe("POST /api/service-songs", () => {
   test("saves picks by line id and song id", async () => {
     const picks = { [LINE]: { songId: SONG, notes: "Verse 1" } };
     mockSavePicks.mockResolvedValue({ status: "saved", picks: { [LINE]: {} } });
-    const res = await post({ date: "1/4/26", picks, updatedBy: "Tester" });
+    const res = await post({
+      date: "1/4/26",
+      picks,
+      expectedPicks: {},
+      updatedBy: "Tester",
+    });
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({
       status: "saved",
@@ -53,8 +58,28 @@ describe("POST /api/service-songs", () => {
     expect(mockSavePicks).toHaveBeenCalledWith(mockClient, expect.anything(), {
       date: "1/4/26",
       picks,
+      expectedPicks: {},
       updatedBy: "Tester",
     });
+  });
+
+  test("a stale card answers 409 with the someone-else-changed message", async () => {
+    mockSavePicks.mockResolvedValue({ status: "stale" });
+    const res = await post({
+      date: "1/4/26",
+      picks: {},
+      expectedPicks: {},
+    });
+    expect(res.status).toBe(409);
+    const body = await res.json();
+    expect(body.stale).toBe(true);
+    expect(body.error).toMatch(/Someone else changed/);
+  });
+
+  test("expectedPicks that is not an object answers 400", async () => {
+    const res = await post({ date: "1/4/26", picks: {}, expectedPicks: [] });
+    expect(res.status).toBe(400);
+    expect(mockSavePicks).not.toHaveBeenCalled();
   });
 
   test("a removed line answers 409 with the plain message", async () => {

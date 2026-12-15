@@ -34,13 +34,47 @@ const pickFromSong = (song, notes) => ({
 
 const sameFields = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
+// { lineId: "songId|notes" } for comparing two sets of picks
+const pickKeys = (picks) =>
+  Object.fromEntries(
+    Object.entries(picks || {})
+      .filter(([, p]) => p?.songId)
+      .map(([lineId, p]) => [
+        lineId,
+        `${String(p.songId)}|${String(p.notes ?? "").trim()}`,
+      ]),
+  );
+
+/** True when both hold the same songs and notes on the same lines. */
+export function samePickSet(a, b) {
+  const ka = pickKeys(a);
+  const kb = pickKeys(b);
+  const lines = Object.keys(ka);
+  return (
+    lines.length === Object.keys(kb).length &&
+    lines.every((lineId) => ka[lineId] === kb[lineId])
+  );
+}
+
 /**
- * @param {{ date: string, picks: { [lineId]: { songId, notes } }, updatedBy }} input
+ * @param {{ date: string, picks: { [lineId]: { songId, notes } },
+ *   expectedPicks: { [lineId]: { songId, notes } }, updatedBy }} input
  *   `picks` is the date's full set: a song line not in it goes back to awaiting.
+ *   `expectedPicks` is the set the caller loaded. If the stored picks differ
+ *   (someone else saved, or the pastor removed a picked line, since then),
+ *   nothing is written and "stale" comes back, so two people never silently
+ *   undo each other. A caller that sends no `expectedPicks` (a tab opened
+ *   before this check existed) is treated as stale.
  * @returns {{ status: "saved", picks } | { status: "line-gone", lineIds }
- *   | { status: "unknown-song", songIds }}
+ *   | { status: "unknown-song", songIds } | { status: "stale" }}
  */
-export async function savePicks(client, db, { date, picks, updatedBy }) {
+export async function savePicks(
+  client,
+  db,
+  { date, picks, expectedPicks, updatedBy },
+) {
+  if (!expectedPicks || typeof expectedPicks !== "object")
+    return { status: "stale" };
   const requested = Object.entries(picks || {});
   const songIds = [...new Set(requested.map(([, p]) => p?.songId))];
   let full = {};
@@ -49,6 +83,11 @@ export async function savePicks(client, db, { date, picks, updatedBy }) {
   // removed by the pastor between them makes the transaction retry, not
   // misplace.
   const result = await withTransaction(client, async (session) => {
+    const stored = await db
+      .collection("service_songs")
+      .findOne({ date }, { session, projection: { picks: 1 } });
+    if (!samePickSet(stored?.picks, expectedPicks)) return { status: "stale" };
+
     const songs = await db
       .collection("songs")
       .find(

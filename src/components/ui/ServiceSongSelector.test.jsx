@@ -175,6 +175,10 @@ describe("ServiceSongSelector on picks", () => {
         ln_day000000000: { songId: C, notes: "" },
         ln_send00000000: { songId: B, notes: "Verse 1 only" },
       },
+      expectedPicks: {
+        ln_open00000000: { songId: A, notes: "" },
+        ln_send00000000: { songId: B, notes: "Verse 1 only" },
+      },
       updatedBy: "Ben",
     });
     await screen.findByText("Songs saved successfully");
@@ -227,6 +231,75 @@ describe("ServiceSongSelector on picks", () => {
       ),
     ).toBeInTheDocument();
     await waitFor(() => expect(loads()).toBe(2));
+  });
+
+  test("a failed picks load shows an error, offers Retry, and never saves", async () => {
+    let loads = 0;
+    const normal = fetchWithTimeout.getMockImplementation();
+    fetchWithTimeout.mockImplementation(async (url, options) => {
+      if (url.startsWith("/api/service-songs?date=")) {
+        loads += 1;
+        if (loads === 1) return ok({ error: "timeout" }, 504);
+      }
+      return normal(url, options);
+    });
+    renderCard();
+    expect(
+      await screen.findByText(/songs didn.t load, so they can.t be changed/),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Save Songs")).toBeNull();
+    expect(savePost()).toBeUndefined();
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    expect(
+      await screen.findByText("Amazing Grace #779 (Cranberry)"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Save Songs")).not.toBeDisabled();
+  });
+
+  test("Save stays off while the picks are loading", async () => {
+    let release;
+    const normal = fetchWithTimeout.getMockImplementation();
+    fetchWithTimeout.mockImplementation(async (url, options) => {
+      if (url.startsWith("/api/service-songs?date="))
+        await new Promise((r) => {
+          release = r;
+        });
+      return normal(url, options);
+    });
+    renderCard();
+    expect(screen.queryByText("Save Songs")).toBeNull();
+    await waitFor(() => expect(release).toBeDefined());
+    release();
+    expect(await screen.findByText("Save Songs")).not.toBeDisabled();
+  });
+
+  test("someone else's change answers 409: the message shows and the card reloads", async () => {
+    const normal = fetchWithTimeout.getMockImplementation();
+    fetchWithTimeout.mockImplementation(async (url, options) => {
+      if (url === "/api/service-songs" && options?.method === "POST")
+        return ok(
+          {
+            error:
+              "Someone else changed this service's songs since you opened it — your card will reload with their changes.",
+            stale: true,
+          },
+          409,
+        );
+      return normal(url, options);
+    });
+    renderCard();
+    await screen.findByText("Amazing Grace #779 (Cranberry)");
+    fireEvent.click(screen.getByText("Save Songs"));
+    expect(
+      await screen.findByText(/Someone else changed this service's songs/),
+    ).toBeInTheDocument();
+    await waitFor(() =>
+      expect(
+        fetchWithTimeout.mock.calls.filter(([url]) =>
+          url.startsWith("/api/service-songs?date="),
+        ).length,
+      ).toBe(2),
+    );
   });
 
   test("a link edited on the card saves to the song record on blur", async () => {

@@ -117,6 +117,7 @@ describe("POST /api/reference-songs/import", () => {
     await savePicks(mockMongo.client, db, {
       date: DATE,
       picks: { [LINE_A]: { songId: String(grace._id), notes: "Verses 1-3" } },
+      expectedPicks: {},
       updatedBy: "Tester",
     });
     await post({
@@ -137,6 +138,7 @@ describe("POST /api/reference-songs/import", () => {
     await savePicks(mockMongo.client, db, {
       date: DATE,
       picks: { [LINE_A]: { songId: String(grace._id), notes: "old" } },
+      expectedPicks: {},
       updatedBy: "Tester",
     });
     await post({
