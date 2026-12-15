@@ -741,3 +741,46 @@ describe("songPickDates", () => {
     expect(await songPickDates(db, String(new ObjectId()))).toEqual([]);
   });
 });
+
+describe("mergeSongs keeps the source's notes, order and tags", () => {
+  test("they fill the target's empty ones; the target's own win", async () => {
+    const src = (
+      await createSong(db, {
+        title: "Merge Source Song",
+        type: "contemporary",
+        author: "Someone",
+      })
+    ).song;
+    const tgt = (
+      await createSong(db, {
+        title: "Merge Target Song",
+        type: "contemporary",
+        author: "Someone",
+      })
+    ).song;
+    await db.collection("songs").updateOne(
+      { _id: src._id },
+      {
+        $set: {
+          notes: "Play in D",
+          songOrder: "V1 C V2 C",
+          seasonalTags: ["advent"],
+        },
+      },
+    );
+    await db
+      .collection("songs")
+      .updateOne({ _id: tgt._id }, { $set: { songOrder: "V1 V2 C" } });
+    const r = await mergeSongs(
+      mongo.client,
+      db,
+      String(src._id),
+      String(tgt._id),
+    );
+    expect(r.status).toBe("merged");
+    const merged = await db.collection("songs").findOne({ _id: tgt._id });
+    expect(merged.notes).toBe("Play in D");
+    expect(merged.seasonalTags).toEqual(["advent"]);
+    expect(merged.songOrder).toBe("V1 V2 C");
+  });
+});

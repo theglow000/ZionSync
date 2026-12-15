@@ -327,10 +327,19 @@ export async function setSongLinks(client, db, id, links) {
   return { status: "updated", song };
 }
 
+// Song-record fields a merge carries over when the target has none
+const MERGE_KEEPS = [
+  "notes",
+  "songOrder",
+  "seasonalTags",
+  "seasonalTagsConfidence",
+];
+
 /**
  * Merge source into target in one transaction: history uses move onto the
  * target's doc, every pick/selection of the source takes the target's facts
- * (notes kept), empty target links take the source's, the source is deleted.
+ * (notes kept), empty target links, notes, song order and season tags take
+ * the source's, the source is deleted.
  */
 export async function mergeSongs(client, db, sourceId, targetId) {
   const srcId = toId(sourceId);
@@ -347,6 +356,15 @@ export async function mergeSongs(client, db, sourceId, targetId) {
   for (const k of PICK_FACTS) facts[k] = target[k] ?? "";
   const links = {};
   for (const k of LINKS) if (!target[k] && source[k]) links[k] = source[k];
+  // The source's notes, song order and season tags fill the target's empty
+  // ones (they were lost when the source was deleted).
+  const blank = (v) =>
+    v == null ||
+    (typeof v === "string" && !v.trim()) ||
+    (Array.isArray(v) && v.length === 0) ||
+    (typeof v === "object" && !Array.isArray(v) && !Object.keys(v).length);
+  for (const k of MERGE_KEEPS)
+    if (blank(target[k]) && !blank(source[k])) links[k] = source[k];
 
   await withTransaction(client, async (session) => {
     const usage = db.collection("song_usage");
