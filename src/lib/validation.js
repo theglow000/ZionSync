@@ -17,14 +17,26 @@ const songExtrasSchema = z.object({
     .optional(),
 });
 
+// zod 4 lists problems on `.issues` (zod 3's `.errors` is gone; reading it
+// threw, so bad input answered 500 instead of 400).
+export function formatIssues(error) {
+  const issues = error?.issues;
+  if (!Array.isArray(issues) || issues.length === 0) {
+    return [error?.message || "Validation failed"];
+  }
+  return issues.map((issue) =>
+    issue.path?.length
+      ? `${issue.path.join(".")}: ${issue.message}`
+      : issue.message,
+  );
+}
+
 export function validateSongExtras(data) {
   const result = songExtrasSchema.safeParse(data || {});
   if (result.success) return { success: true, errors: null };
   return {
     success: false,
-    errors: result.error.errors.map(
-      (err) => `${err.path.join(".")}: ${err.message}`,
-    ),
+    errors: formatIssues(result.error),
   };
 }
 
@@ -111,9 +123,7 @@ export function validateQueryParams(schema, params) {
     return {
       success: false,
       data: null,
-      errors: error.errors?.map(
-        (err) => `${err.path.join(".")}: ${err.message}`,
-      ) || [error.message],
+      errors: formatIssues(error),
     };
   }
 }

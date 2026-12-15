@@ -2,7 +2,7 @@
 import { NextResponse } from "next/server";
 import clientPromise from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
-import { createValidationResponse } from "@/lib/validation";
+import { createValidationResponse, formatIssues } from "@/lib/validation";
 import { z } from "zod";
 import { readJsonBody } from "@/lib/apiSchemas";
 import { refreshSongStats } from "@/lib/songUsageSync";
@@ -85,11 +85,7 @@ export async function POST(request) {
       .safeParse(body);
 
     if (!validation.success) {
-      return createValidationResponse(
-        validation.error.errors?.map(
-          (err) => `${err.path.join(".")}: ${err.message}`,
-        ) || ["Validation failed"],
-      );
+      return createValidationResponse(formatIssues(validation.error));
     }
 
     const validatedData = validation.data;
