@@ -86,6 +86,9 @@ export async function GET() {
     });
   } catch (error) {
     console.error("Error in seasonal gaps API:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }

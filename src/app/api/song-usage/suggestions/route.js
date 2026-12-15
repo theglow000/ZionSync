@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import clientPromise from "@/lib/mongodb";
+import { todayServiceDate } from "@/lib/serviceDate";
 import songSuggestionEngine from "@/lib/SongSuggestionEngine.js";
 import {
   validateQueryParams,
@@ -63,11 +64,7 @@ export async function GET(request) {
     const suggestions = await songSuggestionEngine.getSuggestions({
       allSongs,
       usageData: { frequency: usageData },
-      currentDate: new Date().toLocaleDateString("en-US", {
-        month: "numeric",
-        day: "numeric",
-        year: "2-digit",
-      }),
+      currentDate: todayServiceDate(), // the church's day, not UTC
       seasonId,
       unusedMonths,
       type,
@@ -86,7 +83,7 @@ export async function GET(request) {
   } catch (error) {
     console.error("Error getting song suggestions:", error);
     return NextResponse.json(
-      { error: "Failed to get song suggestions", message: error.message },
+      { error: "Failed to get song suggestions" },
       { status: 500 },
     );
   }

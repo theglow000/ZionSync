@@ -105,3 +105,33 @@ export async function readJsonBody(request) {
   }
   return { success: true, data: body };
 }
+
+// Fields a reference song may hold. Anything else in a request is dropped,
+// so a request can't write arbitrary fields into the record.
+export const REFERENCE_SONG_FIELDS = [
+  "title",
+  "type",
+  "seasonalTags",
+  "tempo",
+  "theme",
+  "arrangement",
+  "number",
+  "hymnal",
+  "author",
+  "youtube",
+  "notes",
+];
+
+/** The allowed reference-song fields of `data`, as text (tags as a list). */
+export function pickReferenceSongFields(data) {
+  const out = {};
+  for (const k of REFERENCE_SONG_FIELDS) {
+    if (!(k in (data || {}))) continue;
+    const v = data[k];
+    if (k === "seasonalTags")
+      out[k] = Array.isArray(v) ? v.filter((t) => typeof t === "string") : [];
+    else if (v == null) out[k] = "";
+    else if (typeof v === "string" || typeof v === "number") out[k] = String(v);
+  }
+  return out;
+}

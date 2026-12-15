@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import clientPromise from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
-import { readJsonBody } from "@/lib/apiSchemas";
+import { pickReferenceSongFields, readJsonBody } from "@/lib/apiSchemas";
 
 // Get a specific reference song by ID
 export async function GET(request, { params }) {
@@ -26,7 +26,10 @@ export async function GET(request, { params }) {
     return NextResponse.json(song);
   } catch (e) {
     console.error("Error getting reference song:", e);
-    return NextResponse.json({ message: e.message }, { status: 500 });
+    return NextResponse.json(
+      { message: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }
 
@@ -36,7 +39,8 @@ export async function PUT(request, { params }) {
     const { id } = await params;
     const parsedBody = await readJsonBody(request);
     if (!parsedBody.success) return parsedBody.response;
-    const updateData = parsedBody.data;
+    // Only the reference-song fields are kept (no arbitrary fields stored)
+    const updateData = pickReferenceSongFields(parsedBody.data);
 
     if (!id || !ObjectId.isValid(id)) {
       return NextResponse.json({ message: "Invalid song ID" }, { status: 400 });
@@ -86,9 +90,6 @@ export async function PUT(request, { params }) {
     const client = await clientPromise;
     const db = client.db("church");
 
-    // Remove _id from update data if present
-    if (updateData._id) delete updateData._id;
-
     // Add last updated timestamp
     updateData.lastUpdated = new Date().toISOString();
 
@@ -106,7 +107,10 @@ export async function PUT(request, { params }) {
     });
   } catch (e) {
     console.error("Error updating reference song:", e);
-    return NextResponse.json({ message: e.message }, { status: 500 });
+    return NextResponse.json(
+      { message: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }
 
@@ -136,6 +140,9 @@ export async function DELETE(request, { params }) {
     });
   } catch (e) {
     console.error("Error deleting reference song:", e);
-    return NextResponse.json({ message: e.message }, { status: 500 });
+    return NextResponse.json(
+      { message: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }

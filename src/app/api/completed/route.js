@@ -10,7 +10,11 @@ export async function GET() {
 
     return NextResponse.json(completed);
   } catch (e) {
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    console.error("GET /api/completed error:", e);
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }
 
@@ -19,6 +23,14 @@ export async function POST(request) {
     const parsedBody = await readJsonBody(request);
     if (!parsedBody.success) return parsedBody.response;
     const body = parsedBody.data;
+    // Only a date and a true/false are accepted (and nothing else is stored)
+    if (typeof body?.date !== "string" || !body.date)
+      return NextResponse.json({ error: "date is required" }, { status: 400 });
+    if (typeof body.completed !== "boolean")
+      return NextResponse.json(
+        { error: "completed must be true or false" },
+        { status: 400 },
+      );
     const client = await clientPromise;
     const db = client.db("church");
 
@@ -32,6 +44,10 @@ export async function POST(request) {
 
     return NextResponse.json(result);
   } catch (e) {
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    console.error("POST /api/completed error:", e);
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }

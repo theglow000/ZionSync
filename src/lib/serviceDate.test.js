@@ -152,3 +152,13 @@ describe("displayServiceDay", () => {
     expect(displayServiceDay(undefined, "bad", opts)).toBe("");
   });
 });
+
+describe("churchToday", () => {
+  const { churchToday } = require("./serviceDate");
+  test("Saturday evening Central is still Saturday (UTC is already Sunday)", () => {
+    const d = churchToday(new Date("2026-11-29T02:00:00Z")); // Sat 8 PM CST
+    expect([d.getFullYear(), d.getMonth() + 1, d.getDate()]).toEqual([
+      2026, 11, 28,
+    ]);
+  });
+});

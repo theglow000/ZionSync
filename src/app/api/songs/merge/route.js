@@ -43,6 +43,9 @@ export async function POST(request) {
     });
   } catch (e) {
     console.error("Error merging songs:", e);
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }

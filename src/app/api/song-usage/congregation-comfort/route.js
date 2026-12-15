@@ -142,6 +142,9 @@ export async function GET(_request) {
     });
   } catch (error) {
     console.error("Error in GET /api/song-usage/congregation-comfort:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }

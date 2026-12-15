@@ -47,6 +47,9 @@ export async function GET(request) {
     return NextResponse.json(formattedServices);
   } catch (e) {
     console.error("Error in GET /api/upcoming-services:", e);
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }

@@ -51,7 +51,10 @@ export async function GET(request) {
     );
   } catch (e) {
     console.error("Error getting song usage:", e);
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }
 
@@ -144,6 +147,9 @@ export async function POST(request) {
     return NextResponse.json(result);
   } catch (e) {
     console.error("Error recording song usage:", e);
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }

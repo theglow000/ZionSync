@@ -160,7 +160,7 @@ export async function PATCH(request) {
   } catch (error) {
     console.error("Error overriding service:", error);
     return NextResponse.json(
-      { error: "Failed to override service", details: error.message },
+      { error: "Failed to override service" },
       { status: 500 },
     );
   }

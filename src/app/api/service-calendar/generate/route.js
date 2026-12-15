@@ -126,7 +126,7 @@ export async function POST(request) {
   } catch (error) {
     console.error("Error generating service calendar:", error);
     return NextResponse.json(
-      { error: "Failed to generate service calendar", details: error.message },
+      { error: "Failed to generate service calendar" },
       { status: 500 },
     );
   }

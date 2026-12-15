@@ -82,7 +82,7 @@ export async function GET(request) {
   } catch (error) {
     console.error("Error fetching service calendar:", error);
     return NextResponse.json(
-      { error: "Failed to fetch service calendar", details: error.message },
+      { error: "Failed to fetch service calendar" },
       { status: 500 },
     );
   }

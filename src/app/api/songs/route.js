@@ -60,7 +60,10 @@ export async function GET(request) {
     return NextResponse.json(songs);
   } catch (e) {
     console.error("Error in GET /api/songs:", e);
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }
 
@@ -88,7 +91,10 @@ export async function POST(request) {
     );
   } catch (e) {
     console.error("Error in POST /api/songs:", e);
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }
 
@@ -163,6 +169,9 @@ export async function DELETE(request) {
     });
   } catch (e) {
     console.error("Error in DELETE /api/songs:", e);
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }

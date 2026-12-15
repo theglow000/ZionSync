@@ -121,7 +121,7 @@ export async function POST(request) {
   } catch (error) {
     console.error("Error importing reference song:", error);
     return NextResponse.json(
-      { message: "Failed to import song", error: error.message },
+      { message: "Failed to import song" },
       { status: 500 },
     );
   }

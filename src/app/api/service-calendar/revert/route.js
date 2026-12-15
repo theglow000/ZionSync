@@ -132,7 +132,7 @@ export async function POST(request) {
   } catch (error) {
     console.error("Error reverting service:", error);
     return NextResponse.json(
-      { error: "Failed to revert service", details: error.message },
+      { error: "Failed to revert service" },
       { status: 500 },
     );
   }

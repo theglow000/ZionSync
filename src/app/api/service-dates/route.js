@@ -84,7 +84,7 @@ export async function GET(request) {
   } catch (error) {
     console.error("Error fetching service dates:", error);
     return NextResponse.json(
-      { error: "Failed to fetch service dates", details: error.message },
+      { error: "Failed to fetch service dates" },
       { status: 500 },
     );
   }

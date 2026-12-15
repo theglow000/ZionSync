@@ -37,6 +37,9 @@ export async function PATCH(request, { params }) {
     return NextResponse.json({ status: "updated", song: result.song });
   } catch (e) {
     console.error("Error in PATCH /api/songs/[id]:", e);
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }

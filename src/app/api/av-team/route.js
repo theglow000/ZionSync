@@ -39,7 +39,10 @@ export async function GET() {
     });
   } catch (e) {
     console.error("Error in GET /api/av-team:", e);
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }
 
@@ -108,7 +111,10 @@ export async function POST(request) {
     );
   } catch (e) {
     console.error("Error in POST /api/av-team:", e);
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }
 
@@ -145,6 +151,9 @@ export async function DELETE(request) {
     });
   } catch (e) {
     console.error("Error in DELETE /api/av-team:", e);
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }

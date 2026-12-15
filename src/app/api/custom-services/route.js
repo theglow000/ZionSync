@@ -2,6 +2,27 @@ import { NextResponse } from "next/server";
 import clientPromise from "@/lib/mongodb";
 import { idOnlySchema, parseBody, readJsonBody } from "@/lib/apiSchemas";
 
+// Only these fields are stored, each of the right kind. (Element objects
+// pass through whole: the editor stores several element shapes.)
+function customServiceFields(body) {
+  if (typeof body?.name !== "string" || !body.name.trim())
+    return { error: "name is required" };
+  if (!Array.isArray(body.elements))
+    return { error: "elements must be a list" };
+  const elements = body.elements.filter(
+    (el) => el && typeof el === "object" && !Array.isArray(el),
+  );
+  return {
+    name: body.name,
+    elements,
+    order: typeof body.order === "string" ? body.order : undefined,
+    template:
+      typeof body.template === "string"
+        ? body.template
+        : elements.map((el) => el.content ?? "").join("\n"),
+  };
+}
+
 // Add PUT method for updating existing services
 export async function PUT(request) {
   try {
@@ -13,11 +34,15 @@ export async function PUT(request) {
     const client = await clientPromise;
     const db = client.db("church");
 
+    const fields = customServiceFields(body);
+    if (fields.error)
+      return NextResponse.json({ error: fields.error }, { status: 400 });
     const updateDoc = {
-      name: body.name,
-      elements: body.elements,
-      order: body.order,
-      template: body.elements.map((el) => el.content).join("\n"),
+      name: fields.name,
+      elements: fields.elements,
+      order: fields.order,
+      // the template always follows the elements on an edit
+      template: fields.elements.map((el) => el.content ?? "").join("\n"),
       updatedAt: new Date(),
     };
 
@@ -34,7 +59,10 @@ export async function PUT(request) {
     return NextResponse.json(updated);
   } catch (e) {
     console.error("Error in PUT /api/custom-services:", e);
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }
 
@@ -47,7 +75,10 @@ export async function GET() {
     return NextResponse.json(services);
   } catch (e) {
     console.error("Error in GET /api/custom-services:", e);
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }
 
@@ -58,12 +89,14 @@ export async function POST(request) {
     if (!parsedBody.success) return parsedBody.response;
     const body = parsedBody.data;
 
+    if (typeof body?.id !== "string" || !body.id)
+      return NextResponse.json({ error: "id is required" }, { status: 400 });
+    const fields = customServiceFields(body);
+    if (fields.error)
+      return NextResponse.json({ error: fields.error }, { status: 400 });
     const serviceDoc = {
       id: body.id,
-      name: body.name,
-      elements: body.elements,
-      order: body.order,
-      template: body.template,
+      ...fields,
       createdAt: new Date(),
     };
 
@@ -78,7 +111,10 @@ export async function POST(request) {
     });
   } catch (e) {
     console.error("Error in POST /api/custom-services:", e);
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }
 
@@ -105,6 +141,9 @@ export async function DELETE(request) {
     });
   } catch (e) {
     console.error("Error in DELETE /api/custom-services:", e);
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }

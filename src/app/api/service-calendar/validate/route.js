@@ -180,7 +180,7 @@ export async function GET(request) {
   } catch (error) {
     console.error("Error validating service calendar:", error);
     return NextResponse.json(
-      { error: "Failed to validate service calendar", details: error.message },
+      { error: "Failed to validate service calendar" },
       { status: 500 },
     );
   }

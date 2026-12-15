@@ -20,6 +20,18 @@ describe("config safety", () => {
     expect(config).not.toMatch(/env\s*:\s*\{[^}]*MONGODB_URI/s);
   });
 
+  test("SECURITY: every page refuses to be framed by another site", () => {
+    const config = fs.readFileSync(
+      path.join(__dirname, "../../next.config.mjs"),
+      "utf8",
+    );
+    expect(config).toMatch(/key: "X-Frame-Options", value: "DENY"/);
+    expect(config).toMatch(
+      /key: "Content-Security-Policy", value: "frame-ancestors 'none'"/,
+    );
+    expect(config).toMatch(/source: "\/:path\*",\s*headers: SECURITY_HEADERS/);
+  });
+
   test("worship-assignments has no PUT writing to an undefined database", () => {
     expect(worshipAssignments.PUT).toBeUndefined();
   });

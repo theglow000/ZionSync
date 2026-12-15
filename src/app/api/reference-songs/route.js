@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import clientPromise from "@/lib/mongodb";
-import { readJsonBody } from "@/lib/apiSchemas";
+import { pickReferenceSongFields, readJsonBody } from "@/lib/apiSchemas";
 import { escapeRegex } from "@/lib/escapeRegex";
 
 export async function GET(request) {
@@ -46,7 +46,10 @@ export async function GET(request) {
     return NextResponse.json(referenceSongs);
   } catch (e) {
     console.error("Error in GET /api/reference-songs:", e);
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }
 
@@ -55,7 +58,8 @@ export async function POST(request) {
   try {
     const parsedBody = await readJsonBody(request);
     if (!parsedBody.success) return parsedBody.response;
-    const songData = parsedBody.data;
+    // Only the reference-song fields are kept (no arbitrary fields stored)
+    const songData = pickReferenceSongFields(parsedBody.data);
 
     // Validate required fields
     if (!songData.title) {
@@ -98,9 +102,6 @@ export async function POST(request) {
     const client = await clientPromise;
     const db = client.db("church");
 
-    // Remove _id if present (to avoid insertion errors)
-    if (songData._id) delete songData._id;
-
     // Add timestamps
     songData.created = new Date().toISOString();
     songData.lastUpdated = new Date().toISOString();
@@ -115,6 +116,9 @@ export async function POST(request) {
     });
   } catch (e) {
     console.error("Error creating reference song:", e);
-    return NextResponse.json({ message: e.message }, { status: 500 });
+    return NextResponse.json(
+      { message: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }

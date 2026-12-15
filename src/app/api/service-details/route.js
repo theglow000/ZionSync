@@ -117,7 +117,10 @@ export async function POST(request) {
     return NextResponse.json({ status: "saved", unplaced: result.unplaced });
   } catch (e) {
     console.error("POST Error:", e);
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }
 
@@ -149,6 +152,9 @@ export async function DELETE(request) {
     });
   } catch (e) {
     console.error("DELETE Error:", e);
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }
