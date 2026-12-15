@@ -436,10 +436,14 @@ const SignupSheet = ({
   );
 
   // Debounced version of handleCompleted
-  const [debouncedCompleted] = useDebounce((date) => {
-    setPendingActions((prev) => ({ ...prev, [`complete-${date}`]: true }));
-    handleCompleted(date);
-  }, 500);
+  const [debouncedCompleted] = useDebounce(
+    (date) => {
+      setPendingActions((prev) => ({ ...prev, [`complete-${date}`]: true }));
+      handleCompleted(date);
+    },
+    500,
+    (date) => date,
+  );
 
   const handlePastorEdit = useCallback((date) => {
     setEditingDate(date);
@@ -601,10 +605,14 @@ const SignupSheet = ({
   ); // Add error handlers
 
   // Debounced version of handleAssignUser
-  const [debouncedAssignUser] = useDebounce((date, userName) => {
-    setPendingActions((prev) => ({ ...prev, [`assign-${date}`]: true }));
-    handleAssignUser(date, userName);
-  }, 300);
+  const [debouncedAssignUser] = useDebounce(
+    (date, userName) => {
+      setPendingActions((prev) => ({ ...prev, [`assign-${date}`]: true }));
+      handleAssignUser(date, userName);
+    },
+    300,
+    (date) => date,
+  );
 
   const isSongElementFullyLoaded = songLineState;
 

@@ -1,75 +1,48 @@
-import { useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 /**
- * Custom hook that returns a debounced version of a function
- * @param {Function} callback - The function to debounce
+ * Returns a debounced version of a function, with one timer per key.
+ *
+ * `keyOf(...args)` names what a call is about (a date, a date + position).
+ * Quick calls for the same key collapse into the last one; calls for
+ * different keys each run. With one shared timer, ticking two dates in a row
+ * silently dropped the first.
+ *
+ * @param {Function} callback - The function to debounce (latest one is used)
  * @param {number} delay - Delay in milliseconds
- * @returns {Function} Debounced function
+ * @param {Function} [keyOf] - Key for a call; omitted = one key for all calls
+ * @returns {[Function, Function]} [debounced, cancelAll]
  */
-export const useDebounce = (callback, delay) => {
-  const timeoutRef = useRef(null);
+export const useDebounce = (callback, delay, keyOf) => {
+  const timers = useRef(new Map());
+  const latest = useRef(callback);
+  const keyRef = useRef(keyOf);
+  useEffect(() => {
+    latest.current = callback;
+    keyRef.current = keyOf;
+  });
 
   const debouncedCallback = useCallback(
     (...args) => {
-      // Clear existing timeout
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-      }
-
-      // Set new timeout
-      timeoutRef.current = setTimeout(() => {
-        callback(...args);
-      }, delay);
+      const key = keyRef.current ? String(keyRef.current(...args)) : "";
+      clearTimeout(timers.current.get(key));
+      timers.current.set(
+        key,
+        setTimeout(() => {
+          timers.current.delete(key);
+          latest.current(...args);
+        }, delay),
+      );
     },
-    [callback, delay],
+    [delay],
   );
 
-  // Cleanup function to clear timeout on unmount
   const cancel = useCallback(() => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-    }
+    for (const id of timers.current.values()) clearTimeout(id);
+    timers.current.clear();
   }, []);
 
   return [debouncedCallback, cancel];
-};
-
-/**
- * Custom hook that returns a throttled version of a function
- * Throttling ensures the function is called at most once per specified time period
- * @param {Function} callback - The function to throttle
- * @param {number} delay - Minimum time between calls in milliseconds
- * @returns {Function} Throttled function
- */
-export const useThrottle = (callback, delay) => {
-  const lastCallRef = useRef(0);
-  const timeoutRef = useRef(null);
-
-  const throttledCallback = useCallback(
-    (...args) => {
-      const now = Date.now();
-      const timeSinceLastCall = now - lastCallRef.current;
-
-      if (timeSinceLastCall >= delay) {
-        // Enough time has passed, call immediately
-        lastCallRef.current = now;
-        callback(...args);
-      } else {
-        // Not enough time has passed, schedule for later
-        if (timeoutRef.current) {
-          clearTimeout(timeoutRef.current);
-        }
-
-        timeoutRef.current = setTimeout(() => {
-          lastCallRef.current = Date.now();
-          callback(...args);
-        }, delay - timeSinceLastCall);
-      }
-    },
-    [callback, delay],
-  );
-
-  return throttledCallback;
 };
 
 export default useDebounce;

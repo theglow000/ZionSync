@@ -580,6 +580,8 @@ const AVTeam = ({ selectedYear, setSelectedYear, availableYears }) => {
       handleAssignment(date, position, name, serviceTime);
     },
     300,
+    (date, position, _name, serviceTime = null) =>
+      `${date}|${serviceTime ?? ""}|${position}`,
   );
 
   // Check if date is in the past with useCallback optimization
