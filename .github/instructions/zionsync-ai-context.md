@@ -51,7 +51,7 @@ This file provides comprehensive context for AI assistants working on ZionSync. 
 
 - **UI Components**: Radix UI primitives (@radix-ui/react-\*)
 - **Icons**: Lucide React (primary), React Icons (supplementary)
-- **Rich Text**: TipTap (@tiptap/react, @tiptap/starter-kit)
+- **Rich Text**: none (TipTap removed 2026-12-15, it was never used)
 - **Dates**: date-fns (for liturgical calculations)
 - **Animation**: Framer Motion
 - **Charts**: Recharts

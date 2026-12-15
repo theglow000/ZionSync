@@ -1,4 +1,5 @@
 import { MongoMemoryReplSet } from "mongodb-memory-server";
+import os from "node:os";
 import { MongoClient } from "mongodb";
 
 // Every file using this starts its own mongod, and jest runs files in
@@ -11,7 +12,12 @@ export async function startMemoryMongo() {
   const replSet = await MongoMemoryReplSet.create({
     replSet: { count: 1, storageEngine: "wiredTiger" },
   });
-  const client = new MongoClient(replSet.getUri());
+  // Driver 7 loads its `os` helper with a dynamic import(), which jest 29
+  // cannot run (it silently leaves the handshake without client details and
+  // the server refuses it). Hand the module over directly instead.
+  const client = new MongoClient(replSet.getUri(), {
+    runtimeAdapters: { os },
+  });
   await client.connect();
   const db = client.db("church");
   return {
