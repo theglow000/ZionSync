@@ -10,39 +10,43 @@
 /**
  * Fetch with timeout protection
  *
- * Wraps fetch() with an AbortController to enforce a timeout.
- * If the request takes longer than the specified timeout, it will be aborted.
+ * Aborts the request after `timeout` ms. A caller's own `options.signal` is
+ * honoured too: aborting it aborts the request and the caller gets the
+ * usual AbortError (so "the page moved on" can be told apart from a
+ * failure). A timeout throws an Error named "TimeoutError".
  *
  * @param {string} url - The URL to fetch
- * @param {Object} options - Fetch options (method, headers, body, etc.)
+ * @param {Object} options - Fetch options (method, headers, body, signal, etc.)
  * @param {number} timeout - Timeout in milliseconds (default: 10000ms = 10 seconds)
  * @returns {Promise<Response>} The fetch response
- * @throws {Error} If the request times out or fails
- *
- * @example
- * const response = await fetchWithTimeout('/api/users', { method: 'GET' }, 5000);
- * const data = await response.json();
+ * @throws {Error} TimeoutError on timeout, AbortError when the caller aborts
  */
 export const fetchWithTimeout = async (url, options = {}, timeout = 10000) => {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), timeout);
+  let timedOut = false;
+  const timeoutId = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeout);
+  const callerSignal = options.signal;
+  const onCallerAbort = () => controller.abort();
+  if (callerSignal?.aborted) controller.abort();
+  else callerSignal?.addEventListener?.("abort", onCallerAbort);
 
   try {
-    const response = await fetch(url, {
-      ...options,
-      signal: controller.signal,
-    });
-    clearTimeout(timeoutId);
-    return response;
+    return await fetch(url, { ...options, signal: controller.signal });
   } catch (error) {
-    clearTimeout(timeoutId);
-
-    // Provide a more helpful error message for timeout errors
-    if (error.name === "AbortError") {
-      throw new Error(`Request timeout: ${url} took longer than ${timeout}ms`);
+    if (timedOut) {
+      const timeoutError = new Error(
+        `Request timeout: ${url} took longer than ${timeout}ms`,
+      );
+      timeoutError.name = "TimeoutError";
+      throw timeoutError;
     }
-
     throw error;
+  } finally {
+    clearTimeout(timeoutId);
+    callerSignal?.removeEventListener?.("abort", onCallerAbort);
   }
 };
 

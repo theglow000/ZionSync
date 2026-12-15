@@ -19,11 +19,16 @@ import {
 } from "../lib/servicePolling";
 
 // Desktop tab button component
+// A real button, so the tabs can be reached and opened from the keyboard
 const TabButton = ({ active, label, onClick, colors, isHome, isSettings }) => (
-  <div
+  <button
+    type="button"
+    aria-label={label}
+    aria-current={active ? "page" : undefined}
     className={`
-      relative w-14 ${isHome || isSettings ? "h-11" : "h-32"} cursor-pointer
+      relative block w-14 ${isHome || isSettings ? "h-11" : "h-32"} cursor-pointer
       ${active ? "z-20" : "z-10 hover:brightness-110"}
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-blue-500 rounded-l-lg
     `}
     onClick={onClick}
   >
@@ -59,7 +64,7 @@ const TabButton = ({ active, label, onClick, colors, isHome, isSettings }) => (
         </span>
       )}
     </div>
-  </div>
+  </button>
 );
 
 // New mobile bottom tab button component with lighter colors when inactive
@@ -72,6 +77,9 @@ const MobileTabButton = ({
   isSettings,
 }) => (
   <button
+    type="button"
+    aria-label={label}
+    aria-current={active ? "page" : undefined}
     className={`
       flex-1 flex flex-col items-center justify-center py-2
       min-h-[56px] touch-manipulation
@@ -165,98 +173,100 @@ const MainLayout = () => {
     fetchAvailableYears();
   }, [currentYear]);
 
-  // Add this useEffect to fetch service details
+  // Service details for the selected year, refreshed while the page is in
+  // use. A load that fails before anything has loaded shows an error (with
+  // Retry) instead of empty cards that read like real "Awaiting Pastor
+  // Input". Only the newest request may write, so a slow poll answer or one
+  // for the previous year can't overwrite a newer one.
+  const [loadError, setLoadError] = useState(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   useEffect(() => {
-    // Track if the component is mounted
+    if (!selectedYear) return;
     let isMounted = true;
-    // Track active timeouts to clear them if needed
+    let latest = 0;
     let retryTimeoutId = null;
-    let fetchTimeoutId = null;
+    const controller = new AbortController();
 
     const fetchServiceDetails = async () => {
-      // Clear any existing retry timeout
       if (retryTimeoutId) {
         clearTimeout(retryTimeoutId);
         retryTimeoutId = null;
       }
-
-      // Only proceed if component is still mounted
       if (!isMounted) return;
-
-      const controller = new AbortController();
+      const request = ++latest;
 
       try {
-        // Set a timeout that's slightly longer than the fetch timeout
-        fetchTimeoutId = setTimeout(() => {
-          if (isMounted) {
-            controller.abort();
-          }
-        }, 8000); // 8 second timeout
-
         const response = await fetchWithTimeout(
           serviceDetailsUrl(selectedYear),
           {
             signal: controller.signal,
-            // Add cache control to prevent stale data
             headers: {
               "Cache-Control": "no-cache",
               Pragma: "no-cache",
             },
           },
+          8000,
         );
-
-        // Clear the fetch timeout as the request completed
-        clearTimeout(fetchTimeoutId);
-        fetchTimeoutId = null;
-
-        // Only proceed if component is still mounted
-        if (!isMounted) return;
-
         if (!response.ok) {
           throw new Error(
             `Failed to fetch service details: ${response.status} ${response.statusText}`,
           );
         }
-
         const data = await response.json();
-
-        // Only proceed if component is still mounted
-        if (!isMounted) return;
+        if (!isMounted || request !== latest) return;
 
         setServiceDetails((prev) => serviceDetailsByDate(data, prev));
+        setLoadError(null);
         setIsLoading(false);
       } catch (error) {
-        // Only handle errors if component is still mounted
-        if (!isMounted) return;
-
+        // Unmounted or the year changed: this answer no longer matters
+        if (!isMounted || error.name === "AbortError" || request !== latest)
+          return;
         console.error("Error fetching service details:", error);
-
-        if (error.name === "AbortError") {
-          retryTimeoutId = setTimeout(() => {
-            if (isMounted) {
-              fetchServiceDetails();
-            }
-          }, 5000);
-        } else {
-          // For non-abort errors, set loading to false
-          setIsLoading(false);
-        }
+        setLoadError(
+          error.name === "TimeoutError"
+            ? "The services are taking too long to load."
+            : "The services didn't load.",
+        );
+        // A slow database usually answers on a second try
+        if (error.name === "TimeoutError")
+          retryTimeoutId = setTimeout(fetchServiceDetails, 5000);
       }
     };
 
-    if (!selectedYear) return;
     const stopPolling = pollWhileVisible(fetchServiceDetails);
 
-    // Cleanup function to handle component unmounting
     return () => {
       isMounted = false;
-
-      // Clear all timeouts and intervals
-      if (fetchTimeoutId) clearTimeout(fetchTimeoutId);
+      controller.abort();
       if (retryTimeoutId) clearTimeout(retryTimeoutId);
       stopPolling();
     };
-  }, [selectedYear]);
+  }, [selectedYear, loadAttempt]);
+
+  // Shown in place of the tabs until the first load succeeds
+  const loadingPanel = loadError ? (
+    <div
+      role="alert"
+      className="flex flex-col items-center justify-center h-full gap-3 p-6 text-center"
+    >
+      <p className="text-gray-800">{loadError}</p>
+      <button
+        type="button"
+        onClick={() => {
+          setLoadError(null);
+          setLoadAttempt((n) => n + 1);
+        }}
+        className="px-4 py-2 rounded bg-gray-800 text-white"
+      >
+        Retry
+      </button>
+    </div>
+  ) : (
+    <div className="flex items-center justify-center h-full">
+      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900" />
+    </div>
+  );
 
   const tabs = [
     {
@@ -354,9 +364,7 @@ const MainLayout = () => {
           <div className="flex-1 overflow-hidden">
             <div className="bg-white shadow-md h-full flex flex-col">
               {isLoading ? (
-                <div className="flex items-center justify-center h-full">
-                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900" />
-                </div>
+                loadingPanel
               ) : (
                 <div
                   className="flex-1 overflow-y-auto"
@@ -453,9 +461,7 @@ const MainLayout = () => {
             {/* Main content area - add overflow handling */}
             <div className="flex-1 bg-white shadow-xl relative z-0 overflow-hidden flex flex-col">
               {isLoading ? (
-                <div className="flex items-center justify-center h-full">
-                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900" />
-                </div>
+                loadingPanel
               ) : (
                 <div className="flex-1 overflow-hidden">
                   {activeTab === "presentation" && (
