@@ -812,6 +812,7 @@ const WorshipTeam = ({
               <button
                 onClick={() => setShowUserManagement(false)}
                 className="p-1 hover:bg-gray-100 rounded"
+                aria-label="Close"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -840,6 +841,7 @@ const WorshipTeam = ({
                     <button
                       onClick={() => handleDeleteUser(user.name)}
                       className="text-red-500 hover:text-red-700"
+                      aria-label={`Remove ${user.name}`}
                     >
                       <X className="w-4 h-4" />
                     </button>

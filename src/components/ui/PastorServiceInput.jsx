@@ -1073,6 +1073,7 @@ Postlude`,
                           setShowCustomDropdown(false);
                         }}
                         className="p-1 hover:bg-[#6B8E23] hover:bg-opacity-20 rounded"
+                        aria-label={`Edit ${service.name}`}
                       >
                         <Edit2 className="w-4 h-4 text-[#6B8E23]" />
                       </button>
@@ -1117,6 +1118,7 @@ Postlude`,
                           }
                         }}
                         className="p-1 hover:bg-red-100 rounded"
+                        aria-label={`Delete ${service.name}`}
                       >
                         <Trash2 className="w-4 h-4 text-red-500" />
                       </button>

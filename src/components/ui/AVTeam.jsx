@@ -789,6 +789,7 @@ const AVTeam = ({ selectedYear, setSelectedYear, availableYears }) => {
                       });
                     }}
                     className="text-red-500 hover:text-red-700 flex-shrink-0"
+                    aria-label={`Change ${name}`}
                   >
                     <Edit2 className="w-4 h-4" />
                   </button>
@@ -828,6 +829,7 @@ const AVTeam = ({ selectedYear, setSelectedYear, availableYears }) => {
               <button
                 onClick={() => handleRemoveAssignment(item.date, serviceTime)}
                 className="text-red-500 hover:text-red-700 flex-shrink-0"
+                aria-label="Remove assignment"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -1202,6 +1204,7 @@ const AVTeam = ({ selectedYear, setSelectedYear, availableYears }) => {
                   setUsersToDelete([]);
                 }}
                 className="p-1 hover:bg-gray-100 rounded"
+                aria-label="Close"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1286,6 +1289,7 @@ const AVTeam = ({ selectedYear, setSelectedYear, availableYears }) => {
                           }
                         }}
                         className="text-red-500 hover:text-red-700"
+                        aria-label="Remove user"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
