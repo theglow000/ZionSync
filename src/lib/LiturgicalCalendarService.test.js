@@ -63,8 +63,12 @@ describe("LiturgicalCalendarService", () => {
     test("calculates Easter 2100 correctly (century boundary)", () => {
       const easter2100 = calculateEaster(2100);
       expect(easter2100.getFullYear()).toBe(2100);
-      expect(easter2100.getMonth()).toBe(3); // April
-      expect(easter2100.getDate()).toBe(28); // April 28, 2100
+      expect(easter2100.getMonth()).toBe(2); // March
+      expect(easter2100.getDate()).toBe(28); // March 28, 2100 (was wrongly April 28)
+      // Other century and known years
+      expect(calculateEaster(2000).toDateString()).toBe("Sun Apr 23 2000");
+      expect(calculateEaster(2038).toDateString()).toBe("Sun Apr 25 2038");
+      expect(calculateEaster(2008).toDateString()).toBe("Sun Mar 23 2008");
     });
   });
 

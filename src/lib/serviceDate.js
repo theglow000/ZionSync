@@ -102,6 +102,11 @@ export function displayServiceDay(dateString, storedDate, options) {
   });
 }
 
+/** Today in the church's time zone, as a local-midnight Date. */
+export function churchToday(now = new Date()) {
+  return parseServiceDate(todayServiceDate(now));
+}
+
 /** True when date `a` falls on or after date `b` (false if either is unreadable). */
 export function isOnOrAfter(a, b) {
   const ka = serviceDateKey(a);

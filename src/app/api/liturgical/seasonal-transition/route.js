@@ -6,6 +6,7 @@ import {
   getDaysRemainingInSeason,
 } from "@/lib/LiturgicalCalendarService";
 import { LITURGICAL_SEASONS } from "@/lib/LiturgicalSeasons";
+import { churchToday } from "@/lib/serviceDate";
 
 export async function GET() {
   try {
@@ -13,7 +14,8 @@ export async function GET() {
     const db = client.db("church");
 
     // Get current liturgical information
-    const currentDate = new Date();
+    // The church's day, not UTC (which flips the season Saturday evening)
+    const currentDate = churchToday();
     const liturgicalInfo = getLiturgicalInfo(currentDate);
     const currentSeasonId = liturgicalInfo.seasonId;
 
@@ -125,6 +127,9 @@ export async function GET() {
     });
   } catch (error) {
     console.error("Error in seasonal transition API:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Something went wrong on the server. Please try again." },
+      { status: 500 },
+    );
   }
 }

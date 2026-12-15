@@ -96,16 +96,9 @@ export function calculateEaster(year) {
     const month = monthVal - 1; // Convert to 0-based month (3 = April, 2 = March)
     const day = ((h + l - 7 * m + 114) % 31) + 1;
 
-    // Create date object in LOCAL time (not UTC)
-    let easter = new Date(year, month, day);
-
-    // Century boundary correction for year 2100
-    // The Meeus/Jones/Butcher algorithm has a known edge case at century boundaries
-    // that are not divisible by 400 (like 2100, 2200, 2300).
-    // This is due to the Gregorian calendar's century leap year rule.
-    if (year === 2100) {
-      easter = new Date(2100, 3, 28); // April 28, 2100
-    }
+    // Create date object in LOCAL time (not UTC). The algorithm is exact
+    // for every Gregorian year, century years included (2100: March 28).
+    const easter = new Date(year, month, day);
 
     // Store in cache using YYYY-MM-DD format instead of Date object
     const month_string = easter.getMonth() + 1; // getMonth() returns 0-11
