@@ -176,6 +176,35 @@ export async function savePicks(
   return { status: "saved", picks: full };
 }
 
+/**
+ * Deletes a date's service the way the delete dialog promises: its order of
+ * worship, the worship team's song picks (placed and unplaced), and that
+ * date's song history, so deleted songs stop counting as "last sung".
+ * @returns {{ status: "deleted", historyCleared: boolean } | { status: "not-found" }}
+ */
+export async function deleteService(client, db, date) {
+  const found = await withTransaction(client, async (session) => {
+    const removed = await db
+      .collection("serviceDetails")
+      .deleteOne({ date }, { session });
+    await db.collection("service_songs").deleteOne({ date }, { session });
+    return removed.deletedCount > 0;
+  });
+  if (!found) return { status: "not-found" };
+
+  // History runs after the commit, like every pick save (slow on Atlas)
+  let historyCleared = true;
+  if (serviceDateKey(date)) {
+    try {
+      await syncSongUsageForDate(db, date, {});
+    } catch (e) {
+      historyCleared = false;
+      console.error("Song history cleanup failed:", e);
+    }
+  }
+  return { status: "deleted", historyCleared };
+}
+
 /** The reasons an order of worship cannot be saved, or [] if it can. */
 function orderErrors({ date, elements, loadedLineIds }) {
   if (typeof date !== "string" || !date) return ["Date is required"];

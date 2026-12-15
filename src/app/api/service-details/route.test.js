@@ -1,11 +1,13 @@
 /**
  * @jest-environment node
  */
-import { GET, POST } from "./route";
+import { DELETE, GET, POST } from "./route";
 
 const mockSaveOrder = jest.fn();
+const mockDeleteService = jest.fn();
 jest.mock("@/lib/pickStore", () => ({
   saveOrder: (...args) => mockSaveOrder(...args),
+  deleteService: (...args) => mockDeleteService(...args),
 }));
 
 const mockFindOne = jest.fn();
@@ -147,5 +149,35 @@ describe("POST /api/service-details dates", () => {
     const res = await post({ date: "2026-01-04", elements });
     expect(res.status).toBe(400);
     expect(mockSaveOrder).not.toHaveBeenCalled();
+  });
+});
+
+describe("DELETE /api/service-details", () => {
+  const del = (q) =>
+    DELETE(new Request(`http://localhost/api/service-details${q}`));
+  beforeEach(() => mockDeleteService.mockReset());
+
+  test("deletes the service with its picks and history", async () => {
+    mockDeleteService.mockResolvedValue({
+      status: "deleted",
+      historyCleared: true,
+    });
+    const res = await del("?date=1/4/26");
+    expect(res.status).toBe(200);
+    expect(mockDeleteService).toHaveBeenCalledWith(
+      mockClient,
+      expect.anything(),
+      "1/4/26",
+    );
+  });
+
+  test("an unknown date answers 404", async () => {
+    mockDeleteService.mockResolvedValue({ status: "not-found" });
+    expect((await del("?date=1/4/26")).status).toBe(404);
+  });
+
+  test("no date answers 400", async () => {
+    expect((await del("")).status).toBe(400);
+    expect(mockDeleteService).not.toHaveBeenCalled();
   });
 });

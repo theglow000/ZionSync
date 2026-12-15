@@ -3,7 +3,7 @@ import clientPromise from "@/lib/mongodb";
 import { getLiturgicalInfo } from "@/lib/LiturgicalCalendarService";
 import { readJsonBody } from "@/lib/apiSchemas";
 import { parseServiceDate } from "@/lib/serviceDate";
-import { saveOrder } from "@/lib/pickStore";
+import { deleteService, saveOrder } from "@/lib/pickStore";
 
 // Song history sync and Atlas reads can run past Vercel's 10s default
 export const maxDuration = 60;
@@ -122,7 +122,6 @@ export async function POST(request) {
 }
 
 export async function DELETE(request) {
-  // Existing DELETE method remains unchanged
   try {
     const { searchParams } = new URL(request.url);
     const date = searchParams.get("date");
@@ -134,9 +133,10 @@ export async function DELETE(request) {
     const client = await clientPromise;
     const db = client.db("church");
 
-    const result = await db.collection("serviceDetails").deleteOne({ date });
+    // The order of worship, its song picks and that date's song history
+    const result = await deleteService(client, db, date);
 
-    if (result.deletedCount === 0) {
+    if (result.status === "not-found") {
       return NextResponse.json(
         { error: "Service details not found" },
         { status: 404 },
@@ -145,6 +145,7 @@ export async function DELETE(request) {
 
     return NextResponse.json({
       message: "Service details deleted successfully",
+      historyCleared: result.historyCleared,
     });
   } catch (e) {
     console.error("DELETE Error:", e);

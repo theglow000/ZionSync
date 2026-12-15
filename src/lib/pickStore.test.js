@@ -4,7 +4,7 @@
 import { startMemoryMongo } from "@/tests/helpers/memoryMongo";
 import { ensureIndexes } from "@/lib/dbIndexes";
 import { createSong } from "@/lib/songStore";
-import { saveOrder, savePicks } from "./pickStore";
+import { deleteService, saveOrder, savePicks } from "./pickStore";
 
 let mongo;
 let db;
@@ -291,6 +291,56 @@ describe("savePicks stale-card check", () => {
       updatedBy: "Ann",
     });
     expect(r.status).toBe("saved");
+  });
+});
+
+describe("deleteService", () => {
+  test("removes the order, the picks and that date's song history; other dates keep theirs", async () => {
+    await save({
+      [LINE_A]: { songId: String(grace._id) },
+      [LINE_B]: { songId: String(shine._id) },
+    });
+    // Another date also sang Amazing Grace
+    const OTHER = "1/11/26";
+    await db.collection("serviceDetails").insertOne({
+      date: OTHER,
+      type: "communion",
+      elements: [{ id: LINE_A, type: "song_hymn", content: "Opening Hymn:" }],
+    });
+    await savePicks(mongo.client, db, {
+      date: OTHER,
+      picks: { [LINE_A]: { songId: String(grace._id) } },
+      expectedPicks: {},
+      updatedBy: "Tester",
+    });
+
+    const r = await deleteService(mongo.client, db, DATE);
+    expect(r).toEqual({ status: "deleted", historyCleared: true });
+    expect(await details()).toBeNull();
+    expect(
+      await db.collection("service_songs").findOne({ date: DATE }),
+    ).toBeNull();
+    const graceUse = await db
+      .collection("song_usage")
+      .findOne({ songId: grace._id });
+    expect(graceUse.uses).toHaveLength(1); // only 1/11/26 is left
+    const shineUse = await db
+      .collection("song_usage")
+      .findOne({ songId: shine._id });
+    expect(shineUse.uses).toEqual([]);
+    expect(
+      (await db.collection("songs").findOne({ _id: shine._id })).usageCount,
+    ).toBe(0);
+    expect(
+      await db.collection("service_songs").findOne({ date: OTHER }),
+    ).not.toBeNull();
+  });
+
+  test("a date with no service answers not-found and changes nothing", async () => {
+    await save({ [LINE_A]: { songId: String(grace._id) } });
+    const r = await deleteService(mongo.client, db, "2/1/26");
+    expect(r).toEqual({ status: "not-found" });
+    expect(await db.collection("song_usage").countDocuments()).toBe(1);
   });
 });
 
