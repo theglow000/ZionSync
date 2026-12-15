@@ -64,6 +64,9 @@ const SongRediscoveryPanel = () => {
 
   // Ref to track first load
   const firstLoad = useRef(true);
+  // Suggestions wait for today's season, so opening the panel runs the
+  // (whole-catalog) suggestion query once, not once for "all" and again.
+  const [seasonReady, setSeasonReady] = useState(false);
 
   // Load songs and usage data
   useEffect(() => {
@@ -75,21 +78,22 @@ const SongRediscoveryPanel = () => {
         const songsResponse = await fetchWithTimeout("/api/songs");
         if (!songsResponse.ok) throw new Error("Failed to fetch songs");
         const songsData = await songsResponse.json();
+        // /api/songs answers a plain list of songs
+        const songList = Array.isArray(songsData)
+          ? songsData
+          : songsData?.songs || [];
 
-        // Get song usage data directly from the songs API response
-        // This replaces the separate analytics API call that was removed
+        // Usage comes with each song (usageCount, lastUsed)
         const usageData = {
-          frequency: songsData.songs
-            ? songsData.songs.map((song) => ({
-                songId: String(song._id),
-                type: song.type || "unknown",
-                count: song.usageCount || 0,
-                lastUsed: song.lastUsed || null,
-              }))
-            : [],
+          frequency: songList.map((song) => ({
+            songId: String(song._id),
+            type: song.type || "unknown",
+            count: song.usageCount || 0,
+            lastUsed: song.lastUsed || null,
+          })),
         };
 
-        setSongs(songsData.songs || []);
+        setSongs(songList);
         setUsageAnalytics(usageData);
       } catch (err) {
         setError(err.message);
@@ -138,6 +142,8 @@ const SongRediscoveryPanel = () => {
         }
       } catch (err) {
         console.error("Error getting current liturgical season:", err);
+      } finally {
+        setSeasonReady(true);
       }
     };
 
@@ -179,8 +185,9 @@ const SongRediscoveryPanel = () => {
 
   // Call this when the component loads and when filters change
   useEffect(() => {
+    if (!seasonReady) return;
     fetchIntelligentSuggestions();
-  }, [filterType, selectedSeason]);
+  }, [filterType, selectedSeason, seasonReady]);
 
   // Get upcoming services for the modal
   const fetchUpcomingServices = async () => {

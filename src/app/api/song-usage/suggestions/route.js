@@ -12,12 +12,15 @@ export async function GET(request) {
     const { searchParams } = new URL(request.url);
 
     // Validate query parameters
+    // A missing parameter is undefined, not null (the schema's optional()
+    // rejects null: "All Seasons" sends no season and got a 400)
+    const param = (name) => searchParams.get(name) ?? undefined;
     const queryValidation = validateQueryParams(suggestionQuerySchema, {
-      limit: searchParams.get("limit"),
-      unusedMonths: searchParams.get("unusedMonths"),
-      type: searchParams.get("type"),
-      season: searchParams.get("season"),
-      refresh: searchParams.get("refresh"),
+      limit: param("limit"),
+      unusedMonths: param("unusedMonths"),
+      type: param("type"),
+      season: param("season"),
+      refresh: param("refresh"),
     });
 
     if (!queryValidation.success) {

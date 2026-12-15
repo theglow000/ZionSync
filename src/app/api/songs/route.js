@@ -25,8 +25,8 @@ export async function GET(request) {
     if (hasQueryParams) {
       // Validate query parameters
       const queryValidation = validateQueryParams(songQuerySchema, {
-        recent: searchParams.get("recent"),
-        months: searchParams.get("months"),
+        recent: searchParams.get("recent") ?? undefined,
+        months: searchParams.get("months") ?? undefined,
       });
 
       if (!queryValidation.success) {
