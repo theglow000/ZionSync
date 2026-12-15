@@ -285,3 +285,77 @@ describe("PastorServiceInput - saving on line ids", () => {
     expect(elements.some((e) => "selection" in e)).toBe(false);
   });
 });
+
+describe("PastorServiceInput - loading the saved order", () => {
+  const date = "1/5/25";
+  const json = (body) => ({ ok: true, json: async () => body });
+  const saved = {
+    date,
+    type: "service_custom1",
+    content: "Pastor's own line\nGreeting",
+    elements: [],
+  };
+
+  test("a custom-services list arriving late does not replace the loaded order", async () => {
+    let releaseCustom;
+    fetchWithTimeout.mockReset();
+    fetchWithTimeout.mockImplementation(async (url) => {
+      if (url.startsWith("/api/custom-services")) {
+        await new Promise((r) => {
+          releaseCustom = r;
+        });
+        return json([
+          { id: "service_custom1", name: "Custom", order: "Template line" },
+        ]);
+      }
+      if (url.startsWith("/api/service-details")) return json(saved);
+      throw new Error(`unexpected ${url}`);
+    });
+    render(
+      <PastorServiceInput
+        date={date}
+        onClose={() => {}}
+        onSave={jest.fn()}
+        serviceDetails={{ [date]: saved }}
+      />,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: /Edit Order/ }));
+    await waitFor(() =>
+      expect(screen.getByRole("textbox")).toHaveValue(saved.content),
+    );
+    releaseCustom();
+    await new Promise((r) => setTimeout(r, 20));
+    expect(screen.getByRole("textbox")).toHaveValue(saved.content);
+    expect(
+      fetchWithTimeout.mock.calls.filter(([u]) =>
+        u.startsWith("/api/service-details"),
+      ),
+    ).toHaveLength(1);
+  });
+
+  test("a failed load says so and keeps the editor read-only with Save off", async () => {
+    fetchWithTimeout.mockReset();
+    fetchWithTimeout.mockImplementation(async (url) => {
+      if (url.startsWith("/api/custom-services")) return json([]);
+      if (url.startsWith("/api/service-details"))
+        return { ok: false, status: 504, json: async () => ({}) };
+      throw new Error(`unexpected ${url}`);
+    });
+    render(
+      <PastorServiceInput
+        date={date}
+        onClose={() => {}}
+        onSave={jest.fn()}
+        serviceDetails={{}}
+      />,
+    );
+    expect(
+      await screen.findByText(/saved order of worship didn.t load/),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Edit Order/ }));
+    expect(screen.getByRole("textbox")).toHaveAttribute("readonly");
+    expect(
+      screen.getByRole("button", { name: /Save & Continue/ }),
+    ).toBeDisabled();
+  });
+});

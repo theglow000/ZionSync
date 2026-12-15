@@ -266,8 +266,16 @@ const PastorServiceInput = ({ date, onClose, onSave, serviceDetails }) => {
   const [showAddCustom, setShowAddCustom] = useState(false);
   const [editingService, setEditingService] = useState(null);
   const [customServices, setCustomServices] = useState([]);
+  const customServicesRef = useRef(customServices);
+  customServicesRef.current = customServices;
   const [hasExistingContent, setHasExistingContent] = useState(false);
   const [isCustomService, setIsCustomService] = useState(false);
+  // The saved order loads once per date. Until it has, the editor is
+  // read-only and Save is off, so neither a late answer overwrites the
+  // pastor's typing nor a save replaces an order the pastor never saw.
+  const [contentLoaded, setContentLoaded] = useState(false);
+  const [contentLoadError, setContentLoadError] = useState(null);
+  const loadedTypeRef = useRef(null);
 
   // Add state for the new two-step workflow
   const [currentStep, setCurrentStep] = useState("main"); // 'main', 'editor'
@@ -386,18 +394,26 @@ Postlude`,
     let isMounted = true; // Prevent state updates after unmount
 
     const fetchExistingContent = async () => {
+      setContentLoaded(false);
+      setContentLoadError(null);
       try {
         const response = await fetchWithTimeout(
           `/api/service-details?date=${date}`,
         );
-        if (!response.ok || !isMounted) return;
+        if (!isMounted) return;
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         const data = await response.json();
         if (!isMounted) return;
 
         if (data && data.content) {
-          // Existing content found - batch all state updates
-          const isCustom = customServices.some((s) => s.id === data.type);
+          // Existing content found - batch all state updates.
+          // Whether its type is a custom service is settled again when the
+          // custom-services list arrives (effect below).
+          loadedTypeRef.current = data.type || null;
+          const isCustom = customServicesRef.current.some(
+            (s) => s.id === data.type,
+          );
           const parsedElements = parseServiceContent(
             data.content,
             data.elements,
@@ -432,20 +448,30 @@ Postlude`,
           setServiceElementLines(parsedElements);
           setIsCustomService(false);
         }
+        setContentLoaded(true);
       } catch (error) {
+        if (!isMounted) return;
         console.error("Error fetching existing content:", error);
+        setContentLoadError(
+          "The saved order of worship didn't load. Close this and open it again.",
+        );
       }
     };
 
-    // Only fetch if we don't have a custom service selected
-    if (!isCustomService) {
-      fetchExistingContent();
-    }
+    fetchExistingContent();
 
     return () => {
       isMounted = false; // Cleanup to prevent state updates on unmounted component
     };
-  }, [date, customServices]);
+  }, [date]);
+
+  // A loaded custom-service type is recognised once the list arrives
+  useEffect(() => {
+    if (loadedTypeRef.current)
+      setIsCustomService(
+        customServices.some((s) => s.id === loadedTypeRef.current),
+      );
+  }, [customServices]);
 
   // Add a cleanup effect when the component unmounts
   useEffect(() => {
@@ -460,6 +486,9 @@ Postlude`,
 
   // Add this effect to persist custom service selection
   useEffect(() => {
+    // A loaded order is the pastor's own text: never replace it with the
+    // template (the custom-services list often arrives after it).
+    if (hasExistingContent) return;
     if (isCustomService && selectedType) {
       const customService = customServices.find((s) => s.id === selectedType);
       if (customService) {
@@ -470,7 +499,7 @@ Postlude`,
         setServiceElementLines((prev) => parseServiceContent(content, prev));
       }
     }
-  }, [isCustomService, selectedType, customServices, date]);
+  }, [isCustomService, selectedType, customServices, date, hasExistingContent]);
 
   // Update the handleServiceTypeChange to preserve selections when possible
   const handleServiceTypeChange = async (typeId) => {
@@ -843,6 +872,8 @@ Postlude`,
           <div className="flex-1 flex">
             <textarea
               ref={editorRef}
+              aria-label="Order of worship"
+              readOnly={!contentLoaded}
               value={orderOfWorship}
               onChange={(e) => setOrderOfWorship(e.target.value)}
               className="w-full p-3 border-0 font-mono text-sm focus:ring-0 focus:outline-none"
@@ -867,7 +898,8 @@ Postlude`,
         </button>
         <button
           onClick={saveOrderAndReturnToMain}
-          className="px-4 py-2 bg-[#6B8E23] text-white rounded hover:bg-[#556B2F] flex items-center"
+          disabled={!contentLoaded}
+          className="px-4 py-2 bg-[#6B8E23] text-white rounded hover:bg-[#556B2F] flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Save className="w-4 h-4 mr-1" />
           Save & Continue
@@ -1106,6 +1138,14 @@ Postlude`,
           </div>
         </div>
 
+        {contentLoadError && (
+          <div
+            role="alert"
+            className="mb-3 rounded border border-red-200 bg-red-50 p-2 text-sm text-red-800"
+          >
+            {contentLoadError}
+          </div>
+        )}
         {/* Order of Worship Section */}
         <div className="flex-1 flex flex-col min-h-0">
           <div className="flex justify-between items-center mb-3">
@@ -1256,8 +1296,8 @@ Postlude`,
         </button>
         <button
           onClick={handleSave}
-          className="px-4 py-2 bg-[#6B8E23] text-white rounded hover:bg-[#556B2F] flex items-center"
-          disabled={serviceElementLines.length === 0}
+          className="px-4 py-2 bg-[#6B8E23] text-white rounded hover:bg-[#556B2F] flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
+          disabled={serviceElementLines.length === 0 || !contentLoaded}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
