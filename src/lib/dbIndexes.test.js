@@ -46,6 +46,7 @@ describe("ensureIndexes", () => {
       ["song_usage", { songId: "s1" }],
       ["service_songs", { date: "1/1/26" }],
       ["serviceDetails", { date: "1/1/26" }],
+      ["signups", { date: "1/1/26", name: "Ann" }],
     ]) {
       const c = mongo.db.collection(coll);
       await c.insertOne({ ...doc });
@@ -53,6 +54,10 @@ describe("ensureIndexes", () => {
         code: 11000,
       });
     }
+  });
+
+  it("is safe to run again", async () => {
+    await expect(ensureIndexes(mongo.db)).resolves.toBeUndefined();
   });
 
   it("withTransaction commits on success and rolls back on throw", async () => {

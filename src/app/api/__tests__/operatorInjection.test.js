@@ -19,6 +19,10 @@ jest.mock("@/lib/mongodb", () => ({
   __esModule: true,
   default: Promise.resolve({
     db: () => ({ collection: (...args) => mockCollection(...args) }),
+    startSession: () => ({
+      withTransaction: (fn) => fn(),
+      endSession: async () => {},
+    }),
   }),
 }));
 
