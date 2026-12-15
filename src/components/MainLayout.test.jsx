@@ -42,7 +42,7 @@ beforeEach(() => fetchWithTimeout.mockReset());
 test("a failed first load shows an error with Retry, not empty services", async () => {
   let detailCalls = 0;
   fetchWithTimeout.mockImplementation(async (url) => {
-    if (url.includes("available-years")) return ok({ years: [2026] });
+    if (url.includes("available-years")) return ok([2026]);
     detailCalls += 1;
     if (detailCalls === 1) return { ok: false, status: 500, statusText: "x" };
     return ok([{ date: "12/20/26" }]);
@@ -61,7 +61,7 @@ test("a timeout says so and retries by itself", async () => {
   try {
     let detailCalls = 0;
     fetchWithTimeout.mockImplementation(async (url) => {
-      if (url.includes("available-years")) return ok({ years: [2026] });
+      if (url.includes("available-years")) return ok([2026]);
       detailCalls += 1;
       if (detailCalls === 1) throw timeout();
       return ok([{ date: "12/20/26" }]);
@@ -83,7 +83,7 @@ test("a timeout says so and retries by itself", async () => {
 
 test("desktop tabs are buttons with names, reachable from the keyboard", async () => {
   fetchWithTimeout.mockImplementation(async (url) =>
-    url.includes("available-years") ? ok({ years: [2026] }) : ok([]),
+    url.includes("available-years") ? ok([2026]) : ok([]),
   );
   render(<MainLayout />);
   await screen.findByText("Sheet with 0 services");
