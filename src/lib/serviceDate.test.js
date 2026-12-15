@@ -126,3 +126,29 @@ describe("serviceYear", () => {
     expect(serviceYear("bad")).toBeNull();
   });
 });
+
+describe("displayServiceDay", () => {
+  const { displayServiceDay } = require("./serviceDate");
+  const opts = { weekday: "long", month: "short", day: "numeric" };
+
+  test("reads the M/D/YY day, whatever the stored time", () => {
+    // Midnight UTC on Sunday 12/20/26 is Saturday evening in Central
+    expect(
+      displayServiceDay("12/20/26", "2026-12-20T00:00:00.000Z", opts),
+    ).toBe("Sunday, Dec 20");
+  });
+
+  test("without a dateString, the stored time is read in Central time", () => {
+    expect(displayServiceDay(undefined, "2026-12-20T18:00:00.000Z", opts)).toBe(
+      "Sunday, Dec 20",
+    );
+    expect(displayServiceDay(undefined, "2026-12-20T03:00:00.000Z", opts)).toBe(
+      "Saturday, Dec 19",
+    );
+  });
+
+  test("nothing readable shows what there is", () => {
+    expect(displayServiceDay("junk", null, opts)).toBe("junk");
+    expect(displayServiceDay(undefined, "bad", opts)).toBe("");
+  });
+});

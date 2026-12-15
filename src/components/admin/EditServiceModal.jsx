@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { X, Calendar, AlertTriangle, Save } from "lucide-react";
 import { fetchWithTimeout } from "../../lib/api-utils";
+import { displayServiceDay } from "@/lib/serviceDate";
 
 // Predefined liturgical colors in chronological order (Epiphany to Christmas)
 const LITURGICAL_COLORS = [
@@ -146,15 +147,14 @@ const EditServiceModal = ({ isOpen, onClose, service, year, onSuccess }) => {
 
   if (!isOpen || !service) return null;
 
-  const formatDate = (dateString) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString("en-US", {
+  // The service's own "M/D/YY" day, never the browser's reading of a UTC time
+  const formatDate = (service) =>
+    displayServiceDay(service.dateString, service.date, {
       weekday: "long",
       year: "numeric",
       month: "long",
       day: "numeric",
     });
-  };
 
   const isOverridden =
     service.isOverridden || formData.seasonName !== service.seasonName;
@@ -169,7 +169,7 @@ const EditServiceModal = ({ isOpen, onClose, service, year, onSuccess }) => {
             <div>
               <h2 className="text-xl font-bold text-gray-900">Edit Service</h2>
               <p className="text-sm text-gray-600 mt-1">
-                {formatDate(service.date)}
+                {formatDate(service)}
               </p>
             </div>
           </div>

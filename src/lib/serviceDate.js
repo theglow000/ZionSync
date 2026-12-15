@@ -85,6 +85,23 @@ export function todayServiceDate(now = new Date()) {
   return `${Number(parts.month)}/${Number(parts.day)}/${Number(parts.year)}`;
 }
 
+/**
+ * A service's calendar day for display. Reads the "M/D/YY" dateString when
+ * there is one; otherwise formats the stored timestamp in the church's time
+ * zone. (A stored midnight-UTC Sunday shown in the browser's own zone read
+ * as Saturday.)
+ */
+export function displayServiceDay(dateString, storedDate, options) {
+  const day = parseServiceDate(dateString);
+  if (day) return day.toLocaleDateString("en-US", options);
+  const stored = storedDate ? new Date(storedDate) : null;
+  if (!stored || Number.isNaN(stored.getTime())) return dateString || "";
+  return stored.toLocaleDateString("en-US", {
+    ...options,
+    timeZone: CHURCH_TIME_ZONE,
+  });
+}
+
 /** True when date `a` falls on or after date `b` (false if either is unreadable). */
 export function isOnOrAfter(a, b) {
   const ka = serviceDateKey(a);

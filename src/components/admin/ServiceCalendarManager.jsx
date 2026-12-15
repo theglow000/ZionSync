@@ -14,6 +14,7 @@ import { LoadingSpinner } from "../shared";
 import { fetchWithTimeout } from "../../lib/api-utils";
 import GenerateServicesModal from "./GenerateServicesModal";
 import EditServiceModal from "./EditServiceModal";
+import { displayServiceDay } from "@/lib/serviceDate";
 
 const ServiceCalendarManager = () => {
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
@@ -123,14 +124,13 @@ const ServiceCalendarManager = () => {
     : services;
 
   // Format date for display
-  const formatDate = (dateString) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString("en-US", {
+  // The service's own "M/D/YY" day, never the browser's reading of a UTC time
+  const formatDate = (service) =>
+    displayServiceDay(service.dateString, service.date, {
       month: "short",
       day: "numeric",
       year: "numeric",
     });
-  };
 
   // Get liturgical color badge
   const getColorBadge = (color) => {
@@ -405,7 +405,7 @@ const ServiceCalendarManager = () => {
                       className={`hover:bg-gray-50 transition-colors ${service.isOverridden ? "bg-yellow-50" : ""}`}
                     >
                       <td className="px-4 py-3 text-sm text-gray-900 whitespace-nowrap">
-                        {formatDate(service.date)}
+                        {formatDate(service)}
                       </td>
                       <td className="px-4 py-3 text-sm text-gray-600 whitespace-nowrap">
                         {service.dayOfWeek}
